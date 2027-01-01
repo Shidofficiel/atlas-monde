@@ -1,0 +1,20 @@
+{
+  "indicators": {
+    "gdp": { "primary": "worldbank", "secondary": "imf", "tolerancePct": 5 },
+    "population": {
+      "primary": "worldbank",
+      "secondary": "imf",
+      "tolerancePct": 3
+    },
+    "exportsGoods": {
+      "primary": "comtrade",
+      "secondary": "worldbank",
+      "tolerancePct": 10
+    },
+    "importsGoods": {
+      "primary": "comtrade",
+      "secondary": "worldbank",
+      "tolerancePct": 10
+    }
+  }
+}

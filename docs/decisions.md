@@ -7,6 +7,11 @@ Short log of choices that aren't obvious from the code. Newest first. One entry 
 - **Why:** `ISO_A3_EH` vaut `-99` pour Kosovo, Somaliland, Chypre du Nord et Siachen : repli sur `ADM0_A3` (KOS, SOL, CYN, KAS, codes non ISO) pour ne pas laisser de trou sur la carte. Les territoires australiens d'outre-mer (même code AUS) sont fusionnés dans l'Australie. L'archive est figée par SHA-256. `public/geo` est exclu de Biome (fichier généré, minifié).
 - **Rejected:** supprimer les entités sans ISO3 (trous sur la carte).
 
+## 2027-01-02: règles du validateur (T3)
+
+- **Why:** le validateur recalcule ce qui peut l'être (écart, statut, confiance, tolérance, sources du recoupement) au lieu de croire la fiche ; fraîcheur relative à `generatedAt` (économie et commerce : 3 ans, politique y compris Wikidata : 2 ans, récupération : 30 j), donc déterministe.
+- **Rejected:** confiance saisie à la main ; fraîcheur relative à la date du jour (ferait rougir main sans changement de code, c'est le rôle de l'audit hebdomadaire de T9).
+
 ## 2027-01-02: actualités reportées après le MVP (T12)
 
 - **Why:** un flux automatique n'est pas vérifiable ; des repères rédigés à la main demandent du temps éditorial.
