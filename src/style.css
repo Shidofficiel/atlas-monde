@@ -1,0 +1,74 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1a1a1a;
+}
+body {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 0 1rem;
+}
+.borders-warning {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  background: #fff4d6;
+  border-left: 4px solid #c58a00;
+  font-size: 0.9rem;
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr 18rem;
+  gap: 1rem;
+}
+@media (max-width: 800px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+.map-host svg {
+  width: 100%;
+  height: auto;
+  background: #dbeaf5;
+  touch-action: none;
+}
+.country {
+  fill: #e8e3d3;
+  stroke: #8a8a8a;
+  stroke-width: 0.5;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+.country:hover {
+  fill: #f3d58a;
+}
+.country:focus-visible {
+  outline: none;
+  fill: #f3d58a;
+  stroke: #1a4fa0;
+  stroke-width: 2;
+}
+.country.selected {
+  fill: #e0703a;
+  stroke: #7a2d0a;
+  stroke-width: 1.5;
+}
+.country.selected:focus-visible {
+  stroke: #1a4fa0;
+  stroke-width: 3;
+}
+.map-controls {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.map-controls button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+aside {
+  padding: 0 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-height: 6rem;
+}
