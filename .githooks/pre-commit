@@ -1,0 +1,4 @@
+#!/bin/sh
+# Project pre-commit. The system hook (/etc/git-hooks/pre-commit) runs gitleaks first and then calls this.
+# Keep it fast. CI runs the full gate.
+exec mise run check

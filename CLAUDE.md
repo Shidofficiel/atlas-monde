@@ -1,0 +1,32 @@
+# atlas-monde
+
+Carte interactive du monde éducative, en français. Au focus ou au clic sur un pays, une fiche affiche imports/exports, spécialité économique, régime politique et dirigeants actuels. Priorité absolue : **aucune fausse info**. Chaque donnée porte une source, une année de référence, une date de récupération et un niveau de confiance. Plan complet : `docs/plans/world-map-mvp.md` (tâches T1 à T12).
+
+## Stack
+
+- Node 24, TypeScript strict, Vite, D3 + SVG (pas de framework), Zod, Vitest + happy-dom, Biome.
+- Front statique, sans backend, sans service payant. Hébergement GitHub Pages (dépôt public).
+
+## Commands (always through mise)
+
+- `mise run setup`: install deps
+- `mise run check`: lint, types and unit tests (before every commit)
+- `mise run ci`: the full gate (before every PR)
+- `mise run test -- <pattern>`: run a single test
+- `npm run dev`: Vite dev server (port 5173)
+
+## Layout
+
+- `src/`: front (carte, panneau, schémas Zod). `src/main.ts` est le point d'entrée.
+- `scripts/`: pipeline de données (fetch, build, validate), exécutés avec `node scripts/x.ts`.
+- `data/`: registre des sources, snapshots bruts. `public/`: géodonnées et fiches JSON générées.
+- `docs/plans/`: plans. `docs/decisions.md`: décisions non évidentes.
+
+## Gotchas
+
+- Jamais de valeur sans source, année, date de récupération. La validation (`scripts/validate.ts`) est bloquante en CI.
+- Recoupement de 2 sources obligatoire pour PIB, population et commerce. Un écart `divergent` exige une `note`.
+- Jamais de texte libre généré : la spécialité vient d'un gabarit rempli avec les données.
+- Frontières : vue par défaut de Natural Earth, avec avertissement. Régime : V-Dem seul (CC BY-SA 4.0 pour les données dérivées).
+- Les imports TS gardent l'extension `.ts`. Biome interdit `any` et `!`.
+- Actualités : reportées après le MVP (T12).

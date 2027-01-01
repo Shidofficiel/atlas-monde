@@ -1,0 +1,15 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    {
+      "name": "Setup",
+      "command": "mise trust -q && mise install -q && mise run setup",
+      "icon": "configure",
+      "runOnWorktreeCreate": true,
+      "async": false
+    },
+    { "name": "Check", "command": "mise run check", "icon": "test" },
+    { "name": "CI", "command": "mise run ci", "icon": "build" }
+  ]
+}
