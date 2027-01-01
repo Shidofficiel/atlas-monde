@@ -111,7 +111,7 @@ Déclencheurs d'évolution :
 Ordre conseillé (2 implémenteurs au plus) : T1 → (T2 ‖ T3) → (T4 ‖ T6) → (T5 ‖ T7) → T8 → (T9 ‖ T10) → T11 → T12.
 
 ## 6. Tasks
-- [ ] **T1 Socle.** mise (node 24, tâches `check`, `ci`, `build`), Vite+TS strict, Biome, Vitest+happy-dom, workflow CI, README. *Fichiers :* racine, `.github/workflows/ci.yml`.
+- [x] **T1 Socle.** mise (node 24, tâches `check`, `ci`, `build`), Vite+TS strict, Biome, Vitest+happy-dom, workflow CI, README. *Fichiers :* racine, `.github/workflows/ci.yml`.
   Tests : un smoke test Vitest qui monte `#app` ; `mise run check` et `mise run ci` passent en local et en CI. deps : aucune. parallel-safe : no.
 - [ ] **T2 Géodonnées.** `scripts/geo/build.ts` (téléchargement Natural Earth 50m + mapshaper) produit `public/geo/world-50m.topo.json`, plus `src/geo/countries.ts` (chargement et index ISO3). Ne touche ni `mise.toml` ni le README.
   Tests : au moins 170 entités ; chacune a un ISO3 sur 3 lettres et un `NAME_FR` non vide ; la France donne `FRA` (pas -99) ; les 10 pays MVP sont présents. deps : T1. parallel-safe : yes.
