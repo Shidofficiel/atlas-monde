@@ -1,6 +1,6 @@
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { select } from "d3-selection";
-import { zoom } from "d3-zoom";
+import { type ZoomTransform, zoom, zoomIdentity } from "d3-zoom";
 import type { Country } from "../geo/countries.ts";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -14,6 +14,8 @@ export type MapOptions = {
 
 export type MapController = {
   select: (iso3: string | null) => void;
+  zoomBy: (factor: number) => void;
+  resetZoom: () => void;
   selected: () => string | null;
   destroy: () => void;
 };
@@ -57,6 +59,7 @@ export function createMap(
     layer.append(el);
   }
 
+  const byIso3 = new Map(countries.map((c) => [c.iso3, c]));
   let current: string | null = null;
 
   function setSelected(iso3: string | null): void {
@@ -102,6 +105,7 @@ export function createMap(
     }
   });
 
+  let transform: ZoomTransform = zoomIdentity;
   const zoomBehavior = zoom<SVGSVGElement, unknown>()
     .scaleExtent([1, 8])
     .translateExtent([
@@ -109,18 +113,57 @@ export function createMap(
       [WIDTH, HEIGHT],
     ])
     .on("zoom", (event) => {
-      layer.setAttribute("transform", event.transform.toString());
-      svg.style.setProperty("--zoom", String(event.transform.k));
+      transform = event.transform;
+      layer.setAttribute("transform", transform.toString());
     });
-  select(svg).call(zoomBehavior).on("dblclick.zoom", null);
+  const svgSelection = select(svg);
+  svgSelection.call(zoomBehavior).on("dblclick.zoom", null);
 
-  host.append(svg);
+  // Garde le pays focalisé au clavier visible quand la carte est zoomée.
+  svg.addEventListener("focusin", (event) => {
+    const iso3 = countryOf(event);
+    const country = iso3 === null ? undefined : byIso3.get(iso3);
+    if (!country) return;
+    const [cx, cy] = toPath.centroid(country.feature);
+    const [x, y] = transform.apply([cx, cy]);
+    if (x < 0 || x > WIDTH || y < 0 || y > HEIGHT) {
+      zoomBehavior.translateTo(svgSelection, cx, cy);
+    }
+  });
+
+  const zoomBy = (factor: number): void => {
+    zoomBehavior.scaleBy(svgSelection, factor);
+  };
+  const resetZoom = (): void => {
+    zoomBehavior.transform(svgSelection, zoomIdentity);
+  };
+
+  const toolbar = document.createElement("div");
+  toolbar.className = "map-controls";
+  const controls: [string, string, () => void][] = [
+    ["+", "Zoom avant", () => zoomBy(2)],
+    ["−", "Zoom arrière", () => zoomBy(0.5)],
+    ["⟲", "Réinitialiser le zoom", resetZoom],
+  ];
+  for (const [text, label, action] of controls) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.setAttribute("aria-label", label);
+    button.addEventListener("click", action);
+    toolbar.append(button);
+  }
+
+  host.append(toolbar, svg);
 
   return {
     select: setSelected,
+    zoomBy,
+    resetZoom,
     selected: () => current,
     destroy: () => {
-      select(svg).on(".zoom", null);
+      svgSelection.on(".zoom", null);
+      toolbar.remove();
       svg.remove();
     },
   };

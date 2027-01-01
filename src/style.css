@@ -51,6 +51,21 @@ main {
   stroke: #7a2d0a;
   stroke-width: 1.5;
 }
+.country.selected:focus-visible {
+  stroke: #1a4fa0;
+  stroke-width: 3;
+}
+.map-controls {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.map-controls button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
 aside {
   padding: 0 0.75rem;
   border: 1px solid #ccc;

@@ -87,4 +87,28 @@ describe("createMap", () => {
     expect(ctx.map.selected()).toBe("BRA");
     expect(pathOf(ctx.host, "BRA").classList.contains("selected")).toBe(true);
   });
+
+  it("le zoom applique une transformation au calque et se réinitialise", () => {
+    const layer = ctx.host.querySelector("svg > g");
+    expect(layer?.getAttribute("transform")).toBeNull();
+    ctx.map.zoomBy(2);
+    expect(layer?.getAttribute("transform")).toContain("scale(2)");
+    ctx.map.resetZoom();
+    expect(layer?.getAttribute("transform")).toBe("translate(0,0) scale(1)");
+  });
+
+  it("les boutons de zoom clavier zooment et dézooment", () => {
+    const layer = ctx.host.querySelector("svg > g");
+    const button = (label: string): HTMLButtonElement => {
+      const el = ctx.host.querySelector<HTMLButtonElement>(
+        `button[aria-label="${label}"]`,
+      );
+      if (!el) throw new Error(`bouton ${label} manquant`);
+      return el;
+    };
+    button("Zoom avant").click();
+    expect(layer?.getAttribute("transform")).toContain("scale(2)");
+    button("Zoom arrière").click();
+    expect(layer?.getAttribute("transform")).toContain("scale(1)");
+  });
 });
