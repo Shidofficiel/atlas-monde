@@ -224,7 +224,13 @@ export function validateAll(root: string): string[] {
     : [];
   const errors: string[] = [];
   for (const file of files) {
-    const raw = readJson(join(dir, file));
+    let raw: unknown;
+    try {
+      raw = readJson(join(dir, file));
+    } catch {
+      errors.push(`${file} : JSON invalide`);
+      continue;
+    }
     for (const e of validateProfile(raw, registry))
       errors.push(`${file} : ${e}`);
     const iso3 = (raw as { iso3?: unknown } | null)?.iso3;

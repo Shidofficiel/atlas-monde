@@ -237,6 +237,13 @@ describe("validateAll", () => {
     );
   });
 
+  it("signale un JSON malformé avec son nom de fichier", () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const root = sandbox({});
+    writeFileSync(join(root, "public/data/countries/FRA.json"), "{oups");
+    expect(validateAll(root)).toEqual(["FRA.json : JSON invalide"]);
+  });
+
   it("refuse un iso3 qui ne correspond pas au nom du fichier", () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     const root = sandbox({ "CHE.json": validProfile() });
