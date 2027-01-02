@@ -1,13 +1,175 @@
+/* Pages de texte (Méthodologie, Crédits) : même thème sombre que la carte, mêmes jetons. */
+body:has(main.page) {
+  background:
+    radial-gradient(
+      ellipse 70% 40% at 50% -10%,
+      rgb(61 224 255 / 0.12),
+      transparent
+    ),
+    var(--c-bg);
+  background-attachment: fixed;
+}
+
+.page-bar {
+  position: sticky;
+  top: max(var(--gap-edge), env(safe-area-inset-top));
+  z-index: var(--z-ui);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  min-height: var(--topbar-h);
+  max-width: 48rem;
+  margin: var(--gap-edge) auto 0;
+  padding: 0 var(--sp-4);
+  background: var(--c-surface-glass);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(12px);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .page-bar {
+    background: var(--c-surface);
+  }
+}
+.page-bar-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.page-bar nav {
+  display: flex;
+  gap: var(--sp-4);
+  margin: 0;
+}
+.page-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--c-text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.page-bar a:hover,
+.page-bar a[aria-current="page"] {
+  border-bottom-color: var(--c-cyan);
+}
+
 main.page {
-  display: block;
   max-width: 48rem;
   margin: 0 auto;
-  padding: 0 var(--sp-4);
-  line-height: var(--lh);
+  padding: var(--sp-5) var(--sp-4) var(--sp-6);
 }
+main.page h1 {
+  margin: var(--sp-5) 0 var(--sp-2);
+  font-size: var(--fs-xl);
+}
+main.page .lead {
+  margin: 0 0 var(--sp-4);
+  color: var(--c-text-muted);
+  font-size: var(--fs-md);
+}
+main.page p,
+main.page li,
+main.page dd {
+  max-width: 70ch;
+}
+
+/* « Sur cette page » : des puces de navigation. */
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-5);
+}
+main.page .contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--sp-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-pill);
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+main.page .contents a:hover {
+  border-color: var(--c-cyan);
+}
+
 main.page section {
-  margin: 1.5rem 0;
+  margin: var(--sp-4) 0;
+  padding: var(--sp-4) var(--sp-5) var(--sp-2);
+  background: var(--c-surface);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-md);
+  /* Le lien d'ancre laisse la barre du haut visible. */
+  scroll-margin-top: calc(var(--topbar-h) + var(--sp-6));
+}
+main.page h2 {
+  margin: 0 0 var(--sp-3);
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+main.page section > p:first-of-type {
+  margin-top: 0;
+}
+main.page ul ul {
+  margin: var(--sp-1) 0;
+}
+main.page li {
+  margin: var(--sp-2) 0;
+}
+main.page .sources {
+  padding: 0;
+  list-style: none;
 }
 main.page .sources li {
-  margin: 0.5rem 0;
+  margin: var(--sp-3) 0;
+  padding: var(--sp-3);
+  background: var(--c-surface-2);
+  border-radius: var(--r-sm);
+}
+main.page small {
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+
+/* Lexique : un mot, puis sa définition. */
+.lexicon {
+  margin: 0;
+}
+main.page .lexicon dt {
+  margin-top: var(--sp-4);
+  color: var(--c-cyan);
+  font-weight: 600;
+  scroll-margin-top: calc(var(--topbar-h) + var(--sp-6));
+}
+main.page .lexicon dd {
+  margin: var(--sp-1) 0 0;
+}
+
+@media (max-width: 719px) {
+  .page-bar {
+    margin-inline: var(--gap-edge);
+    padding: 0 var(--sp-3);
+  }
+  .page-bar nav {
+    gap: var(--sp-3);
+  }
+  main.page {
+    padding-inline: var(--gap-edge);
+  }
+  main.page section {
+    padding-inline: var(--sp-4);
+  }
 }

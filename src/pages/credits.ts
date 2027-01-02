@@ -2,17 +2,21 @@ import { el } from "../dom.ts";
 import type { SourcesRegistry } from "../schema/registry.ts";
 import { link, list, para, section, shell, sourceList } from "./layout.ts";
 
+const INTRO =
+  "Qui a produit les données, le fond de carte et le code, et sous quelles licences vous pouvez les réutiliser.";
+
 export function renderCredits(
   root: HTMLElement,
   registry: SourcesRegistry,
 ): void {
-  const main = shell(root, "Crédits et licences");
+  const main = shell(root, "credits", "Crédits et licences", INTRO);
 
   section(
     main,
+    "sources",
     "Sources des données",
     para(
-      "Toutes les valeurs affichées sur la carte viennent des sources ci-dessous. Chaque fait porte sa source, son année de référence et sa date de récupération. Les règles de vérification sont décrites dans la ",
+      "Toutes les valeurs de la carte viennent des sources ci-dessous. Chaque fait porte sa source, son année de référence et sa date de récupération. Les règles de vérification sont dans la ",
       link("méthodologie", "methodologie.html"),
       ".",
     ),
@@ -21,16 +25,18 @@ export function renderCredits(
 
   section(
     main,
+    "fond-de-carte",
     "Fond de carte",
     para(
       "Les frontières viennent de ",
       link("Natural Earth", "https://www.naturalearthdata.com/"),
-      " (échelle 50 m, domaine public), en vue par défaut. Le tracé de certaines frontières est contesté et ne reflète aucune position officielle. Les noms de pays en français sont ceux de Natural Earth.",
+      " (échelle 50 m, domaine public), en vue par défaut. Certaines frontières sont contestées : leur tracé ne reflète aucune position officielle. Les noms de pays en français sont ceux de Natural Earth.",
     ),
   );
 
   section(
     main,
+    "licences",
     "Licences du projet",
     list([
       [
@@ -46,7 +52,7 @@ export function renderCredits(
           "CC BY-SA 4.0",
           "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
         ),
-        ". Elle s'applique à notre compilation et aux données dérivées de V-Dem (régime politique), dont la licence impose le partage dans les mêmes conditions. Les données des autres sources gardent leurs propres conditions, indiquées ci-dessus ; citez toujours les sources.",
+        ". Elle s'applique à notre compilation et aux données dérivées de V-Dem (régime politique). La licence de V-Dem impose de partager dans les mêmes conditions. Les données des autres sources gardent leurs propres conditions, indiquées ci-dessus. Citez toujours les sources.",
       ],
     ]),
     para(
