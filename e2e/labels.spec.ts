@@ -62,7 +62,15 @@ for (const { name, width, height } of VIEWPORTS) {
       const france = page.locator("text.country-label", {
         hasText: /^France$/,
       });
-      const countBefore = await page.locator("text.country-label").count();
+      const namesOf = async () =>
+        (
+          await page
+            .locator("text.country-label")
+            .evaluateAll((texts) => texts.map((t) => t.textContent))
+        )
+          .sort()
+          .join("|");
+      const namesBefore = await namesOf();
       // Zoomer sur la France : son centre est le point qui reste fixe sous la molette.
       const box = await france.boundingBox();
       const heightBefore = box?.height ?? 0;
@@ -71,9 +79,7 @@ for (const { name, width, height } of VIEWPORTS) {
         (box?.y ?? 0) + (box?.height ?? 0) / 2,
       );
       await page.mouse.wheel(0, -600);
-      await expect
-        .poll(() => page.locator("text.country-label").count())
-        .not.toBe(countBefore);
+      await expect.poll(namesOf).not.toBe(namesBefore);
       const heightAfter = (await france.boundingBox())?.height ?? 0;
       expect(heightAfter).toBeCloseTo(heightBefore, 0);
     });
