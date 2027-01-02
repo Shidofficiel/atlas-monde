@@ -159,7 +159,7 @@ Ordre conseillé (2 implémenteurs au plus) : T1 → (T2 ‖ T3) → (T4 ‖ T6)
   - Wikidata : rang préféré, exclusion des déclarations avec P582, libellé fr ;
   - l'UI rend la classification avec la mention « classification » et sa source, jamais seule.
   deps : T5, T8. parallel-safe : yes (vs T9).
-- [ ] **T11 Méthodologie, crédits, déploiement.** Pages `methodologie.html` et `credits.html` (sources, licences, règles de fact-check, avertissement sur les frontières), `.github/workflows/pages.yml`, `base` Vite, smoke test Playwright dans `ci` (Tab jusqu'à la France, Entrée, le PIB s'affiche avec sa source).
+- [x] **T11 Méthodologie, crédits, déploiement.** Pages `methodologie.html` et `credits.html` (sources, licences, règles de fact-check, avertissement sur les frontières), `.github/workflows/pages.yml`, `base` Vite, smoke test Playwright dans `ci` (Tab jusqu'à la France, Entrée, le PIB s'affiche avec sa source).
   Tests : le smoke test e2e passe ; toutes les sources du registre sont listées sur la page des crédits (test unitaire). deps : T10, décision humaine n°1. parallel-safe : no.
 - [ ] **T12 (M4) Repères d'actualité.** Schéma `NewsItem` (date, résumé FR de 300 caractères au plus, au moins 2 sources de domaines distincts, `expiresAt` à 120 j au plus), validation, masquage des entrées expirées dans l'UI, signalement dans l'audit.
   Tests : une entrée avec une seule source ou deux URL du même domaine est refusée ; une entrée expirée est masquée ; l'audit liste les entrées expirées. deps : T10, décision humaine n°5. parallel-safe : yes.
