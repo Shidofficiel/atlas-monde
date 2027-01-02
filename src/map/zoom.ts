@@ -10,9 +10,14 @@ export type ZoomOptions = {
   homeFocus: [number, number];
   /** Appelé à chaque changement de zoom avec l'échelle courante. */
   onZoom?: (scale: number) => void;
+  /** Appelé quand un déplacement ou un zoom s'arrête (un simple clic en est un aussi, sans mouvement). */
+  onEnd?: () => void;
 };
 
 export type MapZoom = {
+  /** Vue actuelle : le zoom appliqué à la carte et la taille de la fenêtre. */
+  transform: () => ZoomTransform;
+  viewport: () => Viewport;
   zoomBy: (factor: number) => void;
   /** Revient à la vue de départ (la carte entière, ou zoomée sur un écran haut). */
   reset: () => void;
@@ -27,7 +32,7 @@ export type MapZoom = {
 export function createZoom(
   svg: SVGSVGElement,
   layer: SVGGElement,
-  { homeFocus, onZoom }: ZoomOptions,
+  { homeFocus, onZoom, onEnd }: ZoomOptions,
 ): MapZoom {
   let transform: ZoomTransform = zoomIdentity;
   const behavior = zoom<SVGSVGElement, unknown>()
@@ -40,7 +45,8 @@ export function createZoom(
       transform = event.transform;
       layer.setAttribute("transform", transform.toString());
       onZoom?.(transform.k);
-    });
+    })
+    .on("end", () => onEnd?.());
   const target = select(svg);
   target.call(behavior).on("dblclick.zoom", null);
 
@@ -55,6 +61,8 @@ export function createZoom(
   };
 
   return {
+    transform: () => transform,
+    viewport,
     zoomBy: (factor) => behavior.scaleBy(target, factor),
     reset,
     startAtHome() {

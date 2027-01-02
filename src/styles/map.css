@@ -87,6 +87,33 @@
   stroke-width: 1;
 }
 
+/* Noms des pays : taille fixe à l'écran (--unit compense le zoom), halo sombre pour rester lisibles. */
+.country-labels {
+  pointer-events: none;
+  user-select: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+/* Masqués d'un coup (ils seraient étirés par le zoom), ils reviennent en fondu. */
+.country-labels[data-moving] {
+  opacity: 0;
+  transition: none;
+}
+.country-label {
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-px) * var(--unit) * 1px);
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--c-nodata-text);
+  stroke: var(--c-bg);
+  stroke-width: calc(3 * var(--unit) * 1px);
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.country-label[data-has-profile="true"] {
+  fill: var(--c-text);
+  font-weight: 600;
+}
+
 .map-controls {
   position: fixed;
   z-index: var(--z-ui);
@@ -230,5 +257,10 @@
   }
   .country-glow {
     display: none;
+  }
+  .country-label,
+  .country-label[data-has-profile="true"] {
+    fill: CanvasText;
+    stroke: Canvas;
   }
 }

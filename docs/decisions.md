@@ -2,6 +2,11 @@
 
 Short log of choices that aren't obvious from the code. Newest first. One entry is about 3 lines.
 
+## 2027-01-02: noms des pays sur la carte (V7)
+
+- **Why:** l'ancre d'un nom est le centre visuel (`polylabel`, ISC, 2 Ko) du plus grand polygone, calculé une fois au démarrage (environ 35 ms pour 240 pays) : le centroïde tombe hors des archipels et en Guyane pour la France. Les noms sont dans le groupe zoomé mais masqués pendant un zoom, puis replacés à la fin (taille fixe à l'écran, recalcul environ 1 ms). La largeur du texte est estimée (0,6 du corps par caractère) au lieu d'être mesurée : pas de mise en page forcée, et le test de chevauchement reste déterministe. Les noms sont les `NAME_FR` de Natural Earth tels quels, y compris « République populaire de Chine ».
+- **Rejected:** `getBBox` sur chaque texte (lecture de la mise en page à chaque zoom) ; un corps de texte qui grossit avec le zoom ; raccourcir les noms à la main (texte non sourcé).
+
 ## 2027-01-02: choix humains du plan V2 et frontières de modules (V1)
 
 - **Why:** les 4 décisions du plan V2 sont tranchées. Pays sans fiche : retirés de l'ordre de tabulation, trouvables par la recherche (V10). Frontières : une ligne courte toujours visible, avec un terme qui ouvre le texte complet. Régimes : noms officiels V-Dem gardés, avec une explication simple. Flèches : seulement ce que le pays choisi déclare (5 premiers partenaires), un sens à la fois. V1 ne change rien à l'écran : `src/dom.ts` remplace les 3 copies de `el`, un store central relie `app.ts` à la carte et à la fiche, `map.ts` est découpé en `projection`, `zoom`, `controls` et `layers/countries`, `style.css` en `src/styles/*.css`. `loadCoverage` est posé ici mais branché par V4, qui est son premier consommateur.

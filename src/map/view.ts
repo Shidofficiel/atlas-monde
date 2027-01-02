@@ -15,6 +15,10 @@ const isMeasured = ({ width, height }: Viewport): boolean =>
 const fitScale = ({ width, height }: Viewport): number =>
   Math.min(width / MAP_WIDTH, height / MAP_HEIGHT);
 
+/** Unités de la carte par pixel d'écran : de quoi écrire un texte à une taille fixe à l'écran. */
+export const unitsPerPixel = (viewport: Viewport): number =>
+  isMeasured(viewport) ? 1 / fitScale(viewport) : 1;
+
 /**
  * Zone de la carte que la fenêtre montre quand rien n'est zoomé, en coordonnées
  * de la carte. Elle dépasse la carte sur un écran haut : de l'océan vide y est visible.
