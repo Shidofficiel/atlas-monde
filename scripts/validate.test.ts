@@ -20,6 +20,10 @@ describe("validateProfile", () => {
     expect(run(validProfile())).toEqual([]);
   });
 
+  it("accepte une fiche sans section politique (remplie par T10)", () => {
+    expect(errorsOf("politics", undefined)).toEqual([]);
+  });
+
   it("refuse un fait sans refYear", () => {
     expect(errorsOf("economy.gdp.refYear", undefined).join("\n")).toMatch(
       /economy\.gdp\.refYear/,

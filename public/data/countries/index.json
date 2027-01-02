@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2027-01-02",
+  "countries": [
+    {
+      "iso3": "BRA",
+      "nameFr": "Brésil"
+    },
+    {
+      "iso3": "CHE",
+      "nameFr": "Suisse"
+    },
+    {
+      "iso3": "CHN",
+      "nameFr": "République populaire de Chine"
+    },
+    {
+      "iso3": "FRA",
+      "nameFr": "France"
+    },
+    {
+      "iso3": "IND",
+      "nameFr": "Inde"
+    },
+    {
+      "iso3": "JPN",
+      "nameFr": "Japon"
+    },
+    {
+      "iso3": "MAR",
+      "nameFr": "Maroc"
+    },
+    {
+      "iso3": "SAU",
+      "nameFr": "Arabie saoudite"
+    },
+    {
+      "iso3": "USA",
+      "nameFr": "États-Unis"
+    },
+    {
+      "iso3": "ZAF",
+      "nameFr": "Afrique du Sud"
+    }
+  ]
+}

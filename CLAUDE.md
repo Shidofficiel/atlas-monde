@@ -13,6 +13,7 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 - `mise run check`: lint, types and unit tests (before every commit)
 - `mise run ci`: the full gate (before every PR)
 - `mise run test -- <pattern>`: run a single test
+- `mise run data:build`: rebuild `public/data/countries` from `data/raw` (offline). `mise run data:refresh`: download fresh snapshots (network, ~15 min) then rebuild
 - `npm run dev`: Vite dev server (port 5173)
 
 ## Layout

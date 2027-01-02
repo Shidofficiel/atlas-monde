@@ -21,6 +21,19 @@ run = "npx vitest run"
 description = "Validate data/ registry and public/data fiches (offline, blocking)"
 run = "node scripts/validate.ts"
 
+[tasks."data:refresh"]
+description = "Download the raw snapshots from the public APIs, then rebuild the fiches (network, slow: about 15 min because of Comtrade rate limits)"
+run = [
+  "node scripts/fetch/worldbank.ts",
+  "node scripts/fetch/imf.ts",
+  "node scripts/fetch/comtrade.ts",
+  "node scripts/build-profiles.ts",
+]
+
+[tasks."data:build"]
+description = "Rebuild public/data/countries from the committed data/raw snapshots (offline, deterministic)"
+run = "node scripts/build-profiles.ts"
+
 [tasks.check]
 description = "Fast gate: run before every commit"
 depends = ["lint", "typecheck", "test", "validate"]
