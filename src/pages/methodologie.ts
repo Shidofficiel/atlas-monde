@@ -14,6 +14,7 @@ import {
 import { addLexicon } from "./lexicon.ts";
 import {
   addBorders,
+  addMissingFigures,
   addPolitics,
   addTradeArrows,
   addTradeExclusions,
@@ -123,7 +124,7 @@ function addVerificationRules(
     ),
     para(
       el("strong", "Écart « divergent ». "),
-      "Un écart trop grand est toujours affiché, avec les deux valeurs, un badge « faible » et une note écrite par une personne. La note ne cite que des faits vérifiés. Elle dit « la cause n'est pas établie » quand elle ne l'est pas. Si les données changent, la note doit être relue.",
+      "Un écart trop grand est affiché avec les deux valeurs, un badge « faible » et une note. Jusqu'à 50 %, c'est une phrase fixe qui donne l'écart mesuré. Une note écrite par une personne passe avant. La note dit « la cause n'est pas établie » quand elle ne l'est pas. Au-delà de 50 %, le chiffre n'est pas affiché tant qu'une personne n'a pas relu l'écart (voir « Quand un chiffre manque »).",
     ),
   );
 }
@@ -174,6 +175,7 @@ export function renderMethodologie(
   addTradeArrows(main);
   addBorders(main);
   addTradeExclusions(main);
+  addMissingFigures(main);
   addPolitics(main);
   addLexicon(main);
   addLicences(main);

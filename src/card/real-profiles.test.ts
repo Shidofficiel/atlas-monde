@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { type CountryProfile, countryProfile } from "../schema/profile.ts";
-import { visibleText } from "../testing.ts";
+import { present, visibleText } from "../testing.ts";
 import {
   formatApproxMeasure,
   formatDateFr,
@@ -56,13 +56,14 @@ function numbersLeftOver(profile: CountryProfile, shortText: string): string[] {
     economy.exportPartners,
     economy.importPartners,
   ]) {
-    for (const item of list.items) allowed.add(formatPercent(item.sharePct));
+    for (const item of present(list).items)
+      allowed.add(formatPercent(item.sharePct));
   }
   allowed.add(formatApproxMeasure(economy.gdp.value, economy.gdp.unit));
   allowed.add(
     formatApproxMeasure(economy.population.value, economy.population.unit),
   );
-  for (const fact of facts) allowed.add(String(fact.refYear));
+  for (const fact of facts) allowed.add(String(present(fact).refYear));
   for (const leader of [politics.headOfState, politics.headOfGovernment]) {
     allowed.add(formatDateFr(leader.retrievedAt));
   }
@@ -146,7 +147,7 @@ describe("fiche courte, sur les 10 vraies fiches", () => {
       const { economy, politics } = profile;
       const expected = new Map<string, string>([
         ["economy.gdp", economy.gdp.confidence],
-        ["economy.exportPartners", economy.exportPartners.confidence],
+        ["economy.exportPartners", present(economy.exportPartners).confidence],
         ["politics.regime", politics.regime.confidence],
       ]);
       for (const [id, confidence] of expected) {

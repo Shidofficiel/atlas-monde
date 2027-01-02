@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { countryProfile } from "../schema/profile.ts";
-import { fakeProfile } from "../testing.ts";
+import { fakeProfile, present } from "../testing.ts";
 import { productName, reliabilityText, specialtySentence } from "./plain.ts";
 
 const PROFILES_DIR = "public/data/countries";
@@ -19,7 +19,7 @@ const wordCount = (text: string) =>
 
 describe("phrases simples", () => {
   it("remplit le gabarit avec les 3 premiers produits vendus", () => {
-    expect(flat(specialtySentence(fakeProfile()))).toBe(
+    expect(flat(specialtySentence(fakeProfile()) ?? "")).toBe(
       "Ses trois premiers produits vendus : machines et appareils mécaniques ; véhicules terrestres et pièces.",
     );
   });
@@ -27,7 +27,7 @@ describe("phrases simples", () => {
   it("la phrase de chacune des 10 vraies fiches tient en 20 mots au plus", () => {
     expect(realProfiles).toHaveLength(10);
     for (const profile of realProfiles) {
-      const sentence = specialtySentence(profile);
+      const sentence = specialtySentence(profile) ?? "";
       expect(wordCount(sentence), sentence).toBeLessThanOrEqual(20);
     }
   });
@@ -35,7 +35,10 @@ describe("phrases simples", () => {
   it("chaque produit des 10 vraies fiches a un nom simple écrit à la main", () => {
     for (const profile of realProfiles) {
       const { topExports, topImports } = profile.economy;
-      for (const item of [...topExports.items, ...topImports.items]) {
+      for (const item of [
+        ...present(topExports).items,
+        ...present(topImports).items,
+      ]) {
         expect(productName(item), `${profile.iso3} SH ${item.code}`).not.toBe(
           item.labelFr,
         );

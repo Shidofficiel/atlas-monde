@@ -1,10 +1,12 @@
-// The economy figures of one profile: GDP, population, goods exports and imports (each
-// compared with a second source) and the three sector shares.
-import type { CrossCheck, Measure } from "../../src/schema/profile.ts";
+// The economy figures of one profile: GDP, population, goods exports and imports, each
+// compared with a second source. A trade total whose sources contradict each other by more
+// than 50 %, with no human sign-off, becomes an absent fact for that country only.
+import type { Absent, CrossCheck, Measure } from "../../src/schema/profile.ts";
 import { latestNonNull, type Observation } from "../fetch/common.ts";
 import { alignImf } from "../fetch/imf.ts";
 import type { WbKey, WbSnapshot } from "../fetch/worldbank.ts";
-import { compareSources } from "./cross-check.ts";
+import { type AbsenceSource, withheldFact } from "./absent.ts";
+import { compareSources, isWithheld, type Withheld } from "./cross-check.ts";
 import {
   BuildError,
   comtradePageUrl,
@@ -66,7 +68,7 @@ function worldBankMeasure(
   key: "gdp" | "population",
   minYear: number,
   maxYear: number,
-): Measure {
+): Measure | Withheld {
   const { worldbank: wb, imf, notes } = raw;
   const latest = latestWorldBank(wb, key, minYear, maxYear);
   const base: MeasureBase = {
@@ -87,18 +89,27 @@ function worldBankMeasure(
     queryUrl: imfIndicator.queryUrl,
     value: imfValue.value,
   };
-  return withConfidence(
-    base,
-    compareSources(
-      wb.iso3,
-      key,
-      { sourceId: base.sourceId, queryUrl: base.queryUrl, value: latest.value },
-      secondary,
-      latest.year,
-      notes,
-    ),
+  const check = compareSources(
+    wb.iso3,
+    key,
+    { sourceId: base.sourceId, queryUrl: base.queryUrl, value: latest.value },
+    secondary,
+    latest.year,
+    notes,
+  );
+  return isWithheld(check) ? check : withConfidence(base, check);
+}
+
+/** A fiche without GDP or population is not worth publishing: a withheld one stops the build. */
+function required(result: Measure | Withheld): Measure {
+  if (!isWithheld(result)) return result;
+  throw new BuildError(
+    `${result.noteKey} : écart de ${result.deltaPct} % en ${result.refYear} (plus de 50 %) à valider, la fiche ne peut pas se passer de ce chiffre : ajouter { "refYear", "deltaPct", "reviewedAt" } dans « acknowledged » de data/editorial-notes.json après relecture`,
   );
 }
+
+/** A trade total, or the absent fact that stands in for it with what was measured. */
+type TradeTotal = { fact: Measure | Absent; withheld?: Withheld };
 
 /** Goods exports or imports: Comtrade, checked against the World Bank for the same year. */
 function tradeMeasure(
@@ -107,7 +118,7 @@ function tradeMeasure(
   key: "exportsGoods" | "importsGoods",
   minYear: number,
   maxYear: number,
-): Measure {
+): TradeTotal {
   const { worldbank: wb, comtrade, notes } = raw;
   const iso3 = wb.iso3;
   const total = flow === "X" ? comtrade.exports : comtrade.imports;
@@ -130,100 +141,53 @@ function tradeMeasure(
     retrievedAt: comtrade.retrievedAt,
     value: total.totalUsd,
     unit: "USD",
+    ...(comtrade.reporterNote === undefined
+      ? {}
+      : { reporterNote: comtrade.reporterNote }),
   };
   const other = worldBankAtYear(wb, key, comtrade.refYear);
-  if (!other) return withConfidence(base);
-  const secondary = { sourceId: "worldbank", ...other };
-  return withConfidence(
-    base,
-    compareSources(
-      iso3,
-      key,
-      {
-        sourceId: base.sourceId,
-        queryUrl: base.queryUrl,
-        value: total.totalUsd,
-      },
-      secondary,
-      comtrade.refYear,
-      notes,
-    ),
+  if (!other) return { fact: withConfidence(base) };
+  const check = compareSources(
+    iso3,
+    key,
+    {
+      sourceId: base.sourceId,
+      queryUrl: base.queryUrl,
+      value: total.totalUsd,
+    },
+    { sourceId: "worldbank", ...other },
+    comtrade.refYear,
+    notes,
   );
+  if (!isWithheld(check)) return { fact: withConfidence(base, check) };
+  const source: AbsenceSource = {
+    sourceId: base.sourceId,
+    queryUrl: base.queryUrl,
+    humanUrl: base.humanUrl,
+    retrievedAt: base.retrievedAt,
+  };
+  return { fact: withheldFact(check, source), withheld: check };
 }
 
+/** The four figures, and the values that were measured but not published. */
 export function buildMeasures(
   raw: RawCountry,
   minYear: number,
   maxYear: number,
 ) {
+  const exportsGoods = tradeMeasure(raw, "X", "exportsGoods", minYear, maxYear);
+  const importsGoods = tradeMeasure(raw, "M", "importsGoods", minYear, maxYear);
   return {
-    gdp: worldBankMeasure(raw, "gdp", minYear, maxYear),
-    population: worldBankMeasure(raw, "population", minYear, maxYear),
-    exportsGoods: tradeMeasure(raw, "X", "exportsGoods", minYear, maxYear),
-    importsGoods: tradeMeasure(raw, "M", "importsGoods", minYear, maxYear),
-  };
-}
-
-const SECTOR_KEYS = ["agriShare", "industryShare", "servicesShare"] as const;
-
-/** Newest year within the window for which the three sector shares are all known. */
-function latestCommonSectorYear(
-  wb: WbSnapshot,
-  minYear: number,
-  maxYear: number,
-): number {
-  const yearsWithData = SECTOR_KEYS.map((key) => {
-    const indicator = wb.indicators[key];
-    if (!indicator)
-      throw new BuildError(`${wb.iso3} ${key} : indicateur absent`);
-    return new Set(
-      indicator.observations.filter((o) => o.value !== null).map((o) => o.year),
-    );
-  });
-  const [first = new Set<number>()] = yearsWithData;
-  const common = [...first]
-    .filter(
-      (year) =>
-        yearsWithData.every((years) => years.has(year)) &&
-        year >= minYear &&
-        year <= maxYear,
-    )
-    .sort((a, b) => b - a)[0];
-  if (common === undefined)
-    throw new BuildError(
-      `${wb.iso3} : aucune année commune des parts sectorielles entre ${minYear} et ${maxYear}`,
-    );
-  return common;
-}
-
-/** The three shares describe the same year and have a single source: confidence "moyenne". */
-export function buildSectorShares(
-  raw: RawCountry,
-  minYear: number,
-  maxYear: number,
-) {
-  const wb = raw.worldbank;
-  const year = latestCommonSectorYear(wb, minYear, maxYear);
-  const share = (key: (typeof SECTOR_KEYS)[number]): Measure => {
-    const indicator = wb.indicators[key];
-    const found = worldBankAtYear(wb, key, year);
-    if (!indicator || !found)
-      throw new BuildError(`${wb.iso3} ${key} : donnée absente`);
-    return {
-      kind: "measure",
-      sourceId: "worldbank",
-      queryUrl: found.queryUrl,
-      humanUrl: worldBankPageUrl(indicator.indicatorId),
-      refYear: year,
-      retrievedAt: wb.retrievedAt,
-      confidence: "moyenne",
-      value: found.value,
-      unit: "%",
-    };
-  };
-  return {
-    agri: share("agriShare"),
-    industry: share("industryShare"),
-    services: share("servicesShare"),
+    facts: {
+      gdp: required(worldBankMeasure(raw, "gdp", minYear, maxYear)),
+      population: required(
+        worldBankMeasure(raw, "population", minYear, maxYear),
+      ),
+      exportsGoods: exportsGoods.fact,
+      importsGoods: importsGoods.fact,
+    },
+    withheld: [exportsGoods.withheld, importsGoods.withheld].filter(
+      (w) => w !== undefined,
+    ),
   };
 }

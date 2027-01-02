@@ -80,7 +80,7 @@ Les autres sources, en estimation : Banque mondiale 7 appels par pays (environ 6
 **Notes d'écart.**
 - Une note humaine de `editorial-notes.json` passe toujours en premier.
 - Sinon, pour un écart entre la tolérance et 50 %, un gabarit fixe produit : « Écart mesuré de {d} % en {année} (tolérance {t} %) : {a} selon {S1} ({indicateur}), {b} selon {S2} ({indicateur}). La cause de l'écart n'est pas établie. La valeur affichée est celle de {S1}. » La fiabilité reste « faible » et l'avertissement reste dans la vue courte.
-- Au-delà de 50 %, il faut une entrée `acknowledged { refYear, deltaPct, reviewedAt }` écrite par un humain. Sinon le build échoue.
+- Au-delà de 50 %, il faut une entrée `acknowledged { refYear, deltaPct, reviewedAt }` écrite par un humain. Sinon le total du commerce du pays est retenu (fait absent, valeurs dans `data/build-report.json`) et le build continue (N6).
 
 **Carte et données à 40 pays et plus.**
 - La légende compte « N pays avec fiche » à partir de `index.json`. Une fiche est chargée au clic (3 Ko en gzip). Pour 200 entrées, `index.json` fait environ 4 Ko en gzip (**estimé**) et porte aussi `withheld[]`.
@@ -135,7 +135,7 @@ Voies, 2 implémenteurs au plus. Voie A (`scripts/fetch`) : N1, N4, N12, N13. Vo
   Tests (fausse horloge, faux fetch) : 10 pays en 20 appels au plus ; 500 lignes : réponse tronquée, relance par flux ; crash au 6e pays puis `--resume` : aucun appel pour les pays 1 à 5 ; rien n'est publié avant la fin ; le snapshot FRA est identique à l'ancien hors `queryUrl` ; 5 s d'écart et 429 conservés. deps : N1. parallel-safe : no.
 - [x] **N5 Notes d'écart par gabarit** (décision n°3). `scripts/build/cross-check.ts`, `scripts/validate/cross-check.ts`, schéma de `editorial-notes.json`.
   Tests : ZAF.gdp sans note humaine donne le texte exact du gabarit ; 109 % sans `acknowledged` : BuildError qui nomme l'entrée ; `deltaPct` changé : « relire » ; les 4 notes humaines restent inchangées ; aucun mot du gabarit hors lexique (`withTerms`). deps : aucune. parallel-safe : yes (vs N4).
-- [ ] **N6 Faits absents sourcés** (décisions n°4 et 6). `src/schema/profile.ts`, `scripts/build/measures.ts`, `scripts/validate/facts.ts`, `src/card/*`.
+- [x] **N6 Faits absents sourcés** (décisions n°4 et 6). `src/schema/profile.ts`, `scripts/build/measures.ts`, `scripts/validate/facts.ts`, `src/card/*`.
   Tests : CAN (secteurs 2022) donne `absent` avec `lastYear` 2022 ; un PIB, une population ou un régime absent est refusé ; la fiche affiche la phrase, sans aucun chiffre ; axe passe ; `schemaVersion` est présent. deps : N5. parallel-safe : no (`measures.ts`).
 - [ ] **N7 Éligibilité et pays retenus.** `scripts/eligibility.ts` (environ 15 appels), `data/eligibility.json`, `mise run data:eligibility`, `scripts/build/io.ts` (`withheld[]` dans `index.json`), validation.
   Tests (fixtures) : RUS `trade-not-reported` avec 2021 ; VNM `trade-too-old` avec 2023 ; TWN `no-worldbank` ; un pays publié non éligible : erreur qui nomme `data/countries.json` ; une raison devenue fausse : erreur ; index déterministe. deps : N1, N2. parallel-safe : no (`io.ts`).

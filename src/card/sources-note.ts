@@ -1,17 +1,18 @@
 import { el } from "../dom.ts";
-import type { CountryProfile } from "../schema/profile.ts";
+import { type CountryProfile, isAbsent } from "../schema/profile.ts";
 import { formatDateLongFr } from "../text/format.ts";
 import { createInfoButton } from "../ui/term.ts";
-import { type Fact, sourceName } from "./fact.ts";
+import type { Fact } from "./fact.ts";
+import { sourceName } from "./source-name.ts";
 
 const INFO_LABEL = "D'où viennent ces chiffres ?";
 
 const uniqueSorted = (values: string[]): string[] =>
   [...new Set(values)].sort();
 
-/** Les faits qui décrivent une année de données : l'économie et le régime. */
+/** Les faits qui décrivent une année de données : l'économie et le régime (sans les faits absents). */
 function yearFacts({ economy, politics }: CountryProfile): Fact[] {
-  return [
+  const facts = [
     economy.gdp,
     economy.population,
     economy.exportsGoods,
@@ -22,6 +23,7 @@ function yearFacts({ economy, politics }: CountryProfile): Fact[] {
     economy.importPartners,
     politics.regime,
   ];
+  return facts.filter((fact) => !isAbsent(fact));
 }
 
 /**

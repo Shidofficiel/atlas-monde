@@ -1,6 +1,10 @@
 import sources from "../../data/sources.json" with { type: "json" };
 import type { Confidence } from "../schema/primitives.ts";
-import type { CountryProfile, RankedList } from "../schema/profile.ts";
+import {
+  type CountryProfile,
+  isAbsent,
+  type RankedList,
+} from "../schema/profile.ts";
 
 /** Sens des échanges : ce que le pays vend (exportations) ou ce qu'il achète (importations). */
 export type Flow = "sells" | "buys";
@@ -28,17 +32,20 @@ export type OffMapShare = {
   note?: string;
 };
 
+/** D'où vient la liste des partenaires : c'est le pays choisi qui la déclare à cette source. */
+type FlowSource = {
+  id: string;
+  name: string;
+  refYear: number;
+  confidence: Confidence;
+  retrievedAt: string;
+};
+
 export type FlowModel = {
   country: { iso3: string; name: string };
   flow: Flow;
-  /** D'où vient la liste : c'est le pays choisi qui la déclare à cette source. */
-  source: {
-    id: string;
-    name: string;
-    refYear: number;
-    confidence: Confidence;
-    retrievedAt: string;
-  };
+  /** `null` quand la fiche n'a pas de liste de partenaires pour ce sens : aucune flèche à dessiner. */
+  source: FlowSource | null;
   /** Les flèches, dans l'ordre de la source (du plus gros partenaire au plus petit). */
   arrows: TradeArrow[];
   offMap: OffMapShare[];
@@ -111,6 +118,16 @@ export function buildFlowModel(
     flow === "sells"
       ? profile.economy.exportPartners
       : profile.economy.importPartners;
+  const country = { iso3: profile.iso3, name: profile.nameFr };
+  if (isAbsent(list))
+    return {
+      country,
+      flow,
+      source: null,
+      arrows: [],
+      offMap: [],
+      drawnSharePct: 0,
+    };
   const arrows: TradeArrow[] = [];
   const offMap: OffMapShare[] = [];
   for (const item of list.items) {
@@ -132,7 +149,7 @@ export function buildFlowModel(
     }
   }
   return {
-    country: { iso3: profile.iso3, name: profile.nameFr },
+    country,
     flow,
     source: {
       id: list.sourceId,

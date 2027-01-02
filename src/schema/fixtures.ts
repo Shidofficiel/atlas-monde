@@ -52,6 +52,7 @@ export function validProfile(year = 2026): Record<string, unknown> {
     value,
   });
   return {
+    schemaVersion: 2,
     iso3: "FRA",
     nameFr: "France",
     generatedAt: `${year}-12-15`,
@@ -95,6 +96,24 @@ export function validProfile(year = 2026): Record<string, unknown> {
       headOfState: label("Président de la République"),
       headOfGovernment: label("Premier ministre"),
     },
+  };
+}
+
+/** Un fait absent valide (secteurs de l'économie jamais publiés depuis 2022), prêt à être modifié. */
+export function absentFact(
+  changes: Record<string, unknown> = {},
+  year = 2026,
+): Record<string, unknown> {
+  return {
+    kind: "absent",
+    sourceId: "worldbank",
+    queryUrl: "https://example.org/api/worldbank?sectors",
+    humanUrl: "https://example.org/worldbank",
+    retrievedAt: `${year}-12-10`,
+    reason:
+      "la Banque mondiale n'a pas publié de parts récentes pour les trois secteurs",
+    lastYear: 2022,
+    ...changes,
   };
 }
 

@@ -9,7 +9,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { validProfile, withPath } from "../src/schema/fixtures.ts";
+import { absentFact, validProfile, withPath } from "../src/schema/fixtures.ts";
 import { sourcesRegistry } from "../src/schema/registry.ts";
 import { loadRegistry, type Registry } from "./validate/registry.ts";
 import { validateAll, validateProfile } from "./validate.ts";
@@ -18,6 +18,59 @@ const registry: Registry = loadRegistry(".");
 const run = (p: unknown) => validateProfile(p, registry);
 const errorsOf = (path: string, replacement: unknown) =>
   run(withPath(validProfile(), path, replacement));
+
+describe("validateProfile : faits absents", () => {
+  const PATH = "economy.sectorShares";
+
+  it("accepte un fait absent complet, même sans refYear", () => {
+    expect(errorsOf(PATH, absentFact())).toEqual([]);
+  });
+
+  it("accepte un fait absent à la place d'un total et de ses classements", () => {
+    const reason = "les deux sources se contredisent trop (écart de 109 %)";
+    const fact = absentFact({ sourceId: "comtrade", reason });
+    for (const key of ["exportsGoods", "topExports", "exportPartners"])
+      expect(errorsOf(`economy.${key}`, fact)).toEqual([]);
+  });
+
+  it.each(["reason", "queryUrl", "retrievedAt", "sourceId"])(
+    "refuse un fait absent sans %s",
+    (key) => {
+      const errors = errorsOf(PATH, { ...absentFact(), [key]: undefined });
+      expect(errors.join("\n")).toMatch(
+        new RegExp(`economy\\.sectorShares.*${key}`),
+      );
+    },
+  );
+
+  it("refuse une source absente du registre", () => {
+    expect(
+      errorsOf(PATH, absentFact({ sourceId: "inconnue" })).join("\n"),
+    ).toMatch(/economy\.sectorShares\.sourceId inconnu/);
+  });
+
+  it("refuse une date de récupération trop ancienne ou postérieure", () => {
+    expect(
+      errorsOf(PATH, absentFact({ retrievedAt: "2026-11-14" })).join("\n"),
+    ).toMatch(/30 j/);
+    expect(
+      errorsOf(PATH, absentFact({ retrievedAt: "2026-12-16" })).join("\n"),
+    ).toMatch(/postérieur/);
+  });
+
+  it("refuse une dernière année connue postérieure à generatedAt", () => {
+    expect(errorsOf(PATH, absentFact({ lastYear: 2027 })).join("\n")).toMatch(
+      /lastYear.*postérieur/,
+    );
+  });
+
+  it("refuse un fait absent à la place du PIB, de la population ou du régime", () => {
+    for (const path of ["economy.gdp", "economy.population", "politics.regime"])
+      expect(errorsOf(path, absentFact()).join("\n")).toMatch(
+        new RegExp(path.replace(".", "\\.")),
+      );
+  });
+});
 
 describe("validateProfile", () => {
   it("accepte une fiche valide", () => {

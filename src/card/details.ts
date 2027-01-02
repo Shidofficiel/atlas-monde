@@ -1,5 +1,9 @@
 import { el } from "../dom.ts";
-import type { CountryProfile } from "../schema/profile.ts";
+import {
+  type Absent,
+  type CountryProfile,
+  isAbsent,
+} from "../schema/profile.ts";
 import { formatDateFr } from "../text/format.ts";
 import { PRODUCTS } from "../text/trade-words.ts";
 import { createTerm } from "../ui/term.ts";
@@ -19,6 +23,34 @@ const shareOfGdp = (sector: string): Label => [
   ")",
 ];
 
+/** Les trois parts, ou l'unique fait absent qui les remplace. */
+function sectorFacts(
+  shares: CountryProfile["economy"]["sectorShares"],
+  fact: (id: string, label: Label, value: Fact | Absent) => HTMLElement,
+): HTMLElement[] {
+  if (isAbsent(shares))
+    return [
+      fact(
+        "economy.sectorShares",
+        shareOfGdp("Agriculture, industrie et services"),
+        shares,
+      ),
+    ];
+  return [
+    fact("economy.sectorShares.agri", shareOfGdp("Agriculture"), shares.agri),
+    fact(
+      "economy.sectorShares.industry",
+      shareOfGdp("Industrie"),
+      shares.industry,
+    ),
+    fact(
+      "economy.sectorShares.services",
+      shareOfGdp("Services"),
+      shares.services,
+    ),
+  ];
+}
+
 function economySection(
   economy: CountryProfile["economy"],
   today: Date,
@@ -26,7 +58,7 @@ function economySection(
   const fact = (
     id: string,
     label: Label,
-    value: Fact,
+    value: Fact | Absent,
     showProductCodes = false,
   ) => renderFact(value, { id, label, today, showProductCodes });
 
@@ -74,21 +106,7 @@ function economySection(
       ["Principaux fournisseurs"],
       economy.importPartners,
     ),
-    fact(
-      "economy.sectorShares.agri",
-      shareOfGdp("Agriculture"),
-      economy.sectorShares.agri,
-    ),
-    fact(
-      "economy.sectorShares.industry",
-      shareOfGdp("Industrie"),
-      economy.sectorShares.industry,
-    ),
-    fact(
-      "economy.sectorShares.services",
-      shareOfGdp("Services"),
-      economy.sectorShares.services,
-    ),
+    ...sectorFacts(economy.sectorShares, fact),
   ];
 }
 

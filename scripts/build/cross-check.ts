@@ -21,10 +21,22 @@ const TOLERANCE_PCT: Record<CrossKey, number> = {
 /** Above this gap (in %) no template is enough: a human must have reviewed the figure. */
 const TEMPLATE_MAX_GAP_PCT = 50;
 
-const SIGN_OFF_HINT =
-  'ajouter { "refYear", "deltaPct", "reviewedAt" } dans « acknowledged » de data/editorial-notes.json après relecture';
-
 type Gap = { deltaPct: number; refYear: number; tolerancePct: number };
+
+/**
+ * A gap above the template limit that no human has signed off: the figure is not published.
+ * It carries what was measured, so the build report can show it.
+ */
+export type Withheld = Gap & {
+  kind: "withheld";
+  /** « FRA.exportsGoods »: the key of the entries of data/editorial-notes.json. */
+  noteKey: string;
+  primary: GapSide;
+  secondary: GapSide;
+};
+
+export const isWithheld = (result: object): result is Withheld =>
+  "kind" in result && result.kind === "withheld";
 
 /** A note written by a human: it must still describe the gap the data gives today. */
 function humanNote(
@@ -39,13 +51,12 @@ function humanNote(
   return editorial.note;
 }
 
-/** A human's sign-off on a gap above the template limit: required, and tied to that gap. */
-function checkSignOff(noteKey: string, gap: Gap, notes: EditorialNotes): void {
-  const signOff = notes.acknowledged[noteKey];
-  if (!signOff)
-    throw new BuildError(
-      `${noteKey} : écart de ${gap.deltaPct} % en ${gap.refYear} (plus de ${TEMPLATE_MAX_GAP_PCT} %) à valider, valeur non publiée : ${SIGN_OFF_HINT}`,
-    );
+/** A human's sign-off on a gap above the template limit must describe the gap of today. */
+function checkSignOff(
+  noteKey: string,
+  signOff: { refYear: number; deltaPct: number },
+  gap: Gap,
+): void {
   if (signOff.refYear !== gap.refYear || signOff.deltaPct !== gap.deltaPct)
     throw new BuildError(
       `${noteKey} : la relecture décrit ${signOff.deltaPct} % en ${signOff.refYear}, les données donnent ${gap.deltaPct} % en ${gap.refYear} : relire l'écart`,
@@ -53,9 +64,10 @@ function checkSignOff(noteKey: string, gap: Gap, notes: EditorialNotes): void {
 }
 
 /**
- * The note that goes with a cross-check, or undefined when the sources agree. A human note
- * always comes first. Otherwise the template describes a gap up to 50 %; a larger one is only
- * published once a human has signed it off.
+ * The note that goes with a cross-check, `undefined` when the sources agree, or "withheld"
+ * when the gap is above 50 % and no human has signed it off. A human note always comes first.
+ * Otherwise the template describes a gap up to 50 %; a larger one is only published once a
+ * human has signed it off.
  */
 function noteFor(
   noteKey: string,
@@ -63,7 +75,7 @@ function noteFor(
   gap: Gap,
   notes: EditorialNotes,
   describe: () => string,
-): string | undefined {
+): string | undefined | "withheld" {
   const editorial = notes.crosscheck[noteKey];
   const signedOff = notes.acknowledged[noteKey];
   if (status === "ok") {
@@ -80,15 +92,20 @@ function noteFor(
       );
     return humanNote(noteKey, editorial, gap);
   }
-  if (gap.deltaPct > TEMPLATE_MAX_GAP_PCT) checkSignOff(noteKey, gap, notes);
-  else if (signedOff)
+  if (gap.deltaPct > TEMPLATE_MAX_GAP_PCT) {
+    if (!signedOff) return "withheld";
+    checkSignOff(noteKey, signedOff, gap);
+  } else if (signedOff)
     throw new BuildError(
       `${noteKey} : relecture inutile, l'écart (${gap.deltaPct} %) ne dépasse pas ${TEMPLATE_MAX_GAP_PCT} % : la supprimer`,
     );
   return describe();
 }
 
-/** Compares two values, rounds the gap like the validator expects and attaches its note. */
+/**
+ * Compares two values, rounds the gap like the validator expects and attaches its note.
+ * Returns `Withheld` instead when the gap is too large and no human has reviewed it.
+ */
 export function compareSources(
   iso3: string,
   key: CrossKey,
@@ -96,7 +113,7 @@ export function compareSources(
   secondary: GapSide,
   refYear: number,
   notes: EditorialNotes,
-): CrossCheck {
+): CrossCheck | Withheld {
   const tolerancePct = TOLERANCE_PCT[key];
   const deltaPct = round2(
     crossCheck(primary.value, secondary.value, tolerancePct).deltaPct,
@@ -112,8 +129,11 @@ export function compareSources(
     status,
   } as const;
   const gap = { deltaPct, refYear, tolerancePct };
-  const note = noteFor(`${iso3}.${key}`, status, gap, notes, () =>
+  const noteKey = `${iso3}.${key}`;
+  const note = noteFor(noteKey, status, gap, notes, () =>
     gapNote({ key, ...gap, primary, secondary }),
   );
+  if (note === "withheld")
+    return { kind: "withheld", noteKey, ...gap, primary, secondary };
   return note === undefined ? check : { ...check, note };
 }

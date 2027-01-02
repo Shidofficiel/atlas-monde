@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildProfile } from "../build-profiles.ts";
-import { ASOF, clone, raw } from "./test-support.ts";
+import { ASOF, clone, present, raw } from "./test-support.ts";
 
 describe("buildProfile : confiance et recoupement", () => {
   it("recoupement ok : confiance élevée, sans note", () => {
@@ -18,13 +18,15 @@ describe("buildProfile : confiance et recoupement", () => {
       ...(r.worldbank.indicators.exportsGoods as object),
       observations: obs.filter((o) => o.year !== r.comtrade.refYear),
     } as never;
-    const { exportsGoods } = buildProfile(r, ASOF).economy;
+    const exportsGoods = present(buildProfile(r, ASOF).economy.exportsGoods);
     expect(exportsGoods.confidence).toBe("moyenne");
     expect(exportsGoods.crossCheck).toBeUndefined();
   });
 
   it("les parts sectorielles n'ont qu'une source : confiance moyenne", () => {
-    const { sectorShares } = buildProfile(raw("FRA"), ASOF).economy;
+    const sectorShares = present(
+      buildProfile(raw("FRA"), ASOF).economy.sectorShares,
+    );
     for (const s of Object.values(sectorShares))
       expect(s.confidence).toBe("moyenne");
   });
@@ -67,10 +69,10 @@ describe("buildProfile : confiance et recoupement", () => {
 
   it("la confiance des classements suit celle du total du même flux", () => {
     const mar = buildProfile(raw("MAR"), ASOF).economy;
-    expect(mar.exportsGoods.confidence).toBe("faible");
-    expect(mar.topExports.confidence).toBe("faible");
-    expect(mar.exportPartners.confidence).toBe("faible");
+    expect(present(mar.exportsGoods).confidence).toBe("faible");
+    expect(present(mar.topExports).confidence).toBe("faible");
+    expect(present(mar.exportPartners).confidence).toBe("faible");
     const fra = buildProfile(raw("FRA"), ASOF).economy;
-    expect(fra.topExports.confidence).toBe("moyenne");
+    expect(present(fra.topExports).confidence).toBe("moyenne");
   });
 });

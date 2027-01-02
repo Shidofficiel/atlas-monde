@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validProfile, withPath } from "./fixtures.ts";
+import { absentFact, validProfile, withPath } from "./fixtures.ts";
 import { countryProfile } from "./profile.ts";
 
 describe("countryProfile", () => {
@@ -32,5 +32,58 @@ describe("countryProfile", () => {
     );
     const r = countryProfile.safeParse(p);
     expect(r.success).toBe(false);
+  });
+
+  it("exige la version 2 du format", () => {
+    for (const version of [undefined, 1, 3]) {
+      const profile = withPath(validProfile(), "schemaVersion", version);
+      expect(countryProfile.safeParse(profile).success).toBe(false);
+    }
+  });
+});
+
+describe("faits absents", () => {
+  const parses = (path: string, fact: unknown) =>
+    countryProfile.safeParse(withPath(validProfile(), path, fact)).success;
+
+  it.each([
+    "economy.sectorShares",
+    "economy.exportsGoods",
+    "economy.importsGoods",
+    "economy.topExports",
+    "economy.topImports",
+    "economy.exportPartners",
+    "economy.importPartners",
+  ])("accepte un fait absent à la place de %s", (path) => {
+    expect(parses(path, absentFact())).toBe(true);
+  });
+
+  it.each([
+    "economy.gdp",
+    "economy.population",
+    "politics.regime",
+    "politics.headOfState",
+  ])("refuse un fait absent à la place de %s", (path) => {
+    expect(parses(path, absentFact())).toBe(false);
+  });
+
+  it.each([
+    ["reason", undefined],
+    ["reason", "  "],
+    ["sourceId", undefined],
+    ["queryUrl", undefined],
+    ["queryUrl", "http://example.org/api"],
+    ["humanUrl", undefined],
+    ["retrievedAt", undefined],
+    ["retrievedAt", "2026-02-30"],
+    ["lastYear", 2022.5],
+  ])("refuse un fait absent dont %s vaut %j", (key, value) => {
+    const fact = { ...absentFact(), [key]: value };
+    expect(parses("economy.sectorShares", fact)).toBe(false);
+  });
+
+  it("la dernière année connue est facultative", () => {
+    const { lastYear: _omitted, ...withoutYear } = absentFact();
+    expect(parses("economy.sectorShares", withoutYear)).toBe(true);
   });
 });

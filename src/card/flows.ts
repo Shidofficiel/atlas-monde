@@ -20,6 +20,9 @@ const CAPTIONS: Record<Flow, string> = {
   buys: "Les flèches arrivent à ce pays depuis ses 5 premiers fournisseurs.",
 };
 
+const NO_PARTNERS_TEXT =
+  "Aucune flèche : la liste des partenaires n'est pas disponible pour ce sens (voir les détails).";
+
 /**
  * Le panneau des échanges de la fiche : la liste des partenaires dessinés (le
  * survol d'une ligne allume sa flèche) et, à part, ce qui n'a pas de flèche.
@@ -53,8 +56,14 @@ export function createFlowsPanel(handlers: FlowsHandlers): FlowsPanel {
     caption.textContent = CAPTIONS[model.flow];
     list.replaceChildren(...model.arrows.map((a) => partnerRow(a, handlers)));
     offMap.replaceChildren(...offMapContent(model));
-    provenance.setAttribute("data-confidence", model.source.confidence);
-    provenance.textContent = `Chiffres déclarés par ce pays à ${model.source.name}, année ${model.source.refYear}. Fiabilité : ${reliabilityText(model.source.confidence)}.`;
+    const { source } = model;
+    if (source === null) {
+      provenance.removeAttribute("data-confidence");
+      provenance.textContent = NO_PARTNERS_TEXT;
+      return;
+    }
+    provenance.setAttribute("data-confidence", source.confidence);
+    provenance.textContent = `Chiffres déclarés par ce pays à ${source.name}, année ${source.refYear}. Fiabilité : ${reliabilityText(source.confidence)}.`;
   }
 
   return { element, update };

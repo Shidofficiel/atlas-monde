@@ -45,6 +45,9 @@ const readAll = (root: string): Record<string, string> => {
   );
 };
 
+const readReport = (root: string) =>
+  JSON.parse(readFileSync(join(root, "data/build-report.json"), "utf8"));
+
 describe("buildAll", () => {
   it("deux exécutions donnent des octets identiques", () => {
     const root = sandbox();
@@ -67,6 +70,38 @@ describe("buildAll", () => {
   it("les 10 fiches passent validate", () => {
     const root = sandbox();
     expect(buildAll(root)).toEqual([]);
+    expect(validateAll(root)).toEqual([]);
+  });
+
+  it("sans valeur retenue, le rapport de build est vide", () => {
+    const root = sandbox();
+    expect(buildAll(root)).toEqual([]);
+    expect(readReport(root)).toEqual({ withheld: [] });
+    expect(readFileSync("data/build-report.json", "utf8")).toBe(
+      readFileSync(join(root, "data/build-report.json"), "utf8"),
+    );
+  });
+
+  it("un écart de plus de 50 % sans relecture retient ce pays seulement : le build réussit", () => {
+    const root = sandbox();
+    expect(buildAll(root)).toEqual([]);
+    const normal = readAll(root);
+    const file = join(root, "data/raw/comtrade/FRA.json");
+    const snap = JSON.parse(readFileSync(file, "utf8"));
+    snap.exports.totalUsd *= 3;
+    writeFileSync(file, JSON.stringify(snap));
+    expect(buildAll(root)).toEqual([]);
+
+    const fiches = readAll(root);
+    const fra = JSON.parse(fiches["FRA.json"] ?? "");
+    expect(fra.economy.exportsGoods.kind).toBe("absent");
+    expect(fra.economy.exportsGoods.reason).toMatch(/se contredisent trop/);
+    expect(fra.economy.importsGoods.kind).toBe("measure");
+    for (const [name, content] of Object.entries(fiches))
+      if (name !== "FRA.json") expect(content).toBe(normal[name]);
+    expect(readReport(root).withheld).toMatchObject([
+      { key: "FRA.exportsGoods", primary: { value: snap.exports.totalUsd } },
+    ]);
     expect(validateAll(root)).toEqual([]);
   });
 
