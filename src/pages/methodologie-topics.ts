@@ -1,8 +1,8 @@
+// Les sujets précis de la page Méthodologie : flèches, frontières, commerce et politique.
 import { el } from "../dom.ts";
 import { createTerm } from "../ui/term.ts";
 import { list, para, section } from "./layout.ts";
 
-/** Les sujets précis de la page Méthodologie : flèches, frontières, commerce et politique. */
 export function addTradeArrows(main: HTMLElement): void {
   section(
     main,

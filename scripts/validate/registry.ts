@@ -8,6 +8,7 @@ import {
 
 export type Registry = { sourceIds: Set<string>; crosscheck: CrosscheckConfig };
 
+/** Lit et analyse un fichier JSON. */
 export function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, "utf8"));
 }
