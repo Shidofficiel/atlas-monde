@@ -50,7 +50,13 @@ const absent = z.strictObject({
   humanUrl: httpsUrl,
   retrievedAt: isoDate,
   /** Short plain French, lower case and without final full stop: « les deux sources se contredisent trop ». */
-  reason: z.string().trim().min(1),
+  reason: z
+    .string()
+    .trim()
+    .min(1)
+    .refine((reason) => !reason.endsWith("."), {
+      message: "la raison s'écrit sans point final",
+    }),
   lastYear: refYear.optional(),
 });
 export type Absent = z.infer<typeof absent>;

@@ -70,6 +70,7 @@ describe("faits absents", () => {
   it.each([
     ["reason", undefined],
     ["reason", "  "],
+    ["reason", "les sources se contredisent."],
     ["sourceId", undefined],
     ["queryUrl", undefined],
     ["queryUrl", "http://example.org/api"],
