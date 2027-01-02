@@ -10,7 +10,7 @@ export type ZoomOptions = {
   homeFocus: [number, number];
   /** Appelé à chaque changement de zoom avec l'échelle courante. */
   onZoom?: (scale: number) => void;
-  /** Appelé quand un déplacement ou un zoom s'arrête (pas sur un simple clic). */
+  /** Appelé quand un déplacement ou un zoom s'arrête (un simple clic en est un aussi, sans mouvement). */
   onEnd?: () => void;
 };
 

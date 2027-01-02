@@ -53,15 +53,19 @@ export function createMap(
   const hatch = createHatch();
   const layer = svgEl("g");
   const labelsLayer = createLabelsLayer(countries, projection);
+  let hasMoved = false;
   svg.append(hatch.defs, layer);
   const zoom = createZoom(svg, layer, {
     homeFocus: homeFocus(projection),
     onZoom: (scale) => {
       hatch.setZoom(scale);
       labelsLayer.setMoving(true);
+      hasMoved = true;
     },
     onEnd: () => {
-      relayoutLabels();
+      // Un simple clic termine aussi un « zoom » : rien à replacer s'il n'a rien bougé.
+      if (hasMoved) relayoutLabels();
+      hasMoved = false;
       labelsLayer.setMoving(false);
     },
   });

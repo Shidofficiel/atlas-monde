@@ -80,7 +80,8 @@ export function labelView(
 /**
  * Choisit les noms à écrire, du plus important au moins important : d'abord
  * les pays avec fiche, puis les plus grands. Un nom est gardé s'il ne touche
- * aucun nom déjà gardé ; un pays sans fiche trop petit pour son nom n'en a pas.
+ * aucun nom déjà gardé. Un pays sans fiche trop petit pour son nom n'en a pas ;
+ * un pays avec fiche trop petit pour son nom l'a à côté de lui.
  */
 export function placeLabels(
   requests: readonly LabelRequest[],
@@ -115,13 +116,13 @@ function place(
 
   const fontPx = hasProfile && !view.compact ? PROFILE_FONT_PX : OTHER_FONT_PX;
   const size = textSize(site.text, fontPx * view.unit);
-  if (!hasProfile && !isWorthNaming(site, country, size, view)) {
-    return undefined;
-  }
+  const fits = fitsInside(country, size);
+  if (!hasProfile && !(fits && isBigEnough(site, view))) return undefined;
 
   const anchor = { x: x + k * site.anchor[0], y: y + k * site.anchor[1] };
   const gap = MARGIN_PX * view.unit;
-  const spots = hasProfile ? [centered, ...beside] : [centered];
+  // Seul un pays avec fiche trop petit pour son nom peut l'avoir à côté de lui.
+  const spots = hasProfile && !fits ? [centered, ...beside] : [centered];
   for (const spot of spots) {
     const centre = spot(anchor, country, size, gap);
     const box = boxAround(centre, size);
@@ -141,21 +142,17 @@ function place(
   return undefined;
 }
 
-/** Un pays sans fiche est nommé s'il est assez grand : son nom tient dedans (et, sur petit écran, il pèse dans la fenêtre). */
-function isWorthNaming(
-  site: LabelSite,
-  country: Bounds,
-  size: Size,
-  view: LabelView,
-): boolean {
-  const fits =
-    size.width <= country.x1 - country.x0 &&
-    size.height <= country.y1 - country.y0;
-  if (!view.compact) return fits;
+const fitsInside = (country: Bounds, size: Size): boolean =>
+  size.width <= country.x1 - country.x0 &&
+  size.height <= country.y1 - country.y0;
+
+/** Sur petit écran, un pays sans fiche doit peser assez dans la fenêtre ; ailleurs, aucune condition. */
+function isBigEnough(site: LabelSite, view: LabelView): boolean {
+  if (!view.compact) return true;
   const visibleArea =
     (view.visible.x1 - view.visible.x0) * (view.visible.y1 - view.visible.y0);
   const areaShare = (site.area * view.transform.k ** 2) / visibleArea;
-  return fits && areaShare >= COMPACT_MIN_AREA_SHARE;
+  return areaShare >= COMPACT_MIN_AREA_SHARE;
 }
 
 function onScreen(bounds: Bounds, { k, x, y }: LabelView["transform"]): Bounds {

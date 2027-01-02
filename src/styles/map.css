@@ -93,8 +93,10 @@
   user-select: none;
   transition: opacity var(--dur-fast) var(--ease-out);
 }
+/* Masqués d'un coup (ils seraient étirés par le zoom), ils reviennent en fondu. */
 .country-labels[data-moving] {
   opacity: 0;
+  transition: none;
 }
 .country-label {
   font-family: var(--font-sans);

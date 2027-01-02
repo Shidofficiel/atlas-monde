@@ -136,6 +136,13 @@ describe("placeLabels", () => {
     expect(boxes[0] && boxes[1] && overlap(boxes[0], boxes[1])).toBe(false);
   });
 
+  it("ne déplace pas hors de son pays le nom d'un grand pays qui en touche un autre", () => {
+    const first = { site: fakeSite("AAA", 300, 200), hasProfile: true };
+    const second = { site: fakeSite("BBB", 310, 200), hasProfile: true };
+    const names = placeLabels([first, second], wholeWorld).map((l) => l.iso3);
+    expect(names).toEqual(["AAA"]);
+  });
+
   it("n'écrit pas ce qui est hors de la fenêtre", () => {
     const view = zoomedOn("JPN", 8);
     const names = placeLabels(requests, view).map((l) => l.iso3);
