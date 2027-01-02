@@ -1,8 +1,7 @@
 import { parseHash, watchHash, writeHash } from "./app/hash.ts";
+import { createShell } from "./app/shell.ts";
 import { createStore } from "./app/store.ts";
 import { type CardOptions, createCard } from "./card/card.ts";
-import { createFlowToggle } from "./card/flow-toggle.ts";
-import { el } from "./dom.ts";
 import { createFlowModelSelector, type Flow } from "./flows/model.ts";
 import { type Country, indexByIso3 } from "./geo/countries.ts";
 import { createMap } from "./map/map.ts";
@@ -16,14 +15,8 @@ import "./styles/shell.css";
 import "./styles/term.css";
 import "./styles/tokens.css";
 import type { CountryProfile } from "./schema/profile.ts";
-import { createBordersLine } from "./ui/borders-line.ts";
-import { createCardFrame } from "./ui/card-frame.ts";
-import { createFlowsLegend } from "./ui/flows-legend.ts";
-import { createLegend } from "./ui/legend.ts";
 import { createMotionToggle } from "./ui/motion-toggle.ts";
 import { createSearch } from "./ui/search.ts";
-import { createToast } from "./ui/toast.ts";
-import { createTopbar } from "./ui/topbar.ts";
 
 type State = {
   selected: string | null;
@@ -55,33 +48,24 @@ export function mountApp(
     highlight: null,
   });
   restoreMinimalMotion();
-  const mapHost = el("main", undefined, { class: "map-host" });
-  const card = createCardFrame({ onClose: closeCard });
-  const flowToggle = createFlowToggle((flow) =>
-    store.set({ flow, highlight: null }),
-  );
-  card.toolbar.append(flowToggle.element);
-  const toast = createToast();
-  const legend = createLegend();
-  const flowsLegend = createFlowsLegend();
-  legend.append(flowsLegend.element);
-  const topbar = createTopbar(
-    createSearch({
+  const {
+    mapHost,
+    card,
+    flowToggle,
+    toast,
+    legend,
+    flowsLegend,
+    topbar,
+    bordersLine,
+  } = createShell(root, {
+    search: createSearch({
       countries,
       coverage: () => store.get().coverage,
       onChoose: openCountry,
     }),
-  );
-  const bordersLine = createBordersLine();
-  root.replaceChildren(
-    topbar,
-    mapHost,
-    card.element,
-    card.status,
-    legend,
-    bordersLine,
-    toast.element,
-  );
+    onCloseCard: closeCard,
+    onFlowChange: (flow) => store.set({ flow, highlight: null }),
+  });
 
   const cardContent = createCard(card.body, {
     ...cardOptions,

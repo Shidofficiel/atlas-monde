@@ -1,16 +1,11 @@
 import { geoPath } from "d3-geo";
-import type { ZoomTransform } from "d3-zoom";
 import { svgEl } from "../dom.ts";
 import type { FlowModel } from "../flows/model.ts";
 import type { Country } from "../geo/countries.ts";
 import { createZoomControls } from "./controls.ts";
 import { createFlowTooltip } from "./flow-tooltip.ts";
-import {
-  fitTransform,
-  flowFramePoints,
-  insetsFromObstacles,
-  type Rect,
-} from "./frame.ts";
+import type { Rect } from "./frame.ts";
+import { createFramer } from "./framer.ts";
 import { createHatch } from "./hatch.ts";
 import { labelView } from "./labels/placement.ts";
 import { labelSite } from "./labels/site.ts";
@@ -108,10 +103,6 @@ export function createMap(
   });
 
   let selected: string | null = null;
-  /** Les flèches sur lesquelles la vue est cadrée ; `null` tant que la vue est celle de départ. */
-  let framedModel: FlowModel | null = null;
-  /** La vue choisie par le cadrage : tant qu'elle est intacte, l'utilisateur n'a pas touché à la carte. */
-  let framedView: ZoomTransform | null = null;
   let coverage: ReadonlySet<string> | null = null;
 
   const countriesLayer = createCountriesLayer(countries, toPath, {
@@ -133,10 +124,7 @@ export function createMap(
   function select(iso3: string | null): void {
     selected = iso3 !== null && byIso3.has(iso3) ? iso3 : null;
     updateLayers();
-    if (selected === null && framedModel !== null) {
-      framedModel = null;
-      zoom.reset();
-    }
+    if (selected === null) framer.release();
   }
 
   function setCoverage(next: ReadonlySet<string> | null): void {
@@ -152,29 +140,7 @@ export function createMap(
 
   function setFlows(model: FlowModel | null, highlight: string | null): void {
     flowsLayer.update({ model, highlight });
-    if (model !== null && model !== framedModel) frame(model);
-  }
-
-  /** Zoome sur le pays et ses flèches, dans la part de l'écran que rien ne recouvre. */
-  function frame(model: FlowModel): void {
-    framedModel = model;
-    const viewport = zoom.viewport();
-    const insets = insetsFromObstacles(viewport, [
-      ...(options.obstacles?.() ?? []),
-      controls.getBoundingClientRect(),
-    ]);
-    framedView = zoom.moveTo(
-      fitTransform(flowFramePoints(model, anchors), viewport, insets),
-    );
-  }
-
-  /** Un changement de taille recadre la vue, sauf si l'utilisateur l'a déplacée depuis. */
-  function reframeAfterResize(): void {
-    if (framedModel === null || framedView === null) return;
-    const { k, x, y } = zoom.transform();
-    if (k === framedView.k && x === framedView.x && y === framedView.y) {
-      frame(framedModel);
-    }
+    if (model !== null) framer.show(model);
   }
 
   /** Les pointes de flèche gardent leur taille à l'écran, quel que soit le zoom. */
@@ -194,6 +160,15 @@ export function createMap(
   }
 
   const controls = createZoomControls(zoom, options.extraControls);
+  const framer = createFramer({
+    zoom,
+    anchors,
+    // Les boutons de zoom sont connus de la carte, le reste vient de l'appelant.
+    obstacles: () => [
+      ...(options.obstacles?.() ?? []),
+      controls.getBoundingClientRect(),
+    ],
+  });
   host.append(controls, svg);
   // Hors de `host`, qui forme son propre empilement : l'infobulle passerait sous la fiche.
   (host.parentElement ?? host).append(flowTooltip.element);
@@ -204,7 +179,7 @@ export function createMap(
   const relayoutOnResize = debounced(() => {
     relayoutLabels();
     syncFlowSize();
-    reframeAfterResize();
+    framer.refitAfterResize();
   }, RESIZE_DELAY_MS);
   window.addEventListener("resize", relayoutOnResize);
 
