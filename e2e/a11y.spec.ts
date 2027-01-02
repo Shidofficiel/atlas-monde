@@ -15,6 +15,12 @@ async function openFrance(page: Page): Promise<void> {
   await openMap(page);
   await page.locator('path[data-iso3="FRA"]').dispatchEvent("click");
   await expect(page.locator("[data-short]")).toBeVisible();
+  // Axe mesure le contraste d'après l'opacité du moment : on attend la fin du fondu d'entrée de la fiche.
+  await page
+    .locator(".card")
+    .evaluate((card) =>
+      Promise.all(card.getAnimations().map((a) => a.finished)),
+    );
 }
 
 /** Lance axe sur la page telle qu'elle est et échoue avec la liste lisible des violations. */
