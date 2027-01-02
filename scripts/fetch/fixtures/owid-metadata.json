@@ -1,0 +1,18 @@
+{
+  "chart": {
+    "title": "Democracy",
+    "citation": "V-Dem (2026)",
+    "originalChartUrl": "https://ourworldindata.org/grapher/political-regime?v=1&csvType=full&useColumnShortNames=true"
+  },
+  "columns": {
+    "regime_row_owid": {
+      "titleShort": "Political regime",
+      "descriptionShort": "Identifies the political regime of a country by distinguishing between closed autocracies, electoral autocracies, electoral democracies, and liberal democracies.",
+      "timespan": "1789-2025",
+      "lastUpdated": "2026-03-17",
+      "citationShort": "V-Dem (2026) – processed by Our World in Data",
+      "citationLong": "V-Dem (2026) – processed by Our World in Data. “Political regime” [dataset]. V-Dem, “Democracy report v16” [original data]."
+    }
+  },
+  "dateDownloaded": "2027-01-02"
+}

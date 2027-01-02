@@ -4,16 +4,21 @@ import { describe, expect, it } from "vitest";
 import { crossCheck } from "../../src/crosscheck.ts";
 import { latestNonNull, MVP_ISO3 } from "./common.ts";
 import { alignImf, imfSnapshot } from "./imf.ts";
+import { OWID_CSV_URL, owidSnapshot } from "./owid.ts";
+import { wikidataQueryUrl, wikidataSnapshot } from "./wikidata.ts";
 import { WB_INDICATORS, wbSnapshot } from "./worldbank.ts";
 
 const read = (dir: string, iso3: string): unknown =>
   JSON.parse(readFileSync(join("data/raw", dir, `${iso3}.json`), "utf8"));
 
 describe("snapshots versionnés (hors ligne)", () => {
-  it.each(["worldbank", "imf"])("%s : un fichier par pays du MVP", (dir) => {
-    const files = readdirSync(join("data/raw", dir)).sort();
-    expect(files).toEqual(MVP_ISO3.map((c) => `${c}.json`).sort());
-  });
+  it.each(["worldbank", "imf", "owid", "wikidata"])(
+    "%s : un fichier par pays du MVP",
+    (dir) => {
+      const files = readdirSync(join("data/raw", dir)).sort();
+      expect(files).toEqual(MVP_ISO3.map((c) => `${c}.json`).sort());
+    },
+  );
 
   it.each(MVP_ISO3)(
     "%s : snapshots valides, requête et date enregistrées",
@@ -57,6 +62,20 @@ describe("snapshots versionnés (hors ligne)", () => {
           ).toBeLessThan(50);
         }
       }
+    },
+  );
+
+  it.each(MVP_ISO3)(
+    "%s : politique, requête exacte et date enregistrées",
+    (iso3) => {
+      const owid = owidSnapshot.parse(read("owid", iso3));
+      const wd = wikidataSnapshot.parse(read("wikidata", iso3));
+      expect(owid.iso3).toBe(iso3);
+      expect(wd.iso3).toBe(iso3);
+      expect(owid.queryUrl).toBe(OWID_CSV_URL);
+      expect(wd.queryUrl).toBe(wikidataQueryUrl(iso3));
+      for (const snap of [owid, wd])
+        expect(snap.retrievedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     },
   );
 });

@@ -5,7 +5,9 @@
       "name": "World Development Indicators",
       "publisher": "Banque mondiale",
       "license": "CC BY 4.0",
-      "methodologyUrl": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889386-developer-information-overview"
+      "methodologyUrl": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889386-developer-information-overview",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+      "attribution": "Banque mondiale, World Development Indicators, licence CC BY 4.0. Les valeurs sont reprises sans modification (arrondi d'affichage seul)."
     },
     {
       "id": "imf",
@@ -26,7 +28,9 @@
       "name": "Regimes of the World (V-Dem), via Our World in Data",
       "publisher": "V-Dem Institute, Our World in Data",
       "license": "CC BY-SA 4.0",
-      "methodologyUrl": "https://ourworldindata.org/grapher/political-regime"
+      "methodologyUrl": "https://ourworldindata.org/grapher/political-regime",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+      "attribution": "V-Dem (2026), « Democracy report v16 » : classification « Regimes of the World » (Lührmann, Tannenberg et Lindberg, 2018), traitée par Our World in Data. Licence CC BY-SA 4.0. Modifications : sélection de 10 pays, libellés traduits en français."
     },
     {
       "id": "wikidata",

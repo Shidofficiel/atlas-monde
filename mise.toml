@@ -35,6 +35,8 @@ run = [
   "node scripts/fetch/worldbank.ts",
   "node scripts/fetch/imf.ts",
   "node scripts/fetch/comtrade.ts",
+  "node scripts/fetch/owid.ts",
+  "node scripts/fetch/wikidata.ts",
   "node scripts/build-profiles.ts",
 ]
 

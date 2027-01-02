@@ -75,7 +75,7 @@ function collectFacts(p: CountryProfile): {
   for (const [key, f] of Object.entries(sectorShares)) {
     add(`economy.sectorShares.${key}`, "economy", f);
   }
-  for (const [key, f] of Object.entries(p.politics ?? {}))
+  for (const [key, f] of Object.entries(p.politics))
     add(`politics.${key}`, "politics", f);
 
   const { gdp, population, exportsGoods, importsGoods } = p.economy;

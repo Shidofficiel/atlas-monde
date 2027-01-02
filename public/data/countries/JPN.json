@@ -342,5 +342,50 @@
         "unit": "%"
       }
     }
+  },
+  "politics": {
+    "regime": {
+      "sourceId": "owid-vdem",
+      "queryUrl": "https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true",
+      "humanUrl": "https://ourworldindata.org/grapher/political-regime?tab=table&country=~JPN",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "classification",
+      "scheme": "V-Dem RoW",
+      "code": 3,
+      "labelFr": "démocratie libérale",
+      "definitionUrl": "https://ourworldindata.org/grapher/political-regime"
+    },
+    "constitutionalForm": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22JPN%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q17",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "monarchie constitutionnelle"
+    },
+    "headOfState": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22JPN%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q17",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "Naruhito"
+    },
+    "headOfGovernment": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22JPN%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q17",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "Sanae Takaichi"
+    }
   }
 }

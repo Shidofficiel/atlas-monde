@@ -12,3 +12,8 @@ mise run check   # lint, types, tests
 mise run ci      # barrière complète
 npm run dev
 ```
+
+## Licences
+
+- Code : MIT (`LICENSE`).
+- Données des fiches (`public/data`) : CC BY-SA 4.0, car elles dérivent de V-Dem (`public/data/LICENSE.md`). Les attributions de chaque source sont dans `data/sources.json`.

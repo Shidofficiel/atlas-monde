@@ -1,0 +1,62 @@
+{
+  "sourceId": "owid-vdem",
+  "iso3": "CHN",
+  "retrievedAt": "2027-01-02",
+  "queryUrl": "https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true",
+  "metadataUrl": "https://ourworldindata.org/grapher/political-regime.metadata.json?v=1&csvType=full&useColumnShortNames=true",
+  "lastUpdated": "2026-03-17",
+  "citation": "V-Dem (2026) – processed by Our World in Data",
+  "entity": "China",
+  "observations": [
+    {
+      "year": 2025,
+      "code": 0,
+      "label": "Closed autocracy"
+    },
+    {
+      "year": 2024,
+      "code": 0,
+      "label": "Closed autocracy"
+    },
+    {
+      "year": 2023,
+      "code": 0,
+      "label": "Closed autocracy"
+    },
+    {
+      "year": 2022,
+      "code": 0,
+      "label": "Closed autocracy"
+    },
+    {
+      "year": 2021,
+      "code": 0,
+      "label": "Closed autocracy"
+    },
+    {
+      "year": 2020,
+      "code": 0,
+      "label": "Closed autocracy"
+    },
+    {
+      "year": 2019,
+      "code": 0,
+      "label": "Closed autocracy"
+    },
+    {
+      "year": 2018,
+      "code": 0,
+      "label": "Closed autocracy"
+    },
+    {
+      "year": 2017,
+      "code": 0,
+      "label": "Closed autocracy"
+    },
+    {
+      "year": 2016,
+      "code": 0,
+      "label": "Closed autocracy"
+    }
+  ]
+}

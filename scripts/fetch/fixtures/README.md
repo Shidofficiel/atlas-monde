@@ -9,3 +9,9 @@ Réponses réelles des API publiques, enregistrées le 2027-01-02, jamais invent
 Les tests ne font aucun appel réseau : `fetch` est injecté.
 
 Exception : la réponse d'erreur de la Banque mondiale (HTTP 200 avec un tableau `message`) est écrite à la main dans `worldbank.test.ts`, d'après le format documenté de l'API (`[{"message":[{"id","key","value"}]}]`).
+
+- `owid-political-regime.csv` : réponse de `https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true`, réduite à la France, la Suisse, le Maroc et les États-Unis, années 2020 à 2025 (en-tête inchangé).
+- `owid-metadata.json` : réponse de `https://ourworldindata.org/grapher/political-regime.metadata.json?v=1&csvType=full&useColumnShortNames=true`, réduite aux champs `chart.title`, `chart.citation`, `chart.originalChartUrl`, `dateDownloaded` et à six champs de `columns.regime_row_owid`.
+- `wikidata-fra.json`, `wikidata-che.json` : réponses complètes, non réduites, de `wikidataQueryUrl("FRA")` et `wikidataQueryUrl("CHE")` (voir `scripts/fetch/wikidata.ts`), enregistrées le 2027-01-02 avec le User-Agent générique du dépôt.
+
+Les tests `wikidata.test.ts` et `owid.test.ts` modifient parfois une copie de ces réponses en mémoire (supprimer des libellés, un pays) pour tester un refus ; les fichiers eux-mêmes ne sont jamais retouchés.
