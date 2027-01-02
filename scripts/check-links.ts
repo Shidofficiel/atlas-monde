@@ -29,6 +29,8 @@ const ATTEMPTS = 3;
 export const BOT_BLOCKED: readonly string[] = [
   "https://data.worldbank.org/indicator/",
   "https://comtradeplus.un.org/",
+  // Répond 200 depuis un poste, 403 depuis les exécuteurs GitHub (IP de centre de données).
+  "https://www.imf.org/external/datamapper/",
 ];
 
 const USER_AGENT = "atlas-monde-link-check";
