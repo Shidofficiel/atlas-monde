@@ -64,6 +64,8 @@ export function createCard(host: HTMLElement, options: CardOptions = {}): Card {
 
   return {
     setFlows(model) {
+      // Même modèle : ne rien reconstruire (une pastille ouverte le resterait, le survol ne serait pas coupé).
+      if (model === flowModel) return;
       flowModel = model;
       flows.update(model);
     },

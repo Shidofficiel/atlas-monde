@@ -147,7 +147,7 @@ describe("buildFlowModel", () => {
       everywhere,
     );
     expect(model.arrows).toEqual([]);
-    expect(model.offMap[0]?.reason).toBe("no-shape");
+    expect(model.offMap[0]?.reason).toBe("same-country");
   });
 });
 

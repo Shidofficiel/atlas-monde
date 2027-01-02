@@ -39,6 +39,7 @@ export function describeArrow(
 /** Ce que couvrent les flèches, et ce qu'elles ne couvrent pas. */
 export function flowCoverageText(model: FlowModel): string {
   const count = model.arrows.length;
+  if (count === 0) return "Aucune flèche à dessiner pour ce pays.";
   const subject =
     count === 1 ? "Cette flèche couvre" : `Ces ${count} flèches couvrent`;
   return `${subject} ${formatPercent(model.drawnSharePct)} ${FLOW_WORDS[model.flow].total}. Le reste n'est pas dessiné.`;

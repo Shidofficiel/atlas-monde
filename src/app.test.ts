@@ -333,3 +333,29 @@ describe("mountApp", () => {
     });
   });
 });
+
+describe("survol et état des échanges", () => {
+  it("survoler une flèche ne reconstruit ni le panneau ni la pastille ouverte", async () => {
+    document.body.innerHTML = '<div id="app"></div>';
+    const root = document.querySelector<HTMLElement>("#app") as HTMLElement;
+    mountApp(root, countries, {
+      card: { load: () => Promise.resolve(realProfile("SAU")) },
+    });
+    root
+      .querySelector('path[data-iso3="SAU"]')
+      ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await vi.waitFor(() =>
+      expect(root.querySelectorAll(".flow-hit")).toHaveLength(5),
+    );
+    const note = root.querySelector<HTMLDetailsElement>(".flow-chip-note");
+    if (!note) throw new Error("pastille avec note absente");
+    note.open = true;
+    const row = root.querySelector(".flow-list li");
+    root
+      .querySelector(".flow-hit[data-partner='IND']")
+      ?.dispatchEvent(new FocusEvent("focus"));
+    expect(root.querySelector(".flow-chip-note")).toBe(note);
+    expect(note.open).toBe(true);
+    expect(root.querySelector(".flow-list li")).toBe(row);
+  });
+});

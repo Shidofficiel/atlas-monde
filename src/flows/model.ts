@@ -17,13 +17,14 @@ export type TradeArrow = {
  * Une part du commerce qu'on ne peut pas dessiner, et qu'on annonce donc à côté :
  * - `unlocated` : poste de la source sans lieu précis (« Other Asia, nes ») ;
  * - `small-areas` : plusieurs de ces postes, trop petits pour une pastille chacun ;
- * - `no-shape` : vrai pays, mais sans forme sur la carte.
+ * - `no-shape` : vrai pays, mais sans forme sur la carte ;
+ * - `same-country` : le pays se déclare lui-même comme partenaire (rien à relier).
  */
 export type OffMapShare = {
   label: string;
   sharePct: number;
   valueUsd: number;
-  reason: "unlocated" | "small-areas" | "no-shape";
+  reason: "unlocated" | "small-areas" | "no-shape" | "same-country";
   note?: string;
 };
 
@@ -113,8 +114,8 @@ export function buildFlowModel(
   const arrows: TradeArrow[] = [];
   const offMap: OffMapShare[] = [];
   for (const item of list.items) {
-    const isDrawable = hasShape(item.code) && item.code !== profile.iso3;
-    if (isDrawable) {
+    const isSelf = item.code === profile.iso3;
+    if (!isSelf && hasShape(item.code)) {
       arrows.push({
         iso3: item.code,
         name: item.labelFr,
@@ -126,7 +127,7 @@ export function buildFlowModel(
         label: item.labelFr,
         sharePct: item.sharePct,
         valueUsd: item.valueUsd,
-        reason: "no-shape",
+        reason: isSelf ? "same-country" : "no-shape",
       });
     }
   }

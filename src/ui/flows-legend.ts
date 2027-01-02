@@ -34,7 +34,10 @@ export function createFlowsLegend(): FlowsLegend {
   const body = el("div", undefined, { class: "flows-legend-body" });
   element.append(el("summary", "Lire les flèches"), body);
 
+  let shown: FlowModel | null = null;
   function update(model: FlowModel | null): void {
+    if (model === shown) return;
+    shown = model;
     element.hidden = model === null;
     if (model === null) return;
     element.setAttribute("data-flow", model.flow);

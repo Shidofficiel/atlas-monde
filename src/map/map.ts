@@ -35,6 +35,8 @@ export type MapController = {
   select: (iso3: string | null) => void;
   /** ISO3 des pays avec fiche, ou `null` si on ne sait pas encore lesquels. */
   setCoverage: (coverage: ReadonlySet<string> | null) => void;
+  /** Le pays a-t-il une forme sur la carte, donc de quoi recevoir ou envoyer une flèche ? */
+  hasShape: (iso3: string) => boolean;
   /** Les flèches du commerce du pays choisi ; `null` les efface. */
   setFlows: (model: FlowModel | null, highlight: string | null) => void;
   focusCountry: (iso3: string) => void;
@@ -64,13 +66,11 @@ export function createMap(
   const sites = countries.flatMap((c) => labelSite(c, projection) ?? []);
   const labelsLayer = createLabelsLayer(sites);
   const flowTooltip = createFlowTooltip();
-  const flowsLayer = createFlowsLayer(
-    new Map(sites.map((site) => [site.iso3, site.anchor])),
-    {
-      tooltip: flowTooltip,
-      onHighlight: (iso3) => options.onFlowHighlight?.(iso3),
-    },
-  );
+  const anchors = new Map(sites.map((site) => [site.iso3, site.anchor]));
+  const flowsLayer = createFlowsLayer(anchors, {
+    tooltip: flowTooltip,
+    onHighlight: (iso3) => options.onFlowHighlight?.(iso3),
+  });
   let hasMoved = false;
   svg.append(hatch.defs, layer);
   const zoom = createZoom(svg, layer, {
@@ -162,6 +162,7 @@ export function createMap(
     select,
     setCoverage,
     setFlows,
+    hasShape: (iso3) => anchors.has(iso3),
     focusCountry: (iso3) =>
       svg.querySelector<SVGElement>(`path[data-iso3="${iso3}"]`)?.focus(),
     zoomBy: zoom.zoomBy,

@@ -197,6 +197,8 @@ export function createFlowsLayer(
     },
     setPixelSize(next) {
       pixel = next;
+      // Un zoom ou un déplacement éloigne l'infobulle de sa flèche.
+      tooltip.hide();
       layout();
     },
   };

@@ -80,7 +80,6 @@ export function mountApp(
     onFlowHighlight: (highlight) => store.set({ highlight }),
   });
   const byIso3 = indexByIso3(countries);
-  const flowModel = createFlowModelSelector((iso3) => byIso3.has(iso3));
   const announcement = (selected: string | null): string => {
     const country = selected === null ? undefined : byIso3.get(selected);
     return country ? `Fiche ouverte : ${country.nameFr}` : "";
@@ -92,7 +91,7 @@ export function mountApp(
   const selectCountry = (selected: string | null): void => {
     // Re-choisir le pays déjà ouvert relance le chargement de sa fiche.
     if (selected === store.get().selected) showCard(selected);
-    else store.set({ selected });
+    else store.set({ selected, profile: null });
   };
   const notifyUnavailable = (iso3: string): void => {
     const name = byIso3.get(iso3)?.nameFr ?? iso3;
@@ -111,13 +110,16 @@ export function mountApp(
     onUnavailable: notifyUnavailable,
   });
 
+  const flowModel = createFlowModelSelector(map.hasShape);
+
   function closeCard(): void {
     const { selected } = store.get();
-    store.set({ selected: null });
+    store.set({ selected: null, profile: null });
     if (selected !== null) map.focusCountry(selected);
   }
 
   let shownCard: string | null | undefined;
+  let drawnFlows: ReturnType<typeof flowModel> = null;
   const render = (state: State): void => {
     const { selected, coverage, highlight } = state;
     map.setCoverage(coverage);
@@ -130,6 +132,14 @@ export function mountApp(
       showCard(selected);
     }
     const flows = flowModel(state);
+    // Les flèches de l'ancien modèle ont disparu sans « sortie » du pointeur : plus rien n'est survolé.
+    if (flows !== drawnFlows) {
+      drawnFlows = flows;
+      if (highlight !== null) {
+        store.set({ highlight: null }); // ce `set` relance `render` avec l'état à jour
+        return;
+      }
+    }
     map.setFlows(flows, highlight);
     cardContent.setFlows(flows);
     flowsLegend.update(flows);
