@@ -91,7 +91,7 @@ function valueNode(fact: Fact, opts: FactOptions): HTMLElement {
     case "classification": {
       const node = el("span", undefined, { "data-value": "" });
       node.append(
-        `Selon V-Dem (${fact.refYear}) : ${fact.labelFr} (classification « Regimes of the World », `,
+        `Selon V-Dem (${fact.refYear}) : ${fact.labelFr} (classification « Regimes of the World », traitée par Our World in Data, `,
       );
       node.append(
         el("a", "définition", {

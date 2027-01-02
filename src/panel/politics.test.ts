@@ -32,6 +32,7 @@ describe("renderPolitics", () => {
     const t = text(regime);
     expect(t).toContain("Selon V-Dem (2025) : démocratie libérale");
     expect(t.toLowerCase()).toContain("classification");
+    expect(t).toContain("traitée par Our World in Data");
     const source = must('[data-fact="politics.regime"] a[data-source]');
     expect(source.getAttribute("href")).toMatch(/^https:\/\//);
     expect(text(source)).toContain("V-Dem");

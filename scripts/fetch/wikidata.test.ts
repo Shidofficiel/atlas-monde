@@ -8,7 +8,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { USER_AGENT } from "./common.ts";
+import { genericFetch, USER_AGENT } from "./common.ts";
 import {
   fetchWikidataCountry,
   parseWikidata,
@@ -250,6 +250,17 @@ describe("fetchWikidataCountry et refreshWikidata", () => {
 });
 
 describe("User-Agent", () => {
+  it("genericFetch envoie le User-Agent générique", async () => {
+    const spy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response("{}"));
+    await genericFetch("https://example.org/");
+    expect(spy).toHaveBeenCalledWith("https://example.org/", {
+      headers: { "User-Agent": USER_AGENT },
+    });
+    spy.mockRestore();
+  });
+
   it("est générique : aucun nom, e-mail ou identifiant personnel", () => {
     expect(USER_AGENT).toMatch(/^atlas-monde-data-fetch\/\d/);
     expect(USER_AGENT).not.toMatch(/@|https?:/);
