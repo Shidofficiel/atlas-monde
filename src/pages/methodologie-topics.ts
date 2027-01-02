@@ -13,6 +13,10 @@ export function addTradeArrows(main: HTMLElement): void {
     ),
     list([
       [
+        el("strong", "Le résumé en haut de la fiche. "),
+        "Juste sous les boutons, 3 lignes disent combien le pays a vendu (ou acheté) à l'étranger cette année-là. Elles citent ses 3 premiers clients (ou fournisseurs) et la part que couvrent les flèches. C'est un modèle de phrase rempli avec les chiffres sourcés de la fiche, jamais un texte libre. « Produits » veut dire des objets que l'on peut toucher (voitures, blé, téléphones), pas les services (tourisme, banque).",
+      ],
+      [
         el("strong", "Ce qu'elles montrent. "),
         "Les 5 premiers partenaires que ce pays déclare lui-même à UN Comtrade, pour l'année indiquée dans la fiche. Plus la flèche est épaisse, plus la part du partenaire est grande.",
       ],

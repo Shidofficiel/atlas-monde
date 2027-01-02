@@ -77,10 +77,14 @@ function offMapContent(model: FlowModel): HTMLElement[] {
   const chips = el("ul", undefined, { class: "flow-chips" });
   chips.append(...model.offMap.map(chip));
   return [
-    el("p", "Hors carte : pas de flèche pour ces parts.", {
-      class: "flow-offmap-title",
-      "data-offmap": "",
-    }),
+    el(
+      "p",
+      "Hors carte : pas de flèche pour ces parts, faute de pays précis sur la carte.",
+      {
+        class: "flow-offmap-title",
+        "data-offmap": "",
+      },
+    ),
     chips,
   ];
 }

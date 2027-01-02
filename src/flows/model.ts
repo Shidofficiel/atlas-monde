@@ -66,7 +66,7 @@ export function arrowWidthPx(sharePct: number): number {
 }
 
 /** « UN Comtrade (API publique preview) » devient « UN Comtrade ». */
-function sourceShortName(id: string): string {
+export function sourceShortName(id: string): string {
   const name = sources.sources.find((s) => s.id === id)?.name ?? id;
   return name.replace(/\s*\(.*\)$/, "");
 }

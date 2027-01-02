@@ -181,6 +181,15 @@ describe("textes à jour de la page méthodologie", () => {
     expect(text).toContain("Ses trois premiers produits vendus");
   });
 
+  it("explique le résumé des échanges et dit « produits » plutôt que « biens »", () => {
+    const section = root.querySelector("#fleches")?.textContent ?? "";
+    expect(section).toContain("Le résumé en haut de la fiche");
+    expect(section).toContain("pas les services");
+    expect(text).not.toMatch(
+      /ventes de biens|achats de biens|commerce de biens/,
+    );
+  });
+
   it("dit ce que montrent les flèches du commerce, et ce qu'elles ne montrent pas", () => {
     const section = root.querySelector("#fleches")?.textContent ?? "";
     expect(section).toContain("5 premiers");

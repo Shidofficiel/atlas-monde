@@ -189,7 +189,7 @@ describe("createCard", () => {
     await show({ "economy.importPartners.excluded": [excludedArea(30)] });
     const suppliers = must('[data-short] [data-figure="buys-partners"]');
     expect(text(must('[data-flag="hors-classement"]', suppliers))).toContain(
-      "Une grande partie de ses achats de biens n'est pas rattachée à un pays",
+      "Une grande partie de ses achats de produits à l'étranger n'est pas rattachée à un pays",
     );
   });
 
@@ -280,5 +280,34 @@ describe("createCard, échanges", () => {
     card.setFlows(buildFlowModel(fakeProfile(), "buys", () => true));
     await card.show(country);
     expect((must("[data-flows]") as HTMLElement).hidden).toBe(false);
+  });
+
+  it("le résumé des échanges ouvre la fiche, avant les chiffres clés, et suit le sens choisi", async () => {
+    const { card } = await show();
+    const recap = must("[data-recap]") as HTMLElement;
+    expect(recap.hidden).toBe(true);
+    const order = [...host.children].map((child) =>
+      ["data-recap", "data-short"].find((a) => child.hasAttribute(a)),
+    );
+    expect(order.filter(Boolean)).toEqual(["data-recap", "data-short"]);
+    card.setFlows(buildFlowModel(fakeProfile(), "sells", () => true));
+    expect(recap.hidden).toBe(false);
+    expect(text(must('[data-recap-line="amount"]'))).toContain("a vendu");
+    card.setFlows(buildFlowModel(fakeProfile(), "buys", () => true));
+    expect(text(must('[data-recap-line="amount"]'))).toContain("a acheté");
+    card.setFlows(null);
+    expect(recap.hidden).toBe(true);
+  });
+
+  it("dit « produits » et non « biens » : le mot « biens » ne reste que dans la bulle du terme", async () => {
+    const { card } = await show();
+    card.setFlows(buildFlowModel(fakeProfile(), "sells", () => true));
+    expect(text(host)).not.toMatch(/\bbiens\b/);
+    expect(text(must('[data-figure="sells-top"]'))).toContain(
+      "de ses ventes de produits à l'étranger",
+    );
+    expect(
+      must('[data-figure="sells-top"] .term-bubble').textContent,
+    ).toContain("biens");
   });
 });

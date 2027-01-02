@@ -11,6 +11,22 @@ export type TermOptions = {
 const VIEWPORT_MARGIN = 8;
 let bubbleCount = 0;
 
+type BubbleContent = {
+  /** Le texte du bouton. */
+  label: string;
+  definition: string;
+  /** Lien « En savoir plus » (https) à la fin de la bulle. */
+  moreUrl?: string;
+  /** `inline` : la bulle s'ouvre dans le texte (elle le pousse) au lieu de flotter. */
+  placement?: NonNullable<TermOptions["placement"]> | "inline";
+  /** Classe du bouton, pour le style. */
+  buttonClass: string;
+  /** Le survol ouvre la bulle. Faux pour une bulle dans le texte : elle ferait sauter la page. */
+  openOnHover: boolean;
+  /** Nom accessible du bouton, quand son texte seul ne suffit pas (« ? »). */
+  ariaLabel?: string;
+};
+
 /**
  * Un mot difficile, cliquable, qui ouvre sa définition dans une bulle.
  * - Souris : la bulle apparaît au survol ; un clic l'épingle.
@@ -21,17 +37,47 @@ let bubbleCount = 0;
  */
 export function createTerm(id: TermId, options: TermOptions = {}): HTMLElement {
   const { label, definition, moreUrl } = entryOf(id);
+  return createBubble({
+    label: options.label ?? label,
+    definition,
+    ...(moreUrl === undefined ? {} : { moreUrl }),
+    ...(options.placement === undefined
+      ? {}
+      : { placement: options.placement }),
+    buttonClass: "term-button",
+    openOnHover: true,
+  });
+}
+
+/**
+ * Une petite pastille « ? » qui ouvre un texte à la demande, dans le texte (même bulle qu'un terme :
+ * clavier, toucher, Échap ; pas d'ouverture au survol). Pour une note propre à la fiche, qui ne peut pas être dans le lexique.
+ */
+export function createInfoButton(ariaLabel: string, text: string): HTMLElement {
+  return createBubble({
+    label: "?",
+    definition: text,
+    ariaLabel,
+    placement: "inline",
+    buttonClass: "info-button",
+    openOnHover: false,
+  });
+}
+
+function createBubble(content: BubbleContent): HTMLElement {
+  const { label, definition, moreUrl, ariaLabel, buttonClass } = content;
   const bubbleId = `term-bubble-${++bubbleCount}`;
 
-  const button = el("button", options.label ?? label, {
+  const button = el("button", label, {
     type: "button",
-    class: "term-button",
+    class: buttonClass,
     "aria-expanded": "false",
     "aria-describedby": bubbleId,
+    ...(ariaLabel === undefined ? {} : { "aria-label": ariaLabel }),
   });
   const bubble = el("span", definition, {
     id: bubbleId,
-    class: `term-bubble term-bubble-${options.placement ?? "below"}`,
+    class: `term-bubble term-bubble-${content.placement ?? "below"}`,
   });
   bubble.hidden = true;
   if (moreUrl) {
@@ -94,10 +140,12 @@ export function createTerm(id: TermId, options: TermOptions = {}): HTMLElement {
     show();
     pinned = true;
   });
-  term.addEventListener("mouseenter", show);
-  term.addEventListener("mouseleave", () => {
-    if (!pinned) hide();
-  });
+  if (content.openOnHover) {
+    term.addEventListener("mouseenter", show);
+    term.addEventListener("mouseleave", () => {
+      if (!pinned) hide();
+    });
+  }
   term.addEventListener("focusin", () => {
     if (!returningFocus) show();
   });

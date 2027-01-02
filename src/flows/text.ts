@@ -1,11 +1,12 @@
 import { formatPercent, formatUsd } from "../text/format.ts";
 import { reliabilityText } from "../text/plain.ts";
+import { shareOfTotalText } from "../text/trade-words.ts";
 import type { Flow, FlowModel, TradeArrow } from "./model.ts";
 
-const FLOW_WORDS = {
-  sells: { partner: "Client", total: "des ventes de biens" },
-  buys: { partner: "Fournisseur", total: "des achats de biens" },
-} as const satisfies Record<Flow, { partner: string; total: string }>;
+const PARTNER_WORDS = {
+  sells: "Client",
+  buys: "Fournisseur",
+} as const satisfies Record<Flow, string>;
 
 export type ArrowDescription = {
   /** « Client : Allemagne » */
@@ -22,9 +23,9 @@ export function describeArrow(
   arrow: TradeArrow,
 ): ArrowDescription {
   const { source } = model;
-  const partner = FLOW_WORDS[model.flow].partner;
+  const partner = PARTNER_WORDS[model.flow];
   const facts = [
-    `${formatPercent(arrow.sharePct)} ${FLOW_WORDS[model.flow].total}`,
+    `${formatPercent(arrow.sharePct)} ${shareOfTotalText(model.flow)}`,
     formatUsd(arrow.valueUsd),
     `Source : ${source.name}, ${source.refYear}`,
     `Fiabilité : ${reliabilityText(source.confidence)}`,
@@ -42,5 +43,5 @@ export function flowCoverageText(model: FlowModel): string {
   if (count === 0) return "Aucune flèche à dessiner pour ce pays.";
   const subject =
     count === 1 ? "Cette flèche couvre" : `Ces ${count} flèches couvrent`;
-  return `${subject} ${formatPercent(model.drawnSharePct)} ${FLOW_WORDS[model.flow].total}. Le reste n'est pas dessiné.`;
+  return `${subject} ${formatPercent(model.drawnSharePct)} ${shareOfTotalText(model.flow)}. Le reste n'est pas dessiné.`;
 }

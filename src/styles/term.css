@@ -13,6 +13,31 @@
   font: inherit;
   cursor: help;
 }
+/* Pastille « ? » : la même bulle qu'un terme, pour une note propre à la fiche. */
+.info-button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: 50%;
+  color: var(--c-cyan);
+  font: inherit;
+  font-weight: 600;
+  cursor: help;
+}
+/* Bulle dans le texte : elle pousse la suite au lieu de flotter (pas rognée par la fiche qui défile). */
+.term:has(.term-bubble-inline) {
+  display: contents;
+}
+.term-bubble.term-bubble-inline {
+  position: static;
+  flex-basis: 100%;
+  max-width: none;
+}
+.term-bubble.term-bubble-inline::before {
+  display: none;
+}
 .term-bubble {
   position: absolute;
   left: 0;
