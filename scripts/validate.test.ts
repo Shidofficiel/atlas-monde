@@ -1,8 +1,16 @@
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { validProfile, withPath } from "../src/schema/fixtures.ts";
+import { sourcesRegistry } from "../src/schema/registry.ts";
 import {
   loadRegistry,
   type Registry,
@@ -20,9 +28,18 @@ describe("validateProfile", () => {
     expect(run(validProfile())).toEqual([]);
   });
 
-  it("accepte une fiche sans section politique (remplie par T10)", () => {
-    expect(errorsOf("politics", undefined)).toEqual([]);
+  it("refuse une fiche sans section politique", () => {
+    expect(errorsOf("politics", undefined).join("\n")).toMatch(/politics/);
   });
+
+  it.each(["regime", "constitutionalForm", "headOfState", "headOfGovernment"])(
+    "refuse une fiche sans politics.%s",
+    (key) => {
+      expect(errorsOf(`politics.${key}`, undefined).join("\n")).toMatch(
+        new RegExp(`politics\\.${key}`),
+      );
+    },
+  );
 
   it("refuse un fait sans refYear", () => {
     expect(errorsOf("economy.gdp.refYear", undefined).join("\n")).toMatch(
@@ -188,6 +205,37 @@ describe("validateProfile", () => {
 });
 
 describe("registre", () => {
+  const sources = JSON.parse(readFileSync("data/sources.json", "utf8"));
+
+  it("V-Dem : attribution CC BY-SA 4.0 (éditeur, classification, modifications)", () => {
+    const vdem = sources.sources.find(
+      (s: { id: string }) => s.id === "owid-vdem",
+    );
+    expect(vdem.license).toBe("CC BY-SA 4.0");
+    expect(vdem.licenseUrl).toBe(
+      "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    );
+    expect(vdem.attribution).toMatch(/V-Dem/);
+    expect(vdem.attribution).toMatch(/Our World in Data/);
+    expect(vdem.attribution).toMatch(/CC BY-SA 4\.0/);
+    expect(vdem.attribution).toMatch(/Modifications/);
+  });
+
+  it("une source CC BY sans attribution est refusée", () => {
+    const bad = {
+      sources: [
+        {
+          id: "x",
+          name: "x",
+          publisher: "x",
+          license: "CC BY-SA 4.0",
+          methodologyUrl: "https://example.org/",
+        },
+      ],
+    };
+    expect(sourcesRegistry.safeParse(bad).success).toBe(false);
+  });
+
   it("contient les sources du plan", () => {
     expect([...registry.sourceIds].sort()).toEqual(
       ["comtrade", "imf", "owid-vdem", "wikidata", "worldbank"].sort(),

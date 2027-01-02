@@ -9,6 +9,10 @@ export const sourcesRegistry = z
         name: z.string().min(1),
         publisher: z.string().min(1),
         license: z.string().min(1),
+        /** Lien vers le texte de la licence. */
+        licenseUrl: httpsUrl.optional(),
+        /** Mention d'attribution exigée par la licence (CC BY, CC BY-SA). */
+        attribution: z.string().trim().min(1).optional(),
         methodologyUrl: httpsUrl,
       }),
     ),
@@ -16,6 +20,13 @@ export const sourcesRegistry = z
   .superRefine((r, ctx) => {
     const seen = new Set<string>();
     for (const [i, s] of r.sources.entries()) {
+      if (/^CC BY/.test(s.license) && s.attribution === undefined) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["sources", i, "attribution"],
+          message: `la licence ${s.license} exige une mention d'attribution`,
+        });
+      }
       if (seen.has(s.id)) {
         ctx.addIssue({
           code: "custom",

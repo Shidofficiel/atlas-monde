@@ -22,6 +22,7 @@ import {
   type RawCountry,
 } from "./build-profiles.ts";
 import { MVP_ISO3 } from "./fetch/common.ts";
+import { owidSnapshot } from "./fetch/owid.ts";
 import { validateAll } from "./validate.ts";
 
 const ASOF = "2027-01-02";
@@ -203,6 +204,82 @@ describe("buildProfile : confiance et recoupement", () => {
   });
 });
 
+describe("buildProfile : politique", () => {
+  it("régime : classification V-Dem de l'année la plus récente, code et libellé français", () => {
+    const { regime } = buildProfile(raw("FRA"), ASOF).politics;
+    expect(regime).toMatchObject({
+      kind: "classification",
+      scheme: "V-Dem RoW",
+      sourceId: "owid-vdem",
+      refYear: 2025,
+      code: 3,
+      labelFr: "démocratie libérale",
+      confidence: "moyenne",
+      retrievedAt: raw("FRA").owid.retrievedAt,
+      queryUrl: raw("FRA").owid.queryUrl,
+    });
+    expect(regime.definitionUrl).toMatch(/^https:\/\//);
+    expect(regime.humanUrl).toContain("FRA");
+  });
+
+  it("forme constitutionnelle et dirigeants : libellés Wikidata, confiance moyenne, requête exacte", () => {
+    const { politics: p } = buildProfile(raw("FRA"), ASOF);
+    const w = raw("FRA").wikidata;
+    expect(p.constitutionalForm.value).toBe("régime semi-présidentiel");
+    expect(p.headOfState.value).toBe("Emmanuel Macron");
+    expect(p.headOfGovernment.value).toBe("Sébastien Lecornu");
+    for (const f of [p.constitutionalForm, p.headOfState, p.headOfGovernment]) {
+      expect(f).toMatchObject({
+        sourceId: "wikidata",
+        confidence: "moyenne",
+        queryUrl: w.queryUrl,
+        retrievedAt: w.retrievedAt,
+        refYear: Number(w.retrievedAt.slice(0, 4)),
+      });
+      expect(f.humanUrl).toBe(`https://www.wikidata.org/wiki/${w.countryQid}`);
+    }
+  });
+
+  it("plusieurs valeurs courantes : toutes affichées, séparées par un point-virgule", () => {
+    const { politics } = buildProfile(raw("SAU"), ASOF);
+    expect(politics.constitutionalForm.value).toBe(
+      "monarchie ; monarchie absolue ; théocratie islamique",
+    );
+  });
+
+  it("un écart entre la classe V-Dem et la forme constitutionnelle est gardé tel quel, sans explication", () => {
+    const { politics } = buildProfile(raw("MAR"), ASOF);
+    expect(politics.regime.labelFr).toBe("autocratie fermée");
+    expect(politics.constitutionalForm.value).toBe(
+      "monarchie constitutionnelle",
+    );
+    expect(JSON.stringify(politics)).not.toMatch(/note/);
+  });
+
+  it("V-Dem périmé (hors fenêtre de 2 ans) : aucune fiche", () => {
+    const r = clone(raw("FRA"));
+    r.owid.observations = r.owid.observations.filter((o) => o.year <= 2022);
+    expect(() => buildProfile(r, ASOF)).toThrow(/FRA.*V-Dem/);
+  });
+
+  it("refuse un snapshot V-Dem dont le code ne correspond pas au libellé", () => {
+    const r = clone(raw("FRA"));
+    const file = JSON.parse(readFileSync("data/raw/owid/FRA.json", "utf8"));
+    file.observations[0].code = 0;
+    expect(owidSnapshot.safeParse(file).success).toBe(false);
+    expect(owidSnapshot.safeParse(r.owid).success).toBe(true);
+  });
+
+  it("refuse des snapshots de pays différents (V-Dem, Wikidata)", () => {
+    const a = clone(raw("FRA"));
+    a.owid.iso3 = "CHE";
+    expect(() => buildProfile(a, ASOF)).toThrow(BuildError);
+    const b = clone(raw("FRA"));
+    b.wikidata.iso3 = "CHE";
+    expect(() => buildProfile(b, ASOF)).toThrow(BuildError);
+  });
+});
+
 describe("buildProfile : fidélité aux sources", () => {
   it("garde la vraie année de référence (MAR : commerce 2024, le reste 2025)", () => {
     const { economy } = buildProfile(raw("MAR"), ASOF);
@@ -239,10 +316,6 @@ describe("buildProfile : fidélité aux sources", () => {
     expect(asia?.label).toBe("Other Asia, nes");
     expect(asia?.sharePct).toBeGreaterThan(49);
     expect(asia?.note).toContain("Taïwan");
-  });
-
-  it("ne produit pas de section politique (T10) mais reste valide", () => {
-    expect(buildProfile(raw("FRA"), ASOF).politics).toBeUndefined();
   });
 
   it("refuse des snapshots de pays différents", () => {

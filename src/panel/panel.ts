@@ -3,6 +3,7 @@ import type { CountryProfile } from "../schema/profile.ts";
 import { specialtyText } from "../text/specialty.ts";
 import { type Fact, renderFactValue } from "./fact.ts";
 import { daysSince } from "./format.ts";
+import { renderPolitics } from "./politics.ts";
 import { loadProfile } from "./profile.ts";
 
 export const STALE_BANNER_DAYS = 180;
@@ -93,23 +94,7 @@ function renderProfile(profile: CountryProfile, today: Date): HTMLElement[] {
       e.sectorShares.services,
     ),
   );
-  if (p) {
-    nodes.push(
-      el("h3", "Politique"),
-      fact("politics.regime", "Régime politique", p.regime),
-      fact(
-        "politics.constitutionalForm",
-        "Forme constitutionnelle",
-        p.constitutionalForm,
-      ),
-      fact("politics.headOfState", "Chef de l'État", p.headOfState),
-      fact(
-        "politics.headOfGovernment",
-        "Chef du gouvernement",
-        p.headOfGovernment,
-      ),
-    );
-  }
+  nodes.push(...renderPolitics(p, today));
   return nodes;
 }
 

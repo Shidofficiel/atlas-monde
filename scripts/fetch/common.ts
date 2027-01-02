@@ -4,6 +4,14 @@ import { z } from "zod";
 
 export type FetchFn = (input: string) => Promise<Response>;
 
+/** Generic identification for the public APIs that ask for one (Wikimedia): no personal details. */
+export const USER_AGENT =
+  "atlas-monde-data-fetch/1.0 (educational open-source project)";
+
+/** `fetch` that sends the generic User-Agent. */
+export const genericFetch: FetchFn = (input) =>
+  fetch(input, { headers: { "User-Agent": USER_AGENT } });
+
 /** Les 10 pays du MVP (voir le plan). */
 export const MVP_ISO3 = [
   "FRA",

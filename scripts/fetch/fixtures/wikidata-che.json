@@ -1,0 +1,115 @@
+{
+  "head": {
+    "vars": [
+      "country",
+      "prop",
+      "item",
+      "labelFr",
+      "labelMul",
+      "rank",
+      "start",
+      "end"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q512187"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "république fédérale"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P122"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q39"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1848-09-12T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2523556"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "régime directorial"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P122"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q39"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30917"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Conseil fédéral"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q39"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30917"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Conseil fédéral"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q39"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        }
+      }
+    ]
+  }
+}

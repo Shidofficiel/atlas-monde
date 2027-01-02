@@ -119,14 +119,11 @@ export const countryProfile = z.strictObject({
       services: share,
     }),
   }),
-  // Optionnel tant que T10 n'a pas rempli la section : le build n'invente rien.
-  politics: z
-    .strictObject({
-      regime: classification,
-      constitutionalForm: label,
-      headOfState: label,
-      headOfGovernment: label,
-    })
-    .optional(),
+  politics: z.strictObject({
+    regime: classification,
+    constitutionalForm: label,
+    headOfState: label,
+    headOfGovernment: label,
+  }),
 });
 export type CountryProfile = z.infer<typeof countryProfile>;

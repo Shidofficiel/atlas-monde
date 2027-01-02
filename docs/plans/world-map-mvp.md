@@ -153,7 +153,7 @@ Ordre conseillé (2 implémenteurs au plus) : T1 → (T2 ‖ T3) → (T4 ‖ T6)
   deps : T6, T7. parallel-safe : no (`mise.toml`).
 - [x] **T9 Liens morts et audit.** `scripts/check-links.ts` (ajouté à la tâche `ci`), `.github/workflows/audit.yml` (cron hebdomadaire : fraîcheur par rapport à la date du jour et liens, ouverture d'une issue).
   Tests avec serveur HTTP local : 404 et DNS font échouer ; 429 donne un avertissement ; 3 essais ; l'audit signale une fiche avec `generatedAt` plus vieux que 180 j. deps : T8. parallel-safe : yes (vs T10).
-- [ ] **T10 Politique et dirigeants.** `scripts/fetch/{owid,wikidata}.ts` (User-Agent générique), section politique dans le builder et dans `src/panel/politics.ts`, texte « Selon V-Dem (année) : … » avec lien vers la définition, « Chef de l'État au <date> ».
+- [x] **T10 Politique et dirigeants.** `scripts/fetch/{owid,wikidata}.ts` (User-Agent générique), section politique dans le builder et dans `src/panel/politics.ts`, texte « Selon V-Dem (année) : … » avec lien vers la définition, « Chef de l'État au <date> ».
   Tests sur fixtures :
   - mapping RoW 0 à 3 vers les libellés FR ;
   - Wikidata : rang préféré, exclusion des déclarations avec P582, libellé fr ;

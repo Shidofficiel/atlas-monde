@@ -140,13 +140,6 @@ describe("createPanel", () => {
     expect(must("a[data-source]", regime)).not.toBeNull();
   });
 
-  it("n'affiche pas de section politique quand la fiche n'en a pas encore", async () => {
-    await show({ politics: undefined });
-    expect(text(host)).not.toContain("Politique");
-    expect(host.querySelector('[data-fact^="politics."]')).toBeNull();
-    expect(host.querySelector('[data-fact="economy.gdp"]')).not.toBeNull();
-  });
-
   it("rend visible la part des postes écartés du classement, avec leur note", async () => {
     await show({
       "economy.exportPartners.excluded": [

@@ -17,11 +17,19 @@ import {
 import { latestNonNull, MVP_ISO3, type Observation } from "./fetch/common.ts";
 import { type ComtradeSnapshot, comtradeSnapshot } from "./fetch/comtrade.ts";
 import { alignImf, type ImfSnapshot, imfSnapshot } from "./fetch/imf.ts";
+import { type OwidSnapshot, owidSnapshot, rowFromLabel } from "./fetch/owid.ts";
+import { type WikidataSnapshot, wikidataSnapshot } from "./fetch/wikidata.ts";
 import { type WbKey, type WbSnapshot, wbSnapshot } from "./fetch/worldbank.ts";
 import { loadRegistry, validateProfile } from "./validate.ts";
 
 /** Same window as the validator: economy and trade facts may be at most 3 years old. */
 export const MAX_AGE_YEARS = 3;
+/** Same window as the validator: the regime may be at most 2 years old. */
+export const MAX_POLITICS_AGE_YEARS = 2;
+
+/** Page of the chart that shows the definition of each class, and the chart of one country. */
+export const VDEM_DEFINITION_URL =
+  "https://ourworldindata.org/grapher/political-regime";
 
 /** Human-written notes (data/editorial-notes.json). Numbers in them are checked, not trusted. */
 export const editorialNotes = z.strictObject({
@@ -41,6 +49,8 @@ export type RawCountry = {
   worldbank: WbSnapshot;
   imf: ImfSnapshot;
   comtrade: ComtradeSnapshot;
+  owid: OwidSnapshot;
+  wikidata: WikidataSnapshot;
   /** ISO3 -> French name (Natural Earth NAME_FR). */
   names: Record<string, string>;
   notes: EditorialNotes;
@@ -341,13 +351,66 @@ function buildRankings(
 }
 
 /**
+ * Regime = the V-Dem class of the most recent year of the snapshot (a classification, never a
+ * bare fact). Constitutional form and leaders = the current Wikidata values, listed as they
+ * are. Nothing reconciles the two: a gap between them stays visible.
+ */
+function buildPolitics(
+  raw: RawCountry,
+  year: number,
+): CountryProfile["politics"] {
+  const { owid, wikidata: wd } = raw;
+  const iso3 = owid.iso3;
+  const latest = owid.observations.reduce((a, b) => (b.year > a.year ? b : a));
+  const minYear = year - MAX_POLITICS_AGE_YEARS;
+  if (latest.year < minYear || latest.year > year)
+    throw new BuildError(
+      `${iso3} regime : aucune donnée V-Dem entre ${minYear} et ${year} (dernière année ${latest.year})`,
+    );
+  const row = rowFromLabel(latest.label);
+  const wdFact = (statements: WikidataSnapshot["headOfState"]) => ({
+    kind: "label" as const,
+    sourceId: "wikidata",
+    queryUrl: wd.queryUrl,
+    humanUrl: `https://www.wikidata.org/wiki/${wd.countryQid}`,
+    refYear: Number(wd.retrievedAt.slice(0, 4)),
+    retrievedAt: wd.retrievedAt,
+    confidence: "moyenne" as const,
+    value: statements.map((s) => s.label).join(" ; "),
+  });
+  return {
+    regime: {
+      kind: "classification",
+      scheme: "V-Dem RoW",
+      sourceId: "owid-vdem",
+      queryUrl: owid.queryUrl,
+      humanUrl: `${VDEM_DEFINITION_URL}?tab=table&country=~${iso3}`,
+      refYear: latest.year,
+      retrievedAt: owid.retrievedAt,
+      confidence: "moyenne",
+      code: row.code,
+      labelFr: row.labelFr,
+      definitionUrl: VDEM_DEFINITION_URL,
+    },
+    constitutionalForm: wdFact(wd.constitutionalForm),
+    headOfState: wdFact(wd.headOfState),
+    headOfGovernment: wdFact(wd.headOfGovernment),
+  };
+}
+
+/**
  * Builds one profile from the raw snapshots. `asOf` (ISO date) becomes `generatedAt`.
  * Throws BuildError when a fact has no data in the freshness window or a divergence has
- * no human note. The politics section is not built here yet (T10).
+ * no human note.
  */
 export function buildProfile(raw: RawCountry, asOf: string): CountryProfile {
   const iso3 = raw.worldbank.iso3;
-  if (raw.imf.iso3 !== iso3 || raw.comtrade.iso3 !== iso3)
+  if (
+    raw.imf.iso3 !== iso3 ||
+    raw.comtrade.iso3 !== iso3 ||
+    raw.owid.iso3 !== iso3 ||
+    raw.wikidata.iso3 !== iso3
+  )
     throw new BuildError(`${iso3} : snapshots de pays différents`);
   const nameFr = raw.names[iso3];
   if (!nameFr) throw new BuildError(`${iso3} : nom français absent`);
@@ -364,6 +427,7 @@ export function buildProfile(raw: RawCountry, asOf: string): CountryProfile {
       ...buildRankings(raw, measures),
       sectorShares: buildSectorShares(raw, minYear, year),
     },
+    politics: buildPolitics(raw, year),
   };
   return countryProfile.parse(profile);
 }
@@ -405,6 +469,8 @@ export function loadRaw(
     worldbank: wbSnapshot.parse(at("worldbank")),
     imf: imfSnapshot.parse(at("imf")),
     comtrade: comtradeSnapshot.parse(at("comtrade")),
+    owid: owidSnapshot.parse(at("owid")),
+    wikidata: wikidataSnapshot.parse(at("wikidata")),
     names,
     notes,
   };
@@ -442,6 +508,8 @@ export function buildAll(
       r.worldbank.retrievedAt,
       r.imf.retrievedAt,
       r.comtrade.retrievedAt,
+      r.owid.retrievedAt,
+      r.wikidata.retrievedAt,
     ])
     .sort()
     .at(-1);

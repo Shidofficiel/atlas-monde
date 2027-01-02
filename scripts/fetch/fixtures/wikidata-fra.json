@@ -1,0 +1,936 @@
+{
+  "head": {
+    "vars": [
+      "country",
+      "prop",
+      "item",
+      "labelFr",
+      "labelMul",
+      "rank",
+      "start",
+      "end"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q157"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "François Hollande"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "François Hollande"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2012-05-15T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2017-05-14T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q329"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Nicolas Sarkozy"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Nicolas Sarkozy"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2007-05-16T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2012-05-15T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2038"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "François Mitterrand"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "François Mitterrand"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1981-05-21T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1995-05-17T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2042"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Charles de Gaulle"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Charles de Gaulle"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1959-01-08T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1969-04-28T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2105"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Jacques Chirac"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1995-05-17T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2007-05-16T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2185"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Georges Pompidou"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Georges Pompidou"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1969-06-20T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1974-04-02T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q7711"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Jean-Marc Ayrault"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Jean-Marc Ayrault"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2012-05-16T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2014-03-31T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q12950"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Alain Poher"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Alain Poher"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1969-04-28T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1969-06-20T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q12950"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Alain Poher"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Alain Poher"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1974-04-02T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1974-05-27T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q12963"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "François Bayrou"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "François Bayrou"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2024-12-13T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2025-09-09T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q101410"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "François Fillon"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "François Fillon"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2007-05-17T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2012-05-10T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q158768"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "René Coty"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "René Coty"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1954-01-16T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1959-01-08T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q158772"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Vincent Auriol"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Vincent Auriol"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1947-01-16T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1954-01-16T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q438465"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Michel Barnier"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Michel Barnier"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2024-09-05T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2024-12-13T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q560890"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Bernard Cazeneuve"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Bernard Cazeneuve"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2016-12-06T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2017-05-10T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3052772"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Emmanuel Macron"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#PreferredRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2017-05-14T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3171170"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Jean Castex"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Jean Castex"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2020-07-03T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2022-05-16T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q3579995"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Édouard Philippe"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Édouard Philippe"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2017-05-15T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2020-07-02T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q20020731"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Élisabeth Borne"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Élisabeth Borne"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2022-05-16T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2024-01-08T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q30339350"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Gabriel Attal"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Gabriel Attal"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2024-01-09T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2024-07-08T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q20089181"
+        },
+        "labelMul": {
+          "xml:lang": "mul",
+          "type": "literal",
+          "value": "Sébastien Lecornu"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Sébastien Lecornu"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#PreferredRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2025-09-09T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q179164"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "État unitaire"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P122"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q188961"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "décentralisation"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P122"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2003-03-29T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q2124"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Valéry Giscard d'Estaing"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P35"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1974-05-27T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "1981-05-21T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q10287"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "Manuel Valls"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P6"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#NormalRank"
+        },
+        "start": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2014-03-31T00:00:00Z"
+        },
+        "end": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2016-12-06T00:00:00Z"
+        }
+      },
+      {
+        "item": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q49890"
+        },
+        "labelFr": {
+          "xml:lang": "fr",
+          "type": "literal",
+          "value": "régime semi-présidentiel"
+        },
+        "prop": {
+          "type": "literal",
+          "value": "P122"
+        },
+        "country": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q142"
+        },
+        "rank": {
+          "type": "uri",
+          "value": "http://wikiba.se/ontology#PreferredRank"
+        }
+      }
+    ]
+  }
+}

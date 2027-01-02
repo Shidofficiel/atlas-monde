@@ -91,16 +91,16 @@ function valueNode(fact: Fact, opts: FactOptions): HTMLElement {
     case "classification": {
       const node = el("span", undefined, { "data-value": "" });
       node.append(
-        `Classification « Regimes of the World » : selon V-Dem (${fact.refYear}), ${fact.labelFr}. `,
+        `Selon V-Dem (${fact.refYear}) : ${fact.labelFr} (classification « Regimes of the World », `,
       );
       node.append(
-        el("a", "Définition", {
+        el("a", "définition", {
           href: fact.definitionUrl,
           rel: "noopener",
           "data-definition": "",
         }),
       );
-      node.append(" ");
+      node.append(")");
       return node;
     }
     case "ranked": {
