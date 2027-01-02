@@ -31,6 +31,8 @@ export type FlowsLayer = {
    * l'écran ; les pointes, elles, sont redessinées pour garder leur taille quand on zoome.
    */
   setPixelSize: (mapUnitsPerPixel: number) => void;
+  /** Après un zoom : l'infobulle de la flèche qui a le focus (masquée pendant le zoom) revient à sa place. */
+  showFocusedTooltip: () => void;
 };
 
 /** Un trait transparent autour de la flèche : de quoi la survoler ou la toucher sans viser juste. */
@@ -50,6 +52,8 @@ type DrawnArrow = {
   to: Point;
   widthPx: number;
   paths: { body: SVGPathElement[]; head: SVGPathElement };
+  /** Montre l'infobulle de la flèche si elle a le focus. */
+  showTooltipIfFocused: () => void;
   /** Le tracé qui dévoile le corps de la flèche, le temps de son apparition. */
   reveal: SVGPathElement | null;
 };
@@ -119,7 +123,7 @@ export function createFlowsLayer(
       role: "img",
       "aria-label": description.label,
     });
-    listenToArrow(hit, arrow.iso3, description);
+    const showFromFocus = listenToArrow(hit, arrow.iso3, description);
     const element = svgEl("g", {
       class: "flow",
       "data-partner": arrow.iso3,
@@ -135,6 +139,9 @@ export function createFlowsLayer(
       to,
       widthPx,
       paths: { body: [glow, line, pulse, hit], head },
+      showTooltipIfFocused: () => {
+        if (document.activeElement === hit) showFromFocus();
+      },
       reveal,
     };
   }
@@ -174,7 +181,7 @@ export function createFlowsLayer(
     hit: SVGPathElement,
     iso3: string,
     description: ReturnType<typeof describeArrow>,
-  ): void {
+  ): () => void {
     const showAt = (x: number, y: number): void => {
       tooltip.show(description, { x, y });
       onHighlight(iso3);
@@ -200,14 +207,16 @@ export function createFlowsLayer(
       showAt(event.clientX, event.clientY);
       dismissOnNextTouchElsewhere();
     });
-    hit.addEventListener("focus", () => {
+    const showFromFocus = (): void => {
       const { left, top, width } = hit.getBoundingClientRect();
       showAt(left + width / 2, top);
-    });
+    };
+    hit.addEventListener("focus", showFromFocus);
     hit.addEventListener("blur", hide);
     hit.addEventListener("keydown", (event) => {
       if (event.key === "Escape") tooltip.hide();
     });
+    return showFromFocus;
   }
 
   /** Au toucher il n'y a pas de « sortie » : l'infobulle reste jusqu'au prochain appui ailleurs. */
@@ -255,6 +264,11 @@ export function createFlowsLayer(
       // Un zoom ou un déplacement éloigne l'infobulle de sa flèche.
       tooltip.hide();
       layout();
+    },
+    showFocusedTooltip() {
+      for (const { showTooltipIfFocused } of drawn.values()) {
+        showTooltipIfFocused();
+      }
     },
   };
 }

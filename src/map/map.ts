@@ -97,7 +97,10 @@ export function createMap(
     },
     onEnd: () => {
       // Un simple clic termine aussi un « zoom » : rien à replacer s'il n'a rien bougé.
-      if (hasMoved) relayoutLabels();
+      if (hasMoved) {
+        relayoutLabels();
+        flowsLayer.showFocusedTooltip();
+      }
       hasMoved = false;
       labelsLayer.setMoving(false);
     },

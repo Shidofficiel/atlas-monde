@@ -255,6 +255,26 @@ describe("les 10 vraies fiches", () => {
   );
 });
 
+describe("infobulle pendant un zoom", () => {
+  it("la flèche qui a le focus retrouve son infobulle quand le zoom s'arrête", () => {
+    layer.update({ model: model("FRA"), highlight: null });
+    const [first] = hits();
+    first?.focus();
+    expect(tooltip.element.hidden).toBe(false);
+    layer.setPixelSize(0.9); // le zoom bouge : l'infobulle se masque
+    expect(tooltip.element.hidden).toBe(true);
+    layer.showFocusedTooltip();
+    expect(tooltip.element.hidden).toBe(false);
+  });
+
+  it("ne montre rien quand aucune flèche n'a le focus", () => {
+    layer.update({ model: model("FRA"), highlight: null });
+    layer.setPixelSize(0.9);
+    layer.showFocusedTooltip();
+    expect(tooltip.element.hidden).toBe(true);
+  });
+});
+
 describe("apparition des flèches", () => {
   const allowDrawing = (): void => {
     document.documentElement.style.setProperty("--dur-draw", "600ms");
