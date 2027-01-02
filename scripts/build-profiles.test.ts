@@ -136,7 +136,7 @@ describe("buildAll", () => {
     o.headOfGovernment.XXX = o.headOfGovernment.SAU;
     writeFileSync(file, JSON.stringify(o));
     expect(buildAll(root).join("\n")).toMatch(
-      /XXX : surcharge inutilisée dans data\/editorial-overrides.json/,
+      /XXX : surcharge \(headOfGovernment\) inutilisée dans data\/editorial-overrides.json/,
     );
   });
 

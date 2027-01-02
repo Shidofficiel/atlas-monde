@@ -4,7 +4,7 @@ import {
   type CrossCheck,
   isAbsent,
 } from "../../src/schema/profile.ts";
-import { loadOverrides } from "../reference.ts";
+import { loadOverrides, OVERRIDABLE_FIELDS } from "../reference.ts";
 import { loadEditorialNotes } from "./io.ts";
 import type { CrossKey } from "./shared.ts";
 
@@ -33,11 +33,12 @@ export function unusedEditorialInputs(
       errors.push(
         `${key} : relecture inutilisée dans data/editorial-notes.json`,
       );
-  for (const iso3 of Object.keys(loadOverrides(root).headOfGovernment)) {
-    if (!profiles.some((p) => p.iso3 === iso3))
-      errors.push(
-        `${iso3} : surcharge inutilisée dans data/editorial-overrides.json`,
-      );
-  }
+  const overrides = loadOverrides(root);
+  for (const field of OVERRIDABLE_FIELDS)
+    for (const iso3 of Object.keys(overrides[field]))
+      if (!profiles.some((p) => p.iso3 === iso3))
+        errors.push(
+          `${iso3} : surcharge (${field}) inutilisée dans data/editorial-overrides.json`,
+        );
   return errors;
 }

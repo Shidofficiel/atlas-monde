@@ -151,12 +151,60 @@ describe("buildProfile : politique", () => {
     expect(headOfState).not.toHaveProperty("note");
   });
 
-  it("sans surcharge, aucun autre pays ne porte de note sur ses dirigeants", () => {
-    for (const iso3 of PUBLISHED.filter((c) => c !== "SAU")) {
+  it("sans surcharge, aucun pays ne porte de note sur ses dirigeants ni sa forme", () => {
+    const { overrides } = raw("FRA");
+    for (const iso3 of PUBLISHED) {
       const p = buildProfile(raw(iso3), ASOF).politics;
-      expect(p.headOfGovernment).not.toHaveProperty("note");
-      expect(p.headOfState).not.toHaveProperty("note");
+      for (const field of [
+        "constitutionalForm",
+        "headOfState",
+        "headOfGovernment",
+      ] as const)
+        if (overrides[field][iso3] === undefined)
+          expect(p[field], `${iso3} ${field}`).not.toHaveProperty("note");
     }
+  });
+
+  it("chaque surcharge porte une note citée qui dit qu'elle remplace Wikidata, et remplace la valeur exacte de Wikidata", () => {
+    const { overrides } = raw("FRA");
+    for (const field of [
+      "constitutionalForm",
+      "headOfState",
+      "headOfGovernment",
+    ] as const)
+      for (const [iso3, o] of Object.entries(overrides[field])) {
+        const fact = buildProfile(raw(iso3), ASOF).politics[field];
+        expect(fact, `${iso3} ${field}`).toMatchObject({
+          value: o.value,
+          sourceId: o.sourceId,
+          confidence: "moyenne",
+        });
+        expect(fact.note).toMatch(/remplace.*Wikidata|Wikidata.*remplace/);
+        expect(fact.note).toMatch(/https?:\/\//);
+      }
+  });
+
+  it("une valeur Wikidata vide sans surcharge fait échouer le build, avec une surcharge elle est remplacée", () => {
+    const r = clone(raw("FRA"));
+    r.wikidata.headOfState = [];
+    expect(() => buildProfile(r, ASOF)).toThrow(
+      /FRA chef de l'État.*aucune valeur courante.*surcharge/,
+    );
+    r.overrides.headOfState.FRA = {
+      replaces: "",
+      value: "Emmanuel Macron",
+      wikidataQid: "Q3052772",
+      sourceId: "wikidata",
+      queryUrl: "https://example.org/q",
+      humanUrl: "https://example.org/h",
+      refYear: 2026,
+      retrievedAt: ASOF,
+      note: "Cette valeur remplace l'absence de valeur courante dans Wikidata.",
+    };
+    expect(buildProfile(r, ASOF).politics.headOfState).toMatchObject({
+      value: "Emmanuel Macron",
+      sourceId: "wikidata",
+    });
   });
 
   it("une surcharge dont la valeur Wikidata remplacée a changé fait échouer le build", () => {
