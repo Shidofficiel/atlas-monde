@@ -1,16 +1,8 @@
 // @vitest-environment node
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import {
-  checkLinks,
-  checkUrl,
-  collectUrls,
-  type LinkCheckOptions,
-} from "./check-links.ts";
+import { checkUrl, type UrlCheckOptions } from "./check-url.ts";
 
 let server: Server;
 let base: string;
@@ -38,7 +30,7 @@ beforeEach(() => {
   hits.clear();
 });
 
-const opts: LinkCheckOptions = { retryDelayMs: 0, timeoutMs: 2000 };
+const opts: UrlCheckOptions = { retryDelayMs: 0, timeoutMs: 2000 };
 
 describe("checkUrl", () => {
   it("un 200 est ok, en un seul essai", async () => {
@@ -124,7 +116,7 @@ describe("checkUrl", () => {
   it("un 403 est un avertissement seulement pour les préfixes de l'exception", async () => {
     script.set("/bot/page", [403]);
     script.set("/other/page", [403]);
-    const withList: LinkCheckOptions = {
+    const withList: UrlCheckOptions = {
       ...opts,
       botBlocked: [`${base}/bot/`],
     };
@@ -141,56 +133,5 @@ describe("checkUrl", () => {
       botBlocked: [`${base}/bot/`],
     });
     expect(r.status).toBe("fail");
-  });
-});
-
-describe("collectUrls", () => {
-  it("lit les liens humains et le registre, sans les URL d'API ni les doublons", () => {
-    const root = mkdtempSync(join(tmpdir(), "atlas-links-"));
-    try {
-      mkdirSync(join(root, "data"), { recursive: true });
-      mkdirSync(join(root, "public/data/countries"), { recursive: true });
-      writeFileSync(
-        join(root, "data/sources.json"),
-        JSON.stringify({
-          sources: [{ id: "a", methodologyUrl: "https://a.example/m" }],
-        }),
-      );
-      const fact = {
-        queryUrl: "https://api.example/q",
-        humanUrl: "https://a.example/h",
-        crossCheck: { queryUrl: "https://api.example/q2" },
-      };
-      writeFileSync(
-        join(root, "public/data/countries/FRA.json"),
-        JSON.stringify({ iso3: "FRA", economy: { gdp: fact, pop: fact } }),
-      );
-      const urls = collectUrls(root);
-      expect([...urls.keys()].sort()).toEqual([
-        "https://a.example/h",
-        "https://a.example/m",
-      ]);
-      expect(urls.get("https://a.example/h")).toEqual(["FRA.json"]);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  });
-});
-
-describe("checkLinks", () => {
-  it("regroupe les résultats par URL", async () => {
-    script.set("/dead", [404]);
-    const results = await checkLinks(
-      new Map([
-        [`${base}/ok`, ["A.json"]],
-        [`${base}/dead`, ["B.json"]],
-      ]),
-      opts,
-    );
-    expect(results.map((r) => [r.url.slice(base.length), r.status])).toEqual([
-      ["/ok", "ok"],
-      ["/dead", "fail"],
-    ]);
-    expect(results[1]?.files).toEqual(["B.json"]);
   });
 });

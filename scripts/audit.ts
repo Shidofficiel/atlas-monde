@@ -1,7 +1,9 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { daysBetween } from "../src/dates.ts";
-import { checkLinks, collectUrls, type LinkResult } from "./check-links.ts";
+import { checkLinks } from "./links/check-all.ts";
+import type { LinkResult } from "./links/check-url.ts";
+import { collectUrls } from "./links/collect.ts";
 
 /** Même seuil que le bandeau d'obsolescence du panneau (`STALE_BANNER_DAYS`). */
 export const MAX_PROFILE_AGE_DAYS = 180;
