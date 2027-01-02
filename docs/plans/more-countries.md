@@ -151,7 +151,7 @@ Voies, 2 implémenteurs au plus. Voie A (`scripts/fetch`) : N1, N4, N12, N13. Vo
   Tests : DEU avec des snapshots frais : seuls les fichiers de DEU sont écrits, puis le build ; snapshots de plus de 25 jours : « lancer data:refresh », rien n'est écrit ; pays non éligible : rien n'est écrit, et la ligne `withheld` est proposée. deps : N4, N7. parallel-safe : no (`mise.toml`).
 - [ ] **N13 FMI et Banque mondiale en lots.** `scripts/fetch/imf.ts` (2 appels au total), `worldbank.ts` (lot `A;B;C`).
   Tests : snapshots identiques hors `queryUrl` ; nombre d'appels indépendant du nombre de pays (FMI). deps : N1. parallel-safe : yes (vs N4).
-- [ ] **N14 Vague 1 (40 fiches).** `data/countries.json`, `data/raw`, `public/data`.
+- [x] **N14 Vague 1 (40 fiches).** `data/countries.json`, `data/raw`, `public/data`.
   Tests : `mise run ci` vert ; 40 fiches validées ; les tests sur les vraies fiches passent pour les 40 ; le rapport de veille des dirigeants est joint à la PR, relue par un humain. deps : N1, N2, N4, N5, N7, N8, N10. parallel-safe : no.
 - [ ] **N15 Vague 2 (environ 100).** Mêmes critères, plus les entrées `acknowledged` relues. deps : N3, N6, N9, N11, N12, N14. parallel-safe : no.
 - [ ] **N16 Vague 3 (environ 135 et fiches sans commerce).** Mêmes critères. Les pays en attente (VNM, ARE, IRN, ETH) sont revus à chaque refresh. deps : N15, décision n°6. parallel-safe : no.
