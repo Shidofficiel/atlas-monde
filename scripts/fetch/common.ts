@@ -1,5 +1,5 @@
-import { mkdir, rename, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { z } from "zod";
 
 export type FetchFn = (input: string) => Promise<Response>;
@@ -61,16 +61,17 @@ export async function writeSnapshots(
   files: { iso3: string; data: unknown }[],
 ): Promise<void> {
   await mkdir(dir, { recursive: true });
-  const staged = [];
-  for (const f of files) {
-    const target = join(dir, `${f.iso3}.json`);
-    const tmp = `${target}.tmp`;
-    await writeFile(tmp, `${JSON.stringify(f.data, null, 2)}\n`);
-    staged.push({ tmp, target });
-  }
-  for (const s of staged) {
-    await mkdir(dirname(s.target), { recursive: true });
-    await rename(s.tmp, s.target);
+  const staged: { tmp: string; target: string }[] = [];
+  try {
+    for (const f of files) {
+      const target = join(dir, `${f.iso3}.json`);
+      const tmp = `${target}.tmp`;
+      staged.push({ tmp, target });
+      await writeFile(tmp, `${JSON.stringify(f.data, null, 2)}\n`);
+    }
+    for (const s of staged) await rename(s.tmp, s.target);
+  } finally {
+    await Promise.all(staged.map((s) => rm(s.tmp, { force: true })));
   }
 }
 

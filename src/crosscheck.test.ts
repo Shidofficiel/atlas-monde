@@ -19,6 +19,11 @@ describe("crossCheck", () => {
     expect(crossCheck(200, 210, 5).status).toBe("ok");
   });
 
+  it("n'est pas piégé par l'arrondi flottant à la limite", () => {
+    expect(crossCheck(100, 107, 7).status).toBe("ok");
+    expect(crossCheck(100, 114, 14).status).toBe("ok");
+  });
+
   it("calcule l'écart relatif à la valeur primaire, quel que soit le sens", () => {
     expect(crossCheck(100, 110, 20).deltaPct).toBeCloseTo(10, 10);
     expect(crossCheck(110, 100, 20).deltaPct).toBeCloseTo((10 / 110) * 100, 10);

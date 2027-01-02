@@ -54,7 +54,7 @@ describe("snapshots versionnés (hors ligne)", () => {
           // Sanity only: status is not asserted, data changes between refreshes.
           expect(
             crossCheck(latest.value, other.value, tol).deltaPct,
-          ).toBeLessThan(100);
+          ).toBeLessThan(50);
         }
       }
     },

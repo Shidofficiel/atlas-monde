@@ -23,7 +23,8 @@ export function crossCheck(
   if (!Number.isFinite(a) || a <= 0) fail("valeur primaire", a);
   if (!Number.isFinite(b)) fail("valeur secondaire", b);
   if (!Number.isFinite(tolPct) || tolPct <= 0) fail("tolérance", tolPct);
-  const deltaPct = (Math.abs(b - a) / a) * 100;
+  // Multiplier avant de diviser : (7 / 100) * 100 vaut 7.000000000000001.
+  const deltaPct = (Math.abs(b - a) * 100) / a;
   return {
     deltaPct,
     tolerancePct: tolPct,

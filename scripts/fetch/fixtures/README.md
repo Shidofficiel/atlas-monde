@@ -7,3 +7,5 @@ Réponses réelles des API publiques, enregistrées le 2027-01-02, jamais invent
 - `imf-indicators.json` : réponse de `https://www.imf.org/external/datamapper/api/v1/indicators`, réduite à `NGDPD`, `LP` et `rgc` (unité nulle, cas réel).
 
 Les tests ne font aucun appel réseau : `fetch` est injecté.
+
+Exception : la réponse d'erreur de la Banque mondiale (HTTP 200 avec un tableau `message`) est écrite à la main dans `worldbank.test.ts`, d'après le format documenté de l'API (`[{"message":[{"id","key","value"}]}]`).
