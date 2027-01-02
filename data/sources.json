@@ -38,6 +38,13 @@
       "publisher": "Wikimedia Foundation",
       "license": "CC0 1.0",
       "methodologyUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "id": "spa",
+      "name": "Dépêches du Conseil des ministres",
+      "publisher": "Agence de presse saoudienne (SPA)",
+      "license": "Aucune licence de réutilisation déclarée : lien vers la dépêche seulement, aucun texte repris",
+      "methodologyUrl": "https://www.spa.gov.sa/en"
     }
   ]
 }

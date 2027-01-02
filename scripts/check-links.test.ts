@@ -60,10 +60,43 @@ describe("checkUrl", () => {
     expect((await checkUrl(`${base}/gone`, opts)).status).toBe("fail");
   });
 
-  it("un nom de domaine inexistant (DNS) échoue", async () => {
-    const r = await checkUrl("https://nonexistent.invalid/", opts);
+  it("un nom de domaine inexistant (DNS) échoue, sans réseau", async () => {
+    // Même forme d'erreur que `fetch` de Node (undici) : TypeError dont la cause porte le code.
+    let calls = 0;
+    const fetchFn: typeof fetch = async () => {
+      calls++;
+      throw new TypeError("fetch failed", {
+        cause: Object.assign(
+          new Error("getaddrinfo ENOTFOUND nonexistent.invalid"),
+          {
+            code: "ENOTFOUND",
+          },
+        ),
+      });
+    };
+    const r = await checkUrl("https://nonexistent.invalid/", {
+      ...opts,
+      fetchFn,
+    });
     expect(r.status).toBe("fail");
     expect(r.detail).toMatch(/DNS|ENOTFOUND/);
+    expect(calls).toBe(1);
+  });
+
+  it("une autre erreur réseau (connexion refusée) n'est qu'un avertissement après 3 essais", async () => {
+    let calls = 0;
+    const fetchFn: typeof fetch = async () => {
+      calls++;
+      throw new TypeError("fetch failed", {
+        cause: Object.assign(new Error("connect ECONNREFUSED"), {
+          code: "ECONNREFUSED",
+        }),
+      });
+    };
+    const r = await checkUrl("https://down.example/", { ...opts, fetchFn });
+    expect(r.status).toBe("warn");
+    expect(r.detail).toContain("ECONNREFUSED");
+    expect(calls).toBe(3);
   });
 
   it("un 429 permanent donne un avertissement après 3 essais", async () => {

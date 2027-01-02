@@ -325,7 +325,8 @@
       "scheme": "V-Dem RoW",
       "code": 2,
       "labelFr": "démocratie électorale",
-      "definitionUrl": "https://ourworldindata.org/grapher/political-regime"
+      "definitionUrl": "https://ourworldindata.org/grapher/political-regime",
+      "note": "Recoupé avec V-Dem lui-même : V-Dem Democracy Report 2026 (10th edition), table 1 « Regimes of the World, 2025 », page 15 (https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf) classe ce pays en « démocratie électorale » (ED+) pour 2025, comme la série d'Our World in Data. V-Dem signale une zone grise : le pays pourrait aussi relever de la catégorie « démocratie libérale »."
     },
     "constitutionalForm": {
       "sourceId": "wikidata",

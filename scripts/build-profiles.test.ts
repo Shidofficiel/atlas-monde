@@ -94,6 +94,17 @@ describe("buildAll", () => {
     expect(buildAll(root).join("\n")).toMatch(/XXX\.gdp : note inutilisée/);
   });
 
+  it("une surcharge sur un pays sans fiche fait échouer le build", () => {
+    const root = sandbox();
+    const file = join(root, "data/editorial-overrides.json");
+    const o = JSON.parse(readFileSync(file, "utf8"));
+    o.headOfGovernment.XXX = o.headOfGovernment.SAU;
+    writeFileSync(file, JSON.stringify(o));
+    expect(buildAll(root).join("\n")).toMatch(
+      /XXX : surcharge inutilisée dans data\/editorial-overrides.json/,
+    );
+  });
+
   it("l'index liste les 10 pays avec leur nom français", () => {
     const root = sandbox();
     buildAll(root);
@@ -253,7 +264,121 @@ describe("buildProfile : politique", () => {
     expect(politics.constitutionalForm.value).toBe(
       "monarchie constitutionnelle",
     );
-    expect(JSON.stringify(politics)).not.toMatch(/note/);
+    // Aucune note n'explique l'écart entre régime et forme constitutionnelle.
+    expect(politics.constitutionalForm).not.toHaveProperty("note");
+    expect(politics.regime.note).not.toMatch(/monarchie/i);
+  });
+
+  it("régime : recoupé avec le tableau 1 du Democracy Report 2026 de V-Dem (page 15)", () => {
+    for (const iso3 of MVP_ISO3) {
+      const { regime } = buildProfile(raw(iso3), ASOF).politics;
+      expect(regime.refYear).toBe(2025);
+      expect(regime.note).toContain("Democracy Report 2026");
+      expect(regime.note).toContain("page 15");
+      expect(regime.note).toContain(
+        "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      );
+    }
+    // Valeurs relues dans le PDF de V-Dem : MAR CA, SAU CA, CHN CA, IND EA, USA ED+, FRA LD-.
+    const label = (c: string) => buildProfile(raw(c), ASOF).politics.regime;
+    expect(label("MAR").labelFr).toBe("autocratie fermée");
+    expect(label("IND").labelFr).toBe("autocratie électorale");
+    expect(label("ZAF").labelFr).toBe("démocratie électorale");
+  });
+
+  it("régime : la zone grise signalée par V-Dem (+ ou -) est reprise dans la note", () => {
+    expect(buildProfile(raw("USA"), ASOF).politics.regime.note).toMatch(
+      /zone grise.*démocratie libérale/,
+    );
+    expect(buildProfile(raw("FRA"), ASOF).politics.regime.note).toMatch(
+      /zone grise.*démocratie électorale/,
+    );
+    expect(buildProfile(raw("MAR"), ASOF).politics.regime.note).not.toMatch(
+      /zone grise/,
+    );
+  });
+
+  it("régime : une classe OWID qui contredit V-Dem (artefact « sans élection prévue ») fait échouer le build", () => {
+    const r = clone(raw("MAR"));
+    r.owid.observations[0] = {
+      year: 2025,
+      code: 1,
+      label: "Electoral autocracy",
+    };
+    expect(() => buildProfile(r, ASOF)).toThrow(
+      /MAR.*OWID.*autocratie électorale.*V-Dem.*autocratie fermée/,
+    );
+  });
+
+  it("régime : une année OWID plus récente que la référence V-Dem est ignorée, l'année affichée reste 2025", () => {
+    const r = clone(raw("FRA"));
+    r.owid.observations.unshift({
+      year: 2026,
+      code: 2,
+      label: "Electoral democracy",
+    });
+    const { regime } = buildProfile(r, ASOF).politics;
+    expect(regime.refYear).toBe(2025);
+    expect(regime.labelFr).toBe("démocratie libérale");
+  });
+
+  it("régime : sans ligne de référence V-Dem pour le pays, aucune fiche", () => {
+    const r = clone(raw("FRA"));
+    delete r.vdemRow.countries.FRA;
+    expect(() => buildProfile(r, ASOF)).toThrow(/FRA.*référence V-Dem/);
+  });
+
+  it("chef du gouvernement saoudien : surcharge éditoriale citée (SPA, Reuters), confiance moyenne, note qui dit qu'elle remplace Wikidata", () => {
+    const { headOfGovernment, headOfState } = buildProfile(
+      raw("SAU"),
+      ASOF,
+    ).politics;
+    expect(raw("SAU").wikidata.headOfGovernment.map((s) => s.label)).toEqual([
+      "Salmane ben Abdelaziz Al Saoud",
+    ]);
+    expect(headOfGovernment).toMatchObject({
+      kind: "label",
+      value: "Mohammed ben Salmane ben Abdelaziz Al Saoud",
+      sourceId: "spa",
+      confidence: "moyenne",
+      refYear: 2026,
+      retrievedAt: ASOF,
+    });
+    expect(headOfGovernment.humanUrl).toMatch(
+      /^https:\/\/www\.spa\.gov\.sa\/en\/N\d+$/,
+    );
+    expect(headOfGovernment.note).toMatch(/remplace.*Wikidata/);
+    expect(headOfGovernment.note).toContain("27 septembre 2022");
+    expect(headOfGovernment.note).toContain("Reuters");
+    // Le chef de l'État reste celui de Wikidata.
+    expect(headOfState).toMatchObject({
+      sourceId: "wikidata",
+      value: "Salmane ben Abdelaziz Al Saoud",
+    });
+    expect(headOfState).not.toHaveProperty("note");
+  });
+
+  it("sans surcharge, aucun autre pays ne porte de note sur ses dirigeants", () => {
+    for (const iso3 of MVP_ISO3.filter((c) => c !== "SAU")) {
+      const p = buildProfile(raw(iso3), ASOF).politics;
+      expect(p.headOfGovernment).not.toHaveProperty("note");
+      expect(p.headOfState).not.toHaveProperty("note");
+    }
+  });
+
+  it("une surcharge dont la valeur Wikidata remplacée a changé fait échouer le build", () => {
+    const r = clone(raw("SAU"));
+    r.wikidata.headOfGovernment = [
+      {
+        qid: "Q6892571",
+        label: "Mohammed ben Salmane ben Abdelaziz Al Saoud",
+        labelLang: "fr",
+        rank: "preferred",
+      },
+    ];
+    expect(() => buildProfile(r, ASOF)).toThrow(
+      /SAU.*surcharge.*Wikidata.*relire/,
+    );
   });
 
   it("V-Dem périmé (hors fenêtre de 2 ans) : aucune fiche", () => {

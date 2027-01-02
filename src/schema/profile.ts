@@ -87,6 +87,8 @@ export const label = z.strictObject({
   ...provenanceShape,
   kind: z.literal("label"),
   value: z.string().trim().min(1),
+  /** Présente quand la valeur corrige ou précise la source (ex. surcharge éditoriale de Wikidata). */
+  note: z.string().trim().min(1).optional(),
 });
 export type Label = z.infer<typeof label>;
 
@@ -97,6 +99,8 @@ export const classification = z.strictObject({
   code: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
   labelFr: z.string().trim().min(1),
   definitionUrl: httpsUrl,
+  /** Recoupement avec la valeur publiée par V-Dem lui-même. */
+  note: z.string().trim().min(1).optional(),
 });
 export type Classification = z.infer<typeof classification>;
 
