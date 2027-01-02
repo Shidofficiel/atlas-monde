@@ -214,6 +214,33 @@ describe("couverture des fiches", () => {
   });
 });
 
+describe("dessin allégé pendant un geste", () => {
+  it("marque la carte en mouvement pendant le zoom, puis la rend à son dessin complet", () => {
+    const ctx = setup();
+    const svg = ctx.host.querySelector("svg.map");
+    if (!svg) throw new Error("svg manquant");
+    const toggle = vi.spyOn(svg, "toggleAttribute");
+    ctx.map.zoomBy(4);
+    const moves = toggle.mock.calls
+      .filter(([name]) => name === "data-moving")
+      .map(([, force]) => force);
+    expect(moves).toEqual([true, false]);
+    expect(svg.hasAttribute("data-moving")).toBe(false);
+  });
+
+  it("remet les hachures à la taille de l'écran à la fin du zoom", () => {
+    const ctx = setup();
+    ctx.map.zoomBy(4);
+    const pattern = ctx.host.querySelector("pattern#hatch");
+    const layer = ctx.host.querySelector("svg.map > g");
+    const k = /scale\(([\d.]+)\)/.exec(layer?.getAttribute("transform") ?? "");
+    expect(Number(k?.[1])).toBeGreaterThan(1);
+    expect(pattern?.getAttribute("patternTransform")).toBe(
+      `rotate(45) scale(${1 / Number(k?.[1])})`,
+    );
+  });
+});
+
 describe("noms des pays", () => {
   let ctx: ReturnType<typeof setup>;
   beforeEach(() => {

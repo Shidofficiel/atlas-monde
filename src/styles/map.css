@@ -87,6 +87,27 @@
   stroke-width: 1;
 }
 
+/*
+ * Pendant un geste (zoom, déplacement), chaque image redessine tous les pays : on
+ * allège donc le dessin, et tout revient à la fin du geste. Les hachures, les
+ * pointillés et les halos coûtent le plus ; les pays sans fiche restent d'une autre
+ * teinte, et les pays avec fiche gardent leur contour cyan. Aucun survol n'anime
+ * de couleur pendant un geste.
+ */
+.map[data-moving] .country {
+  shape-rendering: optimizeSpeed;
+  transition: none;
+}
+@media (forced-colors: none) {
+  .map[data-moving] .country[data-has-profile="false"] {
+    fill: var(--c-nodata);
+    stroke-dasharray: none;
+  }
+}
+.map[data-moving] .country-glow {
+  visibility: hidden;
+}
+
 /* Noms des pays : taille fixe à l'écran (--unit compense le zoom), halo sombre pour rester lisibles. */
 .country-labels {
   pointer-events: none;

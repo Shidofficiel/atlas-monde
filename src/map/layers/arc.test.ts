@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arcControl, arrowShape, type Point } from "./arc.ts";
+import { arcControl, arrowShape, curveBounds, type Point } from "./arc.ts";
 
 const SIZE = { headLength: 10, headHalfWidth: 5 };
 
@@ -32,6 +32,26 @@ describe("arcControl", () => {
   it("pour deux points l'un au-dessus de l'autre, choisit un côté fixe plutôt que de se replier", () => {
     const [x] = arcControl([100, 100], [100, 300]);
     expect(x).toBeGreaterThan(100);
+  });
+});
+
+describe("curveBounds", () => {
+  it("contient les deux extrémités et le point de contrôle, donc toute la courbe", () => {
+    const a: Point = [100, 200];
+    const b: Point = [300, 220];
+    const [, controlY] = arcControl(a, b);
+    expect(curveBounds(a, b)).toEqual({
+      x0: 100,
+      y0: controlY,
+      x1: 300,
+      y1: 220,
+    });
+  });
+
+  it("est le même dans les deux sens", () => {
+    const a: Point = [50, 50];
+    const b: Point = [250, 150];
+    expect(curveBounds(a, b)).toEqual(curveBounds(b, a));
   });
 });
 

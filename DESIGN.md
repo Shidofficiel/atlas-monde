@@ -171,4 +171,6 @@ Vérifié en CI par `scripts/size-budget.ts` (tâche V13) ; toute valeur plus ha
 | Recalcul des étiquettes | ≤ 8 ms, une fois à la fin d'un zoom                           | n/a          |
 | Nœuds SVG               | un `<path>` par pays (240), au plus 240 étiquettes, 5 flèches | n/a          |
 
-Règles : pas de `filter` SVG ni `blur` animé sur la carte ; `backdrop-filter` limité aux 3 panneaux fixes ; pas d'animation de `fill` pendant un zoom ; `will-change: transform` seulement sur le groupe de la carte, pendant le zoom.
+Règles : pas de `filter` SVG ni `blur` animé sur la carte ; `backdrop-filter` limité aux 3 panneaux fixes ; pas d'animation de `fill` pendant un zoom ; pas de `will-change: transform` sur la carte ni sur les flèches (mesuré : la couche garde l'image d'avant le zoom, les flèches sortent floues et décalées) ; l'impulsion des flèches avance par pas (`steps()`), jamais à 60 images par seconde.
+
+Geste (zoom, déplacement) : la carte porte `data-moving`, et `map.css` allège alors le dessin (pays sans fiche en aplat sans pointillés, halos et impulsions cachés, `shape-rendering: optimizeSpeed`, aucune transition). Tout revient à la fin du geste. Toute nouvelle décoration coûteuse (motif, pointillé, trait large) s'éteint dans ce mode. Un masque ne couvre jamais plus que la flèche qu'il dévoile. `e2e/perf.spec.ts` garde ces règles.

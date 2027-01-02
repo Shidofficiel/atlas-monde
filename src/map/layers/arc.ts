@@ -1,3 +1,5 @@
+import type { Bounds } from "../view.ts";
+
 /** Un point de la carte, en coordonnées du SVG. */
 export type Point = readonly [x: number, y: number];
 
@@ -42,6 +44,20 @@ export function arcControl(a: Point, b: Point): Point {
     middle[0] + nx * length * CURVATURE,
     middle[1] + ny * length * CURVATURE,
   ];
+}
+
+/**
+ * Le plus petit rectangle qui contient la courbe de `a` à `b` : une courbe quadratique
+ * reste dans l'enveloppe de ses trois points.
+ */
+export function curveBounds(a: Point, b: Point): Bounds {
+  const [cx, cy] = arcControl(a, b);
+  return {
+    x0: Math.min(a[0], b[0], cx),
+    y0: Math.min(a[1], b[1], cy),
+    x1: Math.max(a[0], b[0], cx),
+    y1: Math.max(a[1], b[1], cy),
+  };
 }
 
 /** Points régulièrement répartis sur la courbe de `a` à `b` (extrémités comprises). */

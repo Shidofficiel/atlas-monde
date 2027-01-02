@@ -6,8 +6,8 @@ import {
 } from "../../flows/model.ts";
 import { describeArrow } from "../../flows/text.ts";
 import type { FlowTooltip } from "../flow-tooltip.ts";
-import { MAP_HEIGHT, MAP_WIDTH } from "../projection.ts";
-import { type ArrowSize, arrowShape, type Point } from "./arc.ts";
+import type { Bounds } from "../view.ts";
+import { type ArrowSize, arrowShape, curveBounds, type Point } from "./arc.ts";
 
 export type ArrowHandlers = {
   tooltip: FlowTooltip;
@@ -82,10 +82,10 @@ export function createArrowElement(
         bodyPath.setAttribute("d", shape.body);
       }
       head.setAttribute("d", shape.head);
-      reveal?.setAttribute("d", shape.body);
-      reveal?.setAttribute(
-        "stroke-width",
-        String((widthPx + REVEAL_EXTRA_WIDTH_PX) * pixel),
+      reveal?.(
+        shape.body,
+        curveBounds(from, to),
+        (widthPx + REVEAL_EXTRA_WIDTH_PX) * pixel,
       );
     },
     showTooltipIfFocused() {
@@ -94,26 +94,23 @@ export function createArrowElement(
   };
 }
 
+/** Trace le masque : le corps de la flèche, son rectangle englobant et l'épaisseur du trait qui la révèle. */
+type RevealPlacer = (body: string, bounds: Bounds, strokeWidth: number) => void;
+
 /**
  * Un masque qui dévoile le corps de la flèche de son départ à son arrivée
- * (voir `.flow-reveal`). Une fois la flèche dessinée, le masque disparaît : une
- * flèche au repos n'a rien de plus à calculer.
+ * (voir `.flow-reveal`). Le masque ne couvre que la flèche : un masque grand comme
+ * la carte entière coûterait une image entière à chaque image du zoom. Une fois la
+ * flèche dessinée, le masque disparaît : une flèche au repos n'a rien de plus à calculer.
  */
 function revealOnDraw(
   element: SVGGElement,
   body: SVGGElement,
   order: number,
-): SVGPathElement {
+): RevealPlacer {
   const id = `flow-reveal-${element.getAttribute("data-partner")}`;
   const path = svgEl("path", { class: "flow-reveal", pathLength: "1" });
-  const mask = svgEl("mask", {
-    id,
-    maskUnits: "userSpaceOnUse",
-    x: "0",
-    y: "0",
-    width: String(MAP_WIDTH),
-    height: String(MAP_HEIGHT),
-  });
+  const mask = svgEl("mask", { id, maskUnits: "userSpaceOnUse" });
   mask.append(path);
   element.append(mask);
   element.style.setProperty("--order", String(order));
@@ -122,7 +119,15 @@ function revealOnDraw(
     body.removeAttribute("mask");
     mask.remove();
   });
-  return path;
+  return (d, { x0, y0, x1, y1 }, strokeWidth) => {
+    path.setAttribute("d", d);
+    path.setAttribute("stroke-width", String(strokeWidth));
+    // Une marge d'un trait entier autour de la courbe : rien n'est rogné.
+    mask.setAttribute("x", String(x0 - strokeWidth));
+    mask.setAttribute("y", String(y0 - strokeWidth));
+    mask.setAttribute("width", String(x1 - x0 + 2 * strokeWidth));
+    mask.setAttribute("height", String(y1 - y0 + 2 * strokeWidth));
+  };
 }
 
 /** Branche le survol, le toucher et le focus de la flèche ; renvoie de quoi montrer l'infobulle au focus. */

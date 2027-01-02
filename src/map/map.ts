@@ -85,20 +85,20 @@ export function createMap(
   svg.append(hatch.defs, layer);
   const zoom = createZoom(svg, layer, {
     homeFocus: homeFocus(projection),
-    onZoom: (scale) => {
-      hatch.setZoom(scale);
+    onZoom: () => {
       syncFlowSize();
-      labelsLayer.setMoving(true);
+      setMoving(true);
       hasMoved = true;
     },
     onEnd: () => {
       // Un simple clic termine aussi un « zoom » : rien à replacer s'il n'a rien bougé.
       if (hasMoved) {
+        hatch.setZoom(zoom.transform().k);
         relayoutLabels();
         flowsLayer.showFocusedTooltip();
       }
       hasMoved = false;
-      labelsLayer.setMoving(false);
+      setMoving(false);
     },
   });
 
@@ -141,6 +141,16 @@ export function createMap(
   function setFlows(model: FlowModel | null, highlight: string | null): void {
     flowsLayer.update({ model, highlight });
     if (model !== null) framer.show(model);
+  }
+
+  /**
+   * Pendant un geste, la carte se dessine en version allégée (voir `[data-moving]` dans
+   * `map.css`) : chaque image redessine tous les pays, il faut que cela reste léger.
+   */
+  function setMoving(moving: boolean): void {
+    if (svg.hasAttribute("data-moving") === moving) return;
+    svg.toggleAttribute("data-moving", moving);
+    labelsLayer.setMoving(moving);
   }
 
   /** Les pointes de flèche gardent leur taille à l'écran, quel que soit le zoom. */

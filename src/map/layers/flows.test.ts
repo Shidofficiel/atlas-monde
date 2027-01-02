@@ -5,7 +5,7 @@ import { parseCountries } from "../../geo/countries.ts";
 import { countryProfile } from "../../schema/profile.ts";
 import { createFlowTooltip } from "../flow-tooltip.ts";
 import { labelSite } from "../labels/site.ts";
-import { createProjection } from "../projection.ts";
+import { createProjection, MAP_HEIGHT, MAP_WIDTH } from "../projection.ts";
 import { createFlowsLayer, type FlowsLayer } from "./flows.ts";
 
 const countries = parseCountries(
@@ -311,6 +311,47 @@ describe("apparition des flèches", () => {
     expect(reveal?.getAttribute("d")).toBe(
       group.querySelector(".flow-line")?.getAttribute("d"),
     );
+  });
+
+  it("le masque n'entoure que la flèche : pas une image de la carte entière par flèche", () => {
+    allowDrawing();
+    layer.update({ model: model("FRA"), highlight: null });
+    layer.setPixelSize(1);
+    for (const mask of group.querySelectorAll("mask")) {
+      const [x, y, width, height] = ["x", "y", "width", "height"].map((name) =>
+        Number(mask.getAttribute(name)),
+      );
+      expect(width).toBeGreaterThan(0);
+      expect(height).toBeGreaterThan(0);
+      expect(width).toBeLessThan(MAP_WIDTH / 2);
+      expect(height).toBeLessThan(MAP_HEIGHT / 2);
+      expect(Number.isFinite(x) && Number.isFinite(y)).toBe(true);
+    }
+  });
+
+  it("le masque recouvre tout le trait qu'il dévoile", () => {
+    allowDrawing();
+    layer.update({ model: model("FRA"), highlight: null });
+    layer.setPixelSize(1);
+    const flow = group.querySelector(".flow");
+    const mask = flow?.querySelector("mask");
+    const [x, y, width, height] = ["x", "y", "width", "height"].map((name) =>
+      Number(mask?.getAttribute(name)),
+    );
+    const points = (
+      flow?.querySelector(".flow-line")?.getAttribute("d") ?? ""
+    ).match(/-?\d+(\.\d+)?/g);
+    const [x0, y0, cx, cy, x1, y1] = (points ?? []).map(Number);
+    for (const [px, py] of [
+      [x0, y0],
+      [cx, cy],
+      [x1, y1],
+    ] as const) {
+      expect(px).toBeGreaterThanOrEqual(x ?? 0);
+      expect(px).toBeLessThanOrEqual((x ?? 0) + (width ?? 0));
+      expect(py).toBeGreaterThanOrEqual(y ?? 0);
+      expect(py).toBeLessThanOrEqual((y ?? 0) + (height ?? 0));
+    }
   });
 
   it("une fois dessinée, la flèche n'a plus de masque", () => {
