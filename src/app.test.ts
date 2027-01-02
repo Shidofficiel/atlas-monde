@@ -4,7 +4,13 @@ import { describe, expect, it, vi } from "vitest";
 import { mountApp } from "./app.ts";
 import type { CardOptions } from "./card/card.ts";
 import { parseCountries } from "./geo/countries.ts";
+import { countryProfile } from "./schema/profile.ts";
 import { fakeProfile } from "./testing.ts";
+
+const realProfile = (iso3: string) =>
+  countryProfile.parse(
+    JSON.parse(readFileSync(`public/data/countries/${iso3}.json`, "utf8")),
+  );
 
 const countries = parseCountries(
   JSON.parse(readFileSync(resolve("public/geo/world-50m.topo.json"), "utf8")),
@@ -198,5 +204,158 @@ describe("mountApp", () => {
       expect(legend?.textContent).toContain("Fiche disponible");
       expect(legend?.textContent).toContain("Pas de fiche");
     });
+  });
+
+  describe("flèches du commerce", () => {
+    const openFrance = async () => {
+      const root = mount(true, () => Promise.resolve(realProfile("FRA")));
+      root
+        .querySelector('path[data-iso3="FRA"]')
+        ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      await vi.waitFor(() =>
+        expect(root.querySelectorAll(".flow-hit")).toHaveLength(5),
+      );
+      return root;
+    };
+    const partners = (root: HTMLElement) =>
+      [...root.querySelectorAll(".flow-hit")].map((hit) =>
+        hit.getAttribute("data-partner"),
+      );
+
+    it("aucune flèche tant que rien n'est choisi", () => {
+      const root = mount(true, () => Promise.resolve(realProfile("FRA")));
+      expect(root.querySelectorAll(".flow-hit")).toHaveLength(0);
+      expect(root.querySelector<HTMLElement>(".flows-legend")?.hidden).toBe(
+        true,
+      );
+    });
+
+    it("FRA : 5 flèches vers les clients déclarés, entre les pays et les noms", async () => {
+      const root = await openFrance();
+      expect(partners(root)).toEqual(["DEU", "USA", "ITA", "ESP", "BEL"]);
+      const layers = [
+        ...(root.querySelector("svg.map > g")?.children ?? []),
+      ].map((child) => child.getAttribute("class"));
+      expect(layers).toEqual(["countries", "flows", "country-labels"]);
+      expect(root.querySelector<HTMLElement>(".flows-legend")?.hidden).toBe(
+        false,
+      );
+    });
+
+    it("la bascule Achats dessine les fournisseurs déclarés", async () => {
+      const root = await openFrance();
+      root
+        .querySelector<HTMLButtonElement>('button[data-flow="buys"]')
+        ?.click();
+      expect(partners(root)).toEqual(["DEU", "CHN", "USA", "ITA", "ESP"]);
+      expect(
+        root
+          .querySelector('button[data-flow="buys"]')
+          ?.getAttribute("aria-pressed"),
+      ).toBe("true");
+      expect(
+        root.querySelector(".flows-legend")?.getAttribute("data-flow"),
+      ).toBe("buys");
+    });
+
+    it("survoler une ligne de la fiche met en avant la flèche, la quitter l'éteint", async () => {
+      const root = await openFrance();
+      root
+        .querySelector("li[data-partner='ITA']")
+        ?.dispatchEvent(new PointerEvent("pointerenter"));
+      expect(
+        root.querySelector(".flow[data-active]")?.getAttribute("data-partner"),
+      ).toBe("ITA");
+      root
+        .querySelector("li[data-partner='ITA']")
+        ?.dispatchEvent(new PointerEvent("pointerleave"));
+      expect(root.querySelector(".flow[data-active]")).toBeNull();
+    });
+
+    it("survoler une flèche allume sa ligne dans la fiche et ne recharge pas la fiche", async () => {
+      const load = vi.fn(() => Promise.resolve(realProfile("FRA")));
+      const root = mount(true, load);
+      root
+        .querySelector('path[data-iso3="FRA"]')
+        ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      await vi.waitFor(() =>
+        expect(root.querySelectorAll(".flow-hit")).toHaveLength(5),
+      );
+      root
+        .querySelector(".flow-hit[data-partner='USA']")
+        ?.dispatchEvent(new FocusEvent("focus"));
+      expect(
+        root.querySelector(".flow[data-active]")?.getAttribute("data-partner"),
+      ).toBe("USA");
+      expect(load).toHaveBeenCalledTimes(1);
+    });
+
+    it("fiche en erreur : aucune flèche", async () => {
+      const root = mount(true);
+      root
+        .querySelector('path[data-iso3="FRA"]')
+        ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      await vi.waitFor(() =>
+        expect(root.querySelector("aside.card")?.textContent).toContain(
+          "Fiche indisponible",
+        ),
+      );
+      expect(root.querySelectorAll(".flow-hit")).toHaveLength(0);
+      expect(root.querySelector<HTMLElement>(".flows-legend")?.hidden).toBe(
+        true,
+      );
+    });
+
+    it("fermer la fiche efface les flèches", async () => {
+      const root = await openFrance();
+      root
+        .querySelector("aside.card")
+        ?.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+        );
+      expect(root.querySelectorAll(".flow-hit")).toHaveLength(0);
+    });
+
+    it("changer de pays efface les flèches de l'ancien avant l'arrivée de la nouvelle fiche", async () => {
+      const load = (iso3: string) =>
+        iso3 === "FRA"
+          ? Promise.resolve(realProfile("FRA"))
+          : new Promise<never>(() => {});
+      const root = mount(true, load);
+      const click = (iso3: string) =>
+        root
+          .querySelector(`path[data-iso3="${iso3}"]`)
+          ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      click("FRA");
+      await vi.waitFor(() => expect(partners(root)).toHaveLength(5));
+      click("SAU");
+      expect(partners(root)).toEqual([]);
+    });
+  });
+});
+
+describe("survol et état des échanges", () => {
+  it("survoler une flèche ne reconstruit ni le panneau ni la pastille ouverte", async () => {
+    document.body.innerHTML = '<div id="app"></div>';
+    const root = document.querySelector<HTMLElement>("#app") as HTMLElement;
+    mountApp(root, countries, {
+      card: { load: () => Promise.resolve(realProfile("SAU")) },
+    });
+    root
+      .querySelector('path[data-iso3="SAU"]')
+      ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await vi.waitFor(() =>
+      expect(root.querySelectorAll(".flow-hit")).toHaveLength(5),
+    );
+    const note = root.querySelector<HTMLDetailsElement>(".flow-chip-note");
+    if (!note) throw new Error("pastille avec note absente");
+    note.open = true;
+    const row = root.querySelector(".flow-list li");
+    root
+      .querySelector(".flow-hit[data-partner='IND']")
+      ?.dispatchEvent(new FocusEvent("focus"));
+    expect(root.querySelector(".flow-chip-note")).toBe(note);
+    expect(note.open).toBe(true);
+    expect(root.querySelector(".flow-list li")).toBe(row);
   });
 });

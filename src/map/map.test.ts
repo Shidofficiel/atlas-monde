@@ -218,11 +218,13 @@ describe("noms des pays", () => {
     ).toBe("true");
   });
 
-  it("passent au-dessus des pays et de leurs halos, même après la couverture", () => {
-    const countriesGroup = ctx.host.querySelector(".countries");
-    expect(countriesGroup?.nextElementSibling?.classList).toContain(
+  it("passent au-dessus des pays, de leurs halos et des flèches, même après la couverture", () => {
+    const layers = [...(ctx.host.querySelector("svg.map > g")?.children ?? [])];
+    expect(layers.map((layer) => layer.getAttribute("class"))).toEqual([
+      "countries",
+      "flows",
       "country-labels",
-    );
+    ]);
   });
 
   it("ne prend aucun focus et n'ajoute aucun pays à l'ordre de tabulation", () => {

@@ -2,17 +2,21 @@ import { parseHash, watchHash, writeHash } from "./app/hash.ts";
 import { createStore } from "./app/store.ts";
 import { type CardOptions, createCard } from "./card/card.ts";
 import { el } from "./dom.ts";
+import { createFlowModelSelector, type Flow } from "./flows/model.ts";
 import { type Country, indexByIso3 } from "./geo/countries.ts";
 import { createMap } from "./map/map.ts";
 import "./styles/base.css";
 import "./styles/card.css";
+import "./styles/flows.css";
 import "./styles/map.css";
 import "./styles/search.css";
 import "./styles/shell.css";
 import "./styles/term.css";
 import "./styles/tokens.css";
+import type { CountryProfile } from "./schema/profile.ts";
 import { createBordersLine } from "./ui/borders-line.ts";
 import { createCardFrame } from "./ui/card-frame.ts";
+import { createFlowsLegend } from "./ui/flows-legend.ts";
 import { createLegend } from "./ui/legend.ts";
 import { createSearch } from "./ui/search.ts";
 import { createToast } from "./ui/toast.ts";
@@ -22,6 +26,12 @@ type State = {
   selected: string | null;
   /** ISO3 des pays avec fiche ; `null` quand on ne le sait pas. */
   coverage: ReadonlySet<string> | null;
+  /** La fiche du pays choisi, une fois chargée. */
+  profile: CountryProfile | null;
+  /** Le sens des flèches : ventes ou achats. */
+  flow: Flow;
+  /** Partenaire mis en avant (survol d'une flèche ou d'une ligne de la fiche). */
+  highlight: string | null;
 };
 
 export type AppOptions = {
@@ -34,10 +44,19 @@ export function mountApp(
   countries: readonly Country[] = [],
   { coverage = null, card: cardOptions = {} }: AppOptions = {},
 ): void {
-  const store = createStore<State>({ selected: null, coverage });
+  const store = createStore<State>({
+    selected: null,
+    coverage,
+    profile: null,
+    flow: "sells",
+    highlight: null,
+  });
   const mapHost = el("main", undefined, { class: "map-host" });
   const card = createCardFrame({ onClose: closeCard });
   const toast = createToast();
+  const legend = createLegend();
+  const flowsLegend = createFlowsLegend();
+  legend.append(flowsLegend.element);
   root.replaceChildren(
     createTopbar(
       createSearch({
@@ -49,12 +68,17 @@ export function mountApp(
     mapHost,
     card.element,
     card.status,
-    createLegend(),
+    legend,
     createBordersLine(),
     toast.element,
   );
 
-  const cardContent = createCard(card.body, cardOptions);
+  const cardContent = createCard(card.body, {
+    ...cardOptions,
+    onProfile: (profile) => store.set({ profile }),
+    onFlowChange: (flow) => store.set({ flow, highlight: null }),
+    onFlowHighlight: (highlight) => store.set({ highlight }),
+  });
   const byIso3 = indexByIso3(countries);
   const announcement = (selected: string | null): string => {
     const country = selected === null ? undefined : byIso3.get(selected);
@@ -67,7 +91,7 @@ export function mountApp(
   const selectCountry = (selected: string | null): void => {
     // Re-choisir le pays déjà ouvert relance le chargement de sa fiche.
     if (selected === store.get().selected) showCard(selected);
-    else store.set({ selected });
+    else store.set({ selected, profile: null });
   };
   const notifyUnavailable = (iso3: string): void => {
     const name = byIso3.get(iso3)?.nameFr ?? iso3;
@@ -82,21 +106,43 @@ export function mountApp(
   }
   const map = createMap(mapHost, countries, {
     onSelect: selectCountry,
+    onFlowHighlight: (highlight) => store.set({ highlight }),
     onUnavailable: notifyUnavailable,
   });
 
+  const flowModel = createFlowModelSelector(map.hasShape);
+
   function closeCard(): void {
     const { selected } = store.get();
-    store.set({ selected: null });
+    store.set({ selected: null, profile: null });
     if (selected !== null) map.focusCountry(selected);
   }
 
-  const render = ({ selected, coverage }: State): void => {
+  let shownCard: string | null | undefined;
+  let drawnFlows: ReturnType<typeof flowModel> = null;
+  const render = (state: State): void => {
+    const { selected, coverage, highlight } = state;
     map.setCoverage(coverage);
     map.select(selected);
     card.setOpen(selected !== null);
     card.announce(announcement(selected));
-    showCard(selected);
+    // Le survol d'une flèche change l'état sans changer de pays : la fiche ne se recharge pas.
+    if (selected !== shownCard) {
+      shownCard = selected;
+      showCard(selected);
+    }
+    const flows = flowModel(state);
+    // Les flèches de l'ancien modèle ont disparu sans « sortie » du pointeur : plus rien n'est survolé.
+    if (flows !== drawnFlows) {
+      drawnFlows = flows;
+      if (highlight !== null) {
+        store.set({ highlight: null }); // ce `set` relance `render` avec l'état à jour
+        return;
+      }
+    }
+    map.setFlows(flows, highlight);
+    cardContent.setFlows(flows);
+    flowsLegend.update(flows);
   };
   render(store.get());
   store.subscribe(render);

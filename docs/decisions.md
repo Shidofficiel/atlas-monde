@@ -88,3 +88,8 @@ Short log of choices that aren't obvious from the code. Newest first. One entry 
 
 - **Why:** GitHub Pages est gratuit uniquement pour les dépôts publics. Fixe l'URL publique et le `base` Vite.
 - **Rejected:** dépôt privé (pas de Pages gratuit).
+
+## 2027-01-02: flèches commerciales (V8)
+
+- **Why:** les flèches ne viennent que des 5 premiers partenaires que le pays choisi déclare à UN Comtrade, un sens à la fois. Les postes sans lieu (« Other Asia, nes »…) et les partenaires sans forme sur la carte n'ont pas de flèche : ils vont dans une pastille « Hors carte » avec leur part. La légende donne la somme des parts dessinées. Épaisseur à échelle fixe (racine carrée, plafond à 30 %) plutôt que relative au plus gros partenaire : la même part a la même épaisseur d'un pays à l'autre et les repères de la légende restent vrais. Courbe quadratique vers le nord entre les centres visuels des pays (même ancre que les noms), pointes redessinées à chaque zoom pour garder leur taille à l'écran.
+- **Rejected:** chiffres « miroir » déclarés par le partenaire (deux valeurs qui ne concordent pas), point approximatif pour un lieu inconnu, épaisseur relative au maximum du pays.

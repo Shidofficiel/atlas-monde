@@ -138,7 +138,7 @@ Seules `transform`, `opacity`, `stroke-dashoffset` et `fill`/`stroke` (au repos)
 | Pointe     | triangle de 9 px, à l'arrivée     | idem                              |
 
 - Courbe : arc de cercle (`A`) ou courbe quadratique dont la flèche se courbe vers le nord, courbure proportionnelle à la distance, pour ne pas traverser le centre du pays d'arrivée en ligne droite. Départ et arrivée : centre visuel du plus grand polygone ; petit pays (Singapour, Hong Kong) : point de 3 px.
-- Épaisseur : `2 + 10 * sqrt(sharePct / maxSharePct)` px, entre 2 et 12 px, plus un trait de lueur de +4 px à 0,18 d'opacité. Légende : 2 tailles repères (« 5 % », « 25 % des ventes ») et la part couverte par les 5 flèches.
+- Épaisseur : `2 + 10 * sqrt(min(sharePct, 30) / 30)` px, entre 2 et 12 px (échelle fixe, la même pour tous les pays : 10 % pèse autant en France qu'en Chine), plus un trait de lueur de +4 px à 0,18 d'opacité. Légende : 2 tailles repères (« 5 % », « 25 % ») et la part couverte par les 5 flèches.
 - États : au repos opacité 0,9 ; au survol d'une flèche ou de sa ligne de liste, les 4 autres passent à 0,25 et celle-ci à 1. Zone de survol et de toucher : 16 px de large au moins (trait transparent sous la flèche).
 - Les flèches passent au-dessus des pays et au-dessous des étiquettes. Postes écartés (`excluded`) et partenaires sans forme : **aucune flèche**, pastille « Hors carte » (`--c-surface-2`, `--r-pill`, `--fs-xs`) avec part, libellé source et note.
 - Accessibilité : `<path tabindex="0" role="img" aria-label="…">`, même liste en texte dans la fiche. L'infobulle s'ouvre au survol, au focus et au toucher.

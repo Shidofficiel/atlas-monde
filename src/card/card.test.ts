@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { buildFlowModel } from "../flows/model.ts";
 import type { Country } from "../geo/countries.ts";
 import { fakeProfile, visibleText } from "../testing.ts";
 import { createCard, STALE_BANNER_TEXT } from "./card.ts";
@@ -230,5 +231,54 @@ describe("createCard", () => {
     resolveFirst(fakeProfile());
     await first;
     expect(host.querySelector("h2")?.textContent).toBe("Autre");
+  });
+});
+
+describe("createCard, échanges", () => {
+  it("prévient l'application de la fiche chargée, pas d'une fiche en erreur", async () => {
+    const onProfile = vi.fn();
+    const profile = fakeProfile();
+    await createCard(host, {
+      load: () => Promise.resolve(profile),
+      onProfile,
+    }).show(country);
+    expect(onProfile).toHaveBeenCalledExactlyOnceWith(profile);
+
+    onProfile.mockClear();
+    await createCard(host, {
+      load: () => Promise.reject(new Error("HTTP 404")),
+      onProfile,
+    }).show(country);
+    expect(onProfile).not.toHaveBeenCalled();
+    expect(host.querySelector("[data-flows]")).toBeNull();
+  });
+
+  it("place le panneau des échanges entre les chiffres clés et les détails, masqué sans modèle", async () => {
+    const { card } = await show();
+    const panel = must("[data-flows]");
+    expect((panel as HTMLElement).hidden).toBe(true);
+    const order = [...host.children].map((child) =>
+      ["data-short", "data-flows", "data-details"].find((attribute) =>
+        child.hasAttribute(attribute),
+      ),
+    );
+    expect(order.filter(Boolean)).toEqual([
+      "data-short",
+      "data-flows",
+      "data-details",
+    ]);
+    card.setFlows(buildFlowModel(fakeProfile(), "sells", () => true));
+    expect((panel as HTMLElement).hidden).toBe(false);
+    card.setFlows(null);
+    expect((panel as HTMLElement).hidden).toBe(true);
+  });
+
+  it("un modèle reçu avant la fin du chargement s'affiche dès que la fiche est là", async () => {
+    const card = createCard(host, {
+      load: () => Promise.resolve(fakeProfile()),
+    });
+    card.setFlows(buildFlowModel(fakeProfile(), "buys", () => true));
+    await card.show(country);
+    expect((must("[data-flows]") as HTMLElement).hidden).toBe(false);
   });
 });
