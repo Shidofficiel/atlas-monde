@@ -81,4 +81,17 @@ describe("createToast", () => {
     vi.advanceTimersByTime(60_000);
     expect(toast.element.classList.contains("visible")).toBe(true);
   });
+
+  it("ne se ferme pas quand le pointeur part mais que le focus reste dedans", () => {
+    const toast = createToast(4000);
+    const link = document.createElement("a");
+    link.href = "https://example.org/";
+    toast.show([link]);
+    document.body.append(toast.element);
+    vi.advanceTimersByTime(GAP + 1000);
+    link.focus();
+    toast.element.dispatchEvent(new MouseEvent("mouseleave"));
+    vi.advanceTimersByTime(60_000);
+    expect(toast.element.classList.contains("visible")).toBe(true);
+  });
 });

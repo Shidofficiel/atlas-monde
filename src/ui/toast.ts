@@ -35,6 +35,8 @@ export function createToast(defaultDurationMs = DEFAULT_DURATION_MS): Toast {
   };
   const hold = (): void => clearTimeout(hideTimer);
   const release = (): void => {
+    // Le pointeur part mais le focus reste dedans : on ne ferme pas sous le clavier.
+    if (element.contains(document.activeElement)) return;
     if (element.classList.contains("visible")) hideIn(LEAVE_GRACE_MS);
   };
   element.addEventListener("mouseenter", hold);

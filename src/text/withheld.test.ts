@@ -81,7 +81,7 @@ describe("noFicheMessage", () => {
 describe("noFicheLabel", () => {
   it("ajoute la raison courte au nom accessible", () => {
     expect(noFicheLabel("Russie", rus)).toBe(
-      "Russie (pas de fiche : commerce non publié par l'ONU)",
+      "Russie (pas de fiche : pas de chiffres récents du commerce (ONU))",
     );
   });
 

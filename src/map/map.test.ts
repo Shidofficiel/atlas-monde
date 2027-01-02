@@ -153,7 +153,8 @@ describe("couverture des fiches", () => {
   it("un pays vérifié et retenu dit pourquoi dans son nom accessible et son infobulle", () => {
     ctx.map.setCoverage(new Set(["FRA"]), new Map([["RUS", withheldRussia()]]));
     const rus = pathOf(ctx.host, "RUS");
-    const label = "Russie (pas de fiche : commerce non publié par l'ONU)";
+    const label =
+      "Russie (pas de fiche : pas de chiffres récents du commerce (ONU))";
     expect(rus.getAttribute("aria-label")).toBe(label);
     expect(rus.querySelector("title")?.textContent).toBe(label);
     expect(pathOf(ctx.host, "DEU").getAttribute("aria-label")).toBe(

@@ -48,7 +48,7 @@ test("un pays vérifié dit pourquoi, avec la source", async ({ page }) => {
   const russia = page.locator('path[data-iso3="RUS"]');
   await expect(russia).toHaveAttribute(
     "aria-label",
-    "Russie (pas de fiche : commerce non publié par l'ONU)",
+    "Russie (pas de fiche : pas de chiffres récents du commerce (ONU))",
   );
   // Le centre de la boîte de la Russie (à cheval sur le 180e méridien) tombe sur un autre pays.
   await russia.dispatchEvent("click");

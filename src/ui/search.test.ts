@@ -100,7 +100,7 @@ describe("createSearch", () => {
     type("a");
     const listed = options();
     expect(listed.find((o) => o.includes("Allemagne"))).toBe(
-      "Allemagnecommerce non publié par l'ONUPas de fiche",
+      "Allemagnepas de chiffres récents du commerce (ONU)Pas de fiche",
     );
     expect(listed.find((o) => o.includes("Guyane"))).toBe(
       "Guyane françaisePas de fiche",

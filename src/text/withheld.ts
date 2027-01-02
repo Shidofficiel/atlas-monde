@@ -9,9 +9,9 @@ import { formatDateLongFr } from "./format.ts";
  * un rappel court par code, pour les noms accessibles et la recherche. Jamais de cause déduite.
  */
 const SHORT_REASONS: Readonly<Record<string, string>> = {
-  "trade-not-reported": "commerce non publié par l'ONU",
+  "trade-not-reported": "pas de chiffres récents du commerce (ONU)",
   "trade-too-old": "chiffres du commerce trop anciens",
-  "no-worldbank": "pas de chiffres de la Banque mondiale",
+  "no-worldbank": "pas de chiffres récents de la Banque mondiale",
   "no-vdem": "non classé par V-Dem",
 };
 
@@ -24,7 +24,7 @@ export function shortReason(
   return entry === undefined ? undefined : SHORT_REASONS[entry.reason];
 }
 
-/** Le nom accessible d'un pays sans fiche : « Russie (pas de fiche : commerce non publié par l'ONU) ». */
+/** Le nom accessible d'un pays sans fiche : « Russie (pas de fiche : pas de chiffres récents du commerce (ONU)) ». */
 export function noFicheLabel(
   name: string,
   entry: WithheldEntry | undefined,

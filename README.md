@@ -12,7 +12,7 @@ Site en ligne : https://shidofficiel.github.io/atlas-monde/
 
 Seuls 10 pays ont une fiche pour l'instant. Les autres sont hachurés, sortent de l'ordre de tabulation et se trouvent quand même avec la recherche.
 
-Un clic (ou la recherche, ou Entrée) sur un pays sans fiche dit pourquoi, **seulement si nous l'avons vérifié** : par exemple « Russie : pas de fiche. Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) après 2021. Vérifié le 2 janvier 2027 », avec un lien vers la requête qui le prouve. La phrase vient telle quelle de `data/eligibility.json` (`mise run eligibility`) : jamais de cause déduite. Les autres pays affichent « pas encore de fiche ». Les lecteurs d'écran entendent la raison courte (« pas de fiche : commerce non publié par l'ONU »).
+Un clic (ou la recherche, ou Entrée) sur un pays sans fiche dit pourquoi, **seulement si nous l'avons vérifié** : par exemple « Russie : pas de fiche. Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) après 2021. Vérifié le 2 janvier 2027 », avec un lien vers la requête qui le prouve. La phrase vient telle quelle de `data/eligibility.json` (`mise run eligibility`) : jamais de cause déduite. Les autres pays affichent « pas encore de fiche ». Les lecteurs d'écran entendent la raison courte (« pas de fiche : pas de chiffres récents du commerce (ONU) »).
 
 ## Lancer le projet
 
