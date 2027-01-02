@@ -45,7 +45,7 @@ export function renderCredits(
           "CC BY-SA 4.0",
           "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
         ),
-        ". Cette licence est imposée par la classification V-Dem : toute réutilisation des fiches doit citer les sources ci-dessus et rester sous la même licence. Les autres sources gardent leurs propres conditions, indiquées ci-dessus.",
+        ". Elle s'applique à notre compilation et aux données dérivées de V-Dem (régime politique), dont la licence impose le partage dans les mêmes conditions. Les données des autres sources gardent leurs propres conditions, indiquées ci-dessus ; citez toujours les sources.",
       ],
     ]),
     para(

@@ -55,7 +55,7 @@ export function renderMethodologie(
     list([
       [
         el("strong", "Provenance. "),
-        "Chaque fait affiché porte sa source (avec la requête exacte et la page lisible), l'année de référence, la date de récupération et un niveau de confiance. Un fait sans source, sans année ou avec une source inconnue est refusé par la validation, qui bloque la publication.",
+        "Chaque fait affiché porte sa source (avec la requête exacte et la page lisible), l'année de référence, la date de récupération et un niveau de confiance. Un fait sans source, sans année ou avec une source inconnue est refusé par la validation, qui bloque la fusion dans la branche principale.",
       ],
       [
         el("strong", "Fraîcheur. "),
