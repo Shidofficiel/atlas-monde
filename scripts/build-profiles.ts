@@ -15,7 +15,8 @@ import { buildRankings } from "./build/rankings.ts";
 import { BuildError, type CrossKey, type RawCountry } from "./build/shared.ts";
 import { MVP_ISO3 } from "./fetch/common.ts";
 import { loadOverrides } from "./reference.ts";
-import { loadRegistry, validateProfile } from "./validate.ts";
+import { loadRegistry } from "./validate/registry.ts";
+import { validateProfile } from "./validate.ts";
 
 /** Same window as the validator: economy and trade facts may be at most 3 years old. */
 const MAX_AGE_YEARS = 3;

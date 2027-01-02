@@ -11,12 +11,8 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { validProfile, withPath } from "../src/schema/fixtures.ts";
 import { sourcesRegistry } from "../src/schema/registry.ts";
-import {
-  loadRegistry,
-  type Registry,
-  validateAll,
-  validateProfile,
-} from "./validate.ts";
+import { loadRegistry, type Registry } from "./validate/registry.ts";
+import { validateAll, validateProfile } from "./validate.ts";
 
 const registry: Registry = loadRegistry(".");
 const run = (p: unknown) => validateProfile(p, registry);
