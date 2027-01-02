@@ -91,7 +91,12 @@ function revealDetails(from: HTMLElement): void {
   details.querySelector("summary")?.focus();
 }
 
-function sourceLine(total: Measure, recap: HTMLElement): HTMLElement {
+/** Le total et la liste des partenaires sont deux faits : chacun a sa fiabilité, dite à part. */
+function sourceLine(
+  total: Measure,
+  partners: RankedList,
+  recap: HTMLElement,
+): HTMLElement {
   const more = el("button", "Voir les détails", {
     type: "button",
     class: "recap-more",
@@ -99,7 +104,7 @@ function sourceLine(total: Measure, recap: HTMLElement): HTMLElement {
   more.addEventListener("click", () => revealDetails(recap));
   const node = el(
     "p",
-    `Source : ${sourceShortName(total.sourceId)}, ${total.refYear}. Fiabilité : ${reliabilityText(total.confidence)}. `,
+    `Source : ${sourceShortName(total.sourceId)}, ${total.refYear}. Fiabilité du total : ${reliabilityText(total.confidence)} ; des partenaires : ${reliabilityText(partners.confidence)}. `,
     { class: "recap-source", "data-recap-line": "source" },
   );
   node.append(more);
@@ -130,24 +135,26 @@ export function createTradeRecap(): TradeRecap {
     const { flow } = model;
     const total = totalOf(profile, flow);
     element.setAttribute("data-flow", flow);
-    const lines = [
-      el("p", amountLine(total, flow), { "data-recap-line": "amount" }),
-      el("p", partnersLine(partnersOf(profile, flow), flow), {
-        "data-recap-line": "partners",
-      }),
-      el("p", arrowsLine(model), { "data-recap-line": "arrows" }),
-      sourceLine(total, element),
-    ];
-    if (isDoubtful(total)) {
-      lines.splice(
-        1,
-        0,
+    const partners = partnersOf(profile, flow);
+    const warnings = [
+      isDoubtful(total) &&
         flag(
           "Sources en désaccord sur ce total : à prendre avec prudence.",
           "faible",
         ),
-      );
-    }
+      isDoubtful(partners) &&
+        flag(
+          "Sources en désaccord sur la liste des partenaires : à prendre avec prudence.",
+          "faible",
+        ),
+    ].filter((node) => node !== false);
+    const lines = [
+      el("p", amountLine(total, flow), { "data-recap-line": "amount" }),
+      el("p", partnersLine(partners, flow), { "data-recap-line": "partners" }),
+      el("p", arrowsLine(model), { "data-recap-line": "arrows" }),
+      ...warnings,
+      sourceLine(total, partners, element),
+    ];
     element.replaceChildren(...lines);
   }
 

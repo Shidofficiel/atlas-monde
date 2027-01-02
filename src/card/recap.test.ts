@@ -96,6 +96,27 @@ describe("résumé des échanges", () => {
     );
   });
 
+  it("dit la fiabilité du total et celle des partenaires, sans les confondre (France)", () => {
+    const fra = profile("FRA");
+    recap.update(fra, model(fra));
+    expect(line(recap, "source")).toContain(
+      "Fiabilité du total : bonne (2 sources d'accord) ; des partenaires : moyenne (1 source).",
+    );
+  });
+
+  it("avertit aussi pour la liste des partenaires quand ses sources se contredisent (Afrique du Sud, achats)", () => {
+    const zaf = profile("ZAF");
+    expect(zaf.economy.importPartners.confidence).toBe("faible");
+    recap.update(zaf, model(zaf, "buys"));
+    const warnings = [
+      ...recap.element.querySelectorAll("[data-flag='faible']"),
+    ];
+    expect(warnings.map((w) => text(w))).toEqual([
+      expect.stringContaining("ce total"),
+      expect.stringContaining("liste des partenaires"),
+    ]);
+  });
+
   it("donne la source et l'année du total, et ouvre les détails sur demande", () => {
     const fra = profile("FRA");
     const host = document.createElement("div");
@@ -137,7 +158,7 @@ describe("sur les vraies fiches", () => {
     "USA",
     "ZAF",
   ])(
-    "%s : l'année du total est celle des partenaires, et chaque nombre vient de la fiche",
+    "%s : le total et les partenaires sont de la même année et de la même source",
     (iso3) => {
       const p = profile(iso3);
       for (const flow of ["sells", "buys"] as const) {
@@ -146,6 +167,7 @@ describe("sur les vraies fiches", () => {
         const total =
           flow === "sells" ? p.economy.exportsGoods : p.economy.importsGoods;
         expect(total.refYear).toBe(m.source.refYear);
+        expect(total.sourceId).toBe(m.source.id);
         expect(line(recap, "amount")).toContain(`En ${total.refYear},`);
         expect(line(recap, "partners")).not.toContain("NaN");
       }
