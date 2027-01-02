@@ -61,7 +61,10 @@ function entryFor(
     : owid.find((e) => e.iso3 === alias);
 }
 
-/** One country per row. Throws on every name OWID does not know and on a country listed twice. */
+/**
+ * One country per row. Throws on every name OWID does not know, on a country listed twice and on
+ * an OWID entity the table does not list (a row lost by the extraction would otherwise go unseen).
+ */
 export function resolveRows(
   rows: readonly TableRow[],
   owid: readonly OwidEntry[],
@@ -87,6 +90,11 @@ export function resolveRows(
   if (unknown.length > 0)
     throw new Error(
       `V-Dem : nom(s) inconnu(s) d'OWID : ${unknown.map((n) => `« ${n} »`).join(", ")} (ajouter un alias dans data/ref/vdem-names.json)`,
+    );
+  const missing = owid.filter((e) => !seen.has(e.entity));
+  if (missing.length > 0)
+    throw new Error(
+      `V-Dem : absent(s) du tableau lu, présent(s) chez OWID : ${missing.map((e) => `« ${e.entity} »`).join(", ")}`,
     );
   return resolved;
 }

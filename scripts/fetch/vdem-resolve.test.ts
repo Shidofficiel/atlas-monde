@@ -68,6 +68,11 @@ describe("resolveRows", () => {
     expect(() => resolveRows(rows, owid, aliases)).toThrow(/Atlantis/);
   });
 
+  it("refuse un pays d'OWID que le tableau lu ne contient pas, en le nommant", () => {
+    const rows = tableRows.filter((r) => r.name !== "Belgium");
+    expect(() => resolveRows(rows, owid, aliases)).toThrow(/Belgium/);
+  });
+
   it("refuse deux lignes qui donnent le même pays", () => {
     const rows = [...tableRows, { name: "France", cell: "LD-", column: 0 }];
     expect(() => resolveRows(rows, owid, aliases)).toThrow(/France.*deux fois/);

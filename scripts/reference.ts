@@ -56,9 +56,12 @@ export type VdemRowReference = {
  */
 export function vdemRowFrom(pin: VdemPin, table: VdemTable): VdemRowReference {
   const { source } = table;
-  if (source.sha256 !== pin.sha256 || source.year !== pin.year)
+  const sameReport = (["sha256", "year", "page", "url"] as const).every(
+    (key) => source[key] === pin[key],
+  );
+  if (!sameReport)
     throw new Error(
-      `${tablePath(pin.year)} ne vient pas du rapport de ${PIN_PATH} (SHA-256 ou année différents) : lancer mise run data:vdem`,
+      `${tablePath(pin.year)} ne vient pas du rapport de ${PIN_PATH} (SHA-256, année, page ou URL différents) : lancer mise run data:vdem`,
     );
   const countries: Record<string, string> = {};
   for (const { iso3: country, cell } of table.rows)

@@ -78,17 +78,17 @@ function pdftotextPage(pdf: Uint8Array, page: number): string {
   );
 }
 
-async function download(url: string): Promise<Uint8Array> {
+async function get(url: string): Promise<Response> {
   const res = await genericFetch(url);
   if (!res.ok) throw new Error(`HTTP ${res.status} pour ${url}`);
-  return new Uint8Array(await res.arrayBuffer());
+  return res;
 }
 
-async function downloadText(url: string): Promise<string> {
-  const res = await genericFetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status} pour ${url}`);
-  return res.text();
-}
+const download = async (url: string): Promise<Uint8Array> =>
+  new Uint8Array(await (await get(url)).arrayBuffer());
+
+const downloadText = async (url: string): Promise<string> =>
+  (await get(url)).text();
 
 const readJson = (path: string): unknown =>
   JSON.parse(readFileSync(path, "utf8"));
