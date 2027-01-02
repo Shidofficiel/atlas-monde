@@ -122,7 +122,7 @@ export async function addCountries(
       ok: false,
       lines: [
         ...errors.map((e) => `  - ${e}`),
-        "Rien n'a été ajouté. Les snapshots récupérés sont gardés : corriger puis relancer la même commande.",
+        "Rien n'a été ajouté. Les snapshots récupérés sont gardés : corriger puis relancer la même commande (pour tout redemander : supprimer data/raw/.staging/add).",
       ],
     };
 

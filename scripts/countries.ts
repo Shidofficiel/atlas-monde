@@ -1,7 +1,7 @@
 // The registry of countries (data/countries.json): which countries get a fiche, in which
 // wave, and which ones are withheld on purpose with a reason code. Adding a country is one
 // more line here. The fetch scripts and the build read the list from this file only.
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { iso3 } from "../src/schema/primitives.ts";
@@ -104,11 +104,15 @@ const entryLine = (c: Country): string =>
 export const serializeCountries = (countries: readonly Country[]): string =>
   `{\n  "countries": [\n${countries.map((c) => `    ${entryLine(c)}`).join(",\n")}\n  ]\n}\n`;
 
-export const saveCountries = (
+/** Written to a temporary file then renamed: a crash never leaves a cut registry. */
+export function saveCountries(
   root: string,
   countries: readonly Country[],
-): void =>
-  writeFileSync(join(root, REGISTRY_PATH), serializeCountries(countries));
+): void {
+  const path = join(root, REGISTRY_PATH);
+  writeFileSync(`${path}.tmp`, serializeCountries(countries));
+  renameSync(`${path}.tmp`, path);
+}
 
 /**
  * The registry with these countries published in `wave`. A withheld country changes in place
