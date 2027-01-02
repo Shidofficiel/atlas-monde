@@ -1,0 +1,15 @@
+{
+  "headOfGovernment": {
+    "SAU": {
+      "replaces": "Salmane ben Abdelaziz Al Saoud",
+      "value": "Mohammed ben Salmane ben Abdelaziz Al Saoud",
+      "wikidataQid": "Q6892571",
+      "sourceId": "spa",
+      "queryUrl": "https://www.spa.gov.sa/en/N2767400",
+      "humanUrl": "https://www.spa.gov.sa/en/N2767400",
+      "refYear": 2026,
+      "retrievedAt": "2027-01-02",
+      "note": "Cette valeur remplace celle de Wikidata (propriété P6), qui ne liste que le roi Salmane. Le prince héritier Mohammed ben Salmane est Premier ministre depuis l'ordonnance royale du 27 septembre 2022 (dépêche Reuters du 27 septembre 2022 : https://www.dailymaverick.co.za/article/2022-09-28-saudi-king-names-crown-prince-mbs-as-prime-minister/). L'Agence de presse saoudienne (SPA, agence officielle) le désigne encore « Crown Prince and Prime Minister » le 29 décembre 2026, à la tête du Conseil des ministres. Saisie éditoriale, vérifiée le 2027-01-02."
+    }
+  }
+}

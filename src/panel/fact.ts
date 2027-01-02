@@ -159,6 +159,14 @@ export function renderFactValue(fact: Fact, opts: FactOptions): HTMLElement {
     root.append(excludedNode(fact.excluded));
   }
   root.append(el("br"), provenance);
+  if ((fact.kind === "label" || fact.kind === "classification") && fact.note) {
+    root.append(
+      el("p", `Note : ${fact.note}`, {
+        class: "fact-note",
+        "data-fact-note": "",
+      }),
+    );
+  }
   if (fact.kind === "measure" && fact.crossCheck?.note) {
     root.append(
       el("p", `Note : ${fact.crossCheck.note}`, {

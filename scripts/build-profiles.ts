@@ -17,9 +17,21 @@ import {
 import { latestNonNull, MVP_ISO3, type Observation } from "./fetch/common.ts";
 import { type ComtradeSnapshot, comtradeSnapshot } from "./fetch/comtrade.ts";
 import { alignImf, type ImfSnapshot, imfSnapshot } from "./fetch/imf.ts";
-import { type OwidSnapshot, owidSnapshot, rowFromLabel } from "./fetch/owid.ts";
+import {
+  type OwidSnapshot,
+  owidSnapshot,
+  ROW_CLASSES,
+  rowFromLabel,
+} from "./fetch/owid.ts";
 import { type WikidataSnapshot, wikidataSnapshot } from "./fetch/wikidata.ts";
 import { type WbKey, type WbSnapshot, wbSnapshot } from "./fetch/worldbank.ts";
+import {
+  type EditorialOverrides,
+  loadOverrides,
+  loadVdemRow,
+  parseRowCell,
+  type VdemRowReference,
+} from "./reference.ts";
 import { loadRegistry, validateProfile } from "./validate.ts";
 
 /** Same window as the validator: economy and trade facts may be at most 3 years old. */
@@ -54,6 +66,10 @@ export type RawCountry = {
   /** ISO3 -> French name (Natural Earth NAME_FR). */
   names: Record<string, string>;
   notes: EditorialNotes;
+  /** Cited corrections of a Wikidata value (data/editorial-overrides.json). */
+  overrides: EditorialOverrides;
+  /** V-Dem's own classes, the primary value the OWID series is checked against. */
+  vdemRow: VdemRowReference;
 };
 
 /** A profile cannot be built honestly: the caller must stop, not fake it. */
@@ -350,24 +366,55 @@ function buildRankings(
   };
 }
 
+const rowClassByCode = Object.values(ROW_CLASSES);
+
 /**
- * Regime = the V-Dem class of the most recent year of the snapshot (a classification, never a
- * bare fact). Constitutional form and leaders = the current Wikidata values, listed as they
- * are. Nothing reconciles the two: a gap between them stays visible.
+ * Regime = the V-Dem class of the year of V-Dem's own table (Democracy Report), read from the
+ * OWID series and required to be identical: OWID reclasses years without a scheduled
+ * legislative election as closed autocracies, which V-Dem does not always do, so an OWID value
+ * that V-Dem's table does not confirm is never shown. OWID years after the table are ignored
+ * (nothing confirms them). Constitutional form and leaders = the current Wikidata values, listed
+ * as they are, except a cited editorial override of the head of government. Nothing reconciles
+ * the regime and the form: a gap between them stays visible.
  */
 function buildPolitics(
   raw: RawCountry,
   year: number,
 ): CountryProfile["politics"] {
-  const { owid, wikidata: wd } = raw;
+  const { owid, wikidata: wd, vdemRow } = raw;
   const iso3 = owid.iso3;
-  const latest = owid.observations.reduce((a, b) => (b.year > a.year ? b : a));
-  const minYear = year - MAX_POLITICS_AGE_YEARS;
-  if (latest.year < minYear || latest.year > year)
+  const { source: ref } = vdemRow;
+  const cell = vdemRow.countries[iso3];
+  if (cell === undefined)
     throw new BuildError(
-      `${iso3} regime : aucune donnée V-Dem entre ${minYear} et ${year} (dernière année ${latest.year})`,
+      `${iso3} régime : aucune référence V-Dem dans data/ref/vdem-row.json`,
     );
-  const row = rowFromLabel(latest.label);
+  const minYear = year - MAX_POLITICS_AGE_YEARS;
+  if (ref.year < minYear || ref.year > year)
+    throw new BuildError(
+      `${iso3} régime : la référence V-Dem date de ${ref.year}, hors de la fenêtre ${minYear}-${year}`,
+    );
+  const obs = owid.observations.find((o) => o.year === ref.year);
+  if (obs === undefined)
+    throw new BuildError(
+      `${iso3} régime : OWID n'a pas de donnée V-Dem pour ${ref.year}, année de la référence V-Dem`,
+    );
+  const row = rowFromLabel(obs.label);
+  const primary = parseRowCell(cell);
+  const primaryRow = rowClassByCode[primary.code];
+  if (primary.code !== row.code || primaryRow === undefined)
+    throw new BuildError(
+      `${iso3} régime : OWID classe ${ref.year} en « ${row.labelFr} » mais V-Dem (${ref.name}, page ${ref.page}) en « ${primaryRow?.labelFr} » : valeur refusée, relire data/ref/vdem-row.json et la série OWID`,
+    );
+  const grey = rowClassByCode[primary.code + primary.grey];
+  const regimeNote = `Recoupé avec V-Dem lui-même : ${ref.name}, page ${ref.page} (${ref.url}) classe ce pays en « ${primaryRow.labelFr} » (${cell}) pour ${ref.year}, comme la série d'Our World in Data.${
+    grey === undefined || primary.grey === 0
+      ? ""
+      : ` V-Dem signale une zone grise : le pays pourrait aussi relever de la catégorie « ${grey.labelFr} ».`
+  }`;
+
+  const wdValue = (statements: WikidataSnapshot["headOfState"]) =>
+    statements.map((s) => s.label).join(" ; ");
   const wdFact = (statements: WikidataSnapshot["headOfState"]) => ({
     kind: "label" as const,
     sourceId: "wikidata",
@@ -376,8 +423,29 @@ function buildPolitics(
     refYear: Number(wd.retrievedAt.slice(0, 4)),
     retrievedAt: wd.retrievedAt,
     confidence: "moyenne" as const,
-    value: statements.map((s) => s.label).join(" ; "),
+    value: wdValue(statements),
   });
+  const override = raw.overrides.headOfGovernment[iso3];
+  let headOfGovernment: CountryProfile["politics"]["headOfGovernment"] = wdFact(
+    wd.headOfGovernment,
+  );
+  if (override !== undefined) {
+    if (headOfGovernment.value !== override.replaces)
+      throw new BuildError(
+        `${iso3} chef du gouvernement : la surcharge remplaçait « ${override.replaces} » mais Wikidata donne « ${headOfGovernment.value} » : relire data/editorial-overrides.json (la supprimer si Wikidata est corrigé)`,
+      );
+    headOfGovernment = {
+      kind: "label",
+      sourceId: override.sourceId,
+      queryUrl: override.queryUrl,
+      humanUrl: override.humanUrl,
+      refYear: override.refYear,
+      retrievedAt: override.retrievedAt,
+      confidence: "moyenne",
+      value: override.value,
+      note: override.note,
+    };
+  }
   return {
     regime: {
       kind: "classification",
@@ -385,16 +453,17 @@ function buildPolitics(
       sourceId: "owid-vdem",
       queryUrl: owid.queryUrl,
       humanUrl: `${VDEM_DEFINITION_URL}?tab=table&country=~${iso3}`,
-      refYear: latest.year,
+      refYear: ref.year,
       retrievedAt: owid.retrievedAt,
       confidence: "moyenne",
       code: row.code,
       labelFr: row.labelFr,
       definitionUrl: VDEM_DEFINITION_URL,
+      note: regimeNote,
     },
     constitutionalForm: wdFact(wd.constitutionalForm),
     headOfState: wdFact(wd.headOfState),
-    headOfGovernment: wdFact(wd.headOfGovernment),
+    headOfGovernment,
   };
 }
 
@@ -473,6 +542,8 @@ export function loadRaw(
     wikidata: wikidataSnapshot.parse(at("wikidata")),
     names,
     notes,
+    overrides: loadOverrides(root),
+    vdemRow: loadVdemRow(root),
   };
 }
 
@@ -534,6 +605,12 @@ export function buildAll(
     const p = profiles.find((x) => x.iso3 === code);
     if (p?.economy[indicator].crossCheck?.status !== "divergent")
       errors.push(`${key} : note inutilisée dans data/editorial-notes.json`);
+  }
+  for (const key of Object.keys(loadOverrides(root).headOfGovernment)) {
+    if (!profiles.some((x) => x.iso3 === key))
+      errors.push(
+        `${key} : surcharge inutilisée dans data/editorial-overrides.json`,
+      );
   }
   if (errors.length > 0) return errors;
 

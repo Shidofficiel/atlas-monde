@@ -92,4 +92,27 @@ describe("renderPolitics", () => {
     show();
     expect(host.querySelectorAll("[data-politics-note]")).toHaveLength(1);
   });
+
+  it("affiche la note d'une surcharge ou d'un recoupement, avec la source de la valeur", () => {
+    show({
+      "politics.headOfGovernment.value": "Mohammed ben Salmane",
+      "politics.headOfGovernment.sourceId": "spa",
+      "politics.headOfGovernment.note":
+        "Cette valeur remplace celle de Wikidata.",
+      "politics.regime.note": "Recoupé avec V-Dem lui-même.",
+    });
+    const hog = must('[data-fact="politics.headOfGovernment"]');
+    expect(text(hog.querySelector("[data-fact-note]"))).toBe(
+      "Note : Cette valeur remplace celle de Wikidata.",
+    );
+    expect(text(hog)).toContain("Agence de presse saoudienne");
+    expect(
+      text(must('[data-fact="politics.regime"] [data-fact-note]')),
+    ).toContain("Recoupé avec V-Dem");
+  });
+
+  it("sans note, aucune note n'est rendue", () => {
+    show();
+    expect(host.querySelector("[data-fact-note]")).toBeNull();
+  });
 });

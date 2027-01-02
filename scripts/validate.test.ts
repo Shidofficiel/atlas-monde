@@ -238,7 +238,7 @@ describe("registre", () => {
 
   it("contient les sources du plan", () => {
     expect([...registry.sourceIds].sort()).toEqual(
-      ["comtrade", "imf", "owid-vdem", "wikidata", "worldbank"].sort(),
+      ["comtrade", "imf", "owid-vdem", "spa", "wikidata", "worldbank"].sort(),
     );
   });
 });

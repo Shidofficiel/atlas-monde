@@ -18,6 +18,8 @@ export type LinkCheckOptions = {
   timeoutMs?: number;
   /** Nombre de vérifications simultanées. */
   concurrency?: number;
+  /** Remplace `fetch` (tests hors réseau). */
+  fetchFn?: typeof fetch;
 };
 
 const ATTEMPTS = 3;
@@ -66,12 +68,13 @@ export async function checkUrl(
     botBlocked = BOT_BLOCKED,
     retryDelayMs = 1000,
     timeoutMs = 20_000,
+    fetchFn = fetch,
   } = opts;
   let last = "";
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
     if (attempt > 1) await sleep(retryDelayMs * (attempt - 1));
     try {
-      const res = await fetch(url, {
+      const res = await fetchFn(url, {
         headers: { "user-agent": USER_AGENT },
         redirect: "follow",
         signal: AbortSignal.timeout(timeoutMs),
