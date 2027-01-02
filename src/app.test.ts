@@ -15,6 +15,8 @@ function mount(
   load: CardOptions["load"] = () => Promise.reject(new Error("HTTP 404")),
   coverage: ReadonlySet<string> | null = null,
 ): HTMLElement {
+  // La sélection s'écrit dans l'adresse : chaque test repart sans lien direct.
+  history.replaceState(null, "", "/");
   document.body.innerHTML = '<div id="app"></div>';
   const root = document.querySelector<HTMLElement>("#app");
   if (!root) throw new Error("#app manquant");
