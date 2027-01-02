@@ -129,7 +129,7 @@ Ordre conseillé (2 implémenteurs au plus) : T1 → (T2 ‖ T3) → (T4 ‖ T6)
   - sur 404 ou JSON invalide, « fiche indisponible » s'affiche ;
   - le bandeau apparaît à 181 j.
   deps : T3, T4. parallel-safe : no (`src/main.ts`).
-- [ ] **T6 Banque mondiale, FMI et recoupement.** `scripts/fetch/{worldbank,imf}.ts`, `src/crosscheck.ts` (fonction pure `crossCheck(a, b, tolPct)`), snapshots `data/raw/{worldbank,imf}/`.
+- [x] **T6 Banque mondiale, FMI et recoupement.** `scripts/fetch/{worldbank,imf}.ts`, `src/crosscheck.ts` (fonction pure `crossCheck(a, b, tolPct)`), snapshots `data/raw/{worldbank,imf}/`.
   Tests sur fixtures :
   - parsing de la dernière année non nulle ;
   - FMI aligné sur la même `refYear` (jamais une projection) ;
