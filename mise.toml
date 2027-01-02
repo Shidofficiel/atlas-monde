@@ -21,6 +21,14 @@ run = "npx vitest run"
 description = "Validate data/ registry and public/data fiches (offline, blocking)"
 run = "node scripts/validate.ts"
 
+[tasks."check-links"]
+description = "Check every user-facing link of the registry and the fiches (network: 404/410/DNS fail, known bot-blocked 403 and 429 warn)"
+run = "node scripts/check-links.ts"
+
+[tasks.audit]
+description = "Weekly audit (network): fiches older than 180 days and dead links; writes audit-report.md, empty when nothing to report"
+run = "node scripts/audit.ts audit-report.md"
+
 [tasks."data:refresh"]
 description = "Download the raw snapshots from the public APIs, then rebuild the fiches (network, slow: about 15 min because of Comtrade rate limits)"
 run = [
@@ -46,4 +54,4 @@ run = "gitleaks git --redact --no-banner ."
 
 [tasks.ci]
 description = "Everything CI runs"
-depends = ["check", "build", "secrets"]
+depends = ["check", "build", "secrets", "check-links"]

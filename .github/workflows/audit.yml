@@ -1,0 +1,41 @@
+name: audit
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: audit
+  cancel-in-progress: false
+
+# Minimal: read the repo, write issues. The audit never touches main.
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: mise run setup
+      - name: Audit (stale fiches vs today, dead links)
+        run: mise run audit
+      - name: Open or update the audit issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -s audit-report.md ]; then
+            echo "Nothing to report."
+            exit 0
+          fi
+          title="Audit: données à rafraîchir ou liens morts"
+          gh label create audit --description "Weekly data audit" --color B60205 2>/dev/null || true
+          existing=$(gh issue list --label audit --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file audit-report.md
+          else
+            gh issue create --title "$title" --label audit --body-file audit-report.md
+          fi
