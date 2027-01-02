@@ -9,7 +9,7 @@ const countries = parseCountries(
 );
 const coverage = new Set(["FRA", "JPN"]);
 
-type Load = NonNullable<NonNullable<AppOptions["panel"]>["load"]>;
+type Load = NonNullable<NonNullable<AppOptions["card"]>["load"]>;
 
 /** Un chargement qui n'aboutit jamais : on ne teste ici que quel pays est demandé. */
 const pendingLoad = () => vi.fn<Load>(() => new Promise(() => {}));
@@ -18,7 +18,7 @@ function mount(load: Load = pendingLoad()): HTMLElement {
   document.body.innerHTML = '<div id="app"></div>';
   const root = document.querySelector<HTMLElement>("#app");
   if (!root) throw new Error("#app manquant");
-  mountApp(root, countries, { coverage, panel: { load } });
+  mountApp(root, countries, { coverage, card: { load } });
   return root;
 }
 
