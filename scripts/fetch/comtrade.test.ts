@@ -2,33 +2,9 @@ import { mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MVP_ISO3 } from "./common.ts";
-import {
-  type ComtradeRow,
-  comtradeSnapshot,
-  comtradeUrl,
-  fetchCountryTrade,
-  loadReferences,
-  parsePartners,
-  parseProducts,
-  parseResponse,
-  parseTotal,
-  REPORTER_CODES,
-  type References,
-  refreshComtrade,
-  SELF_PARTNER_LABEL,
-} from "./comtrade.ts";
-
-type Fixture = { queryUrl: string; retrievedAt: string; response: unknown };
-
-const load = async (name: string): Promise<Fixture> =>
-  JSON.parse(
-    await readFile(`scripts/fetch/fixtures/comtrade/${name}.json`, "utf8"),
-  );
-const rowsOf = async (name: string): Promise<ComtradeRow[]> => {
-  const f = await load(name);
-  return parseResponse(f.response, f.queryUrl);
-};
+import { comtradeUrl, fetchCountryTrade, refreshComtrade } from "./comtrade.ts";
+import { loadFixture, refs } from "./comtrade-fixtures.ts";
+import { comtradeSnapshot } from "./comtrade-snapshot.ts";
 
 const FIXTURES = [
   "fra-2025-x-total",
@@ -46,10 +22,10 @@ async function replay(): Promise<{
 }> {
   const byUrl = new Map<string, unknown>();
   for (const name of FIXTURES) {
-    const f = await load(name);
+    const f = await loadFixture(name);
     byUrl.set(f.queryUrl, f.response);
   }
-  const empty = (await load("fra-2026-x-total")).response;
+  const empty = (await loadFixture("fra-2026-x-total")).response;
   const calls: string[] = [];
   return {
     calls,
@@ -59,55 +35,6 @@ async function replay(): Promise<{
     },
   };
 }
-
-let refsCache: References | undefined;
-const refs = async (): Promise<References> => {
-  refsCache ??= await loadReferences();
-  return refsCache;
-};
-
-describe("reference data", () => {
-  it("labels the 97 HS2 chapters in French", async () => {
-    const { chapters } = await refs();
-    const expected = Array.from({ length: 97 }, (_, i) =>
-      String(i + 1).padStart(2, "0"),
-    );
-    expect(Object.keys(chapters).sort()).toEqual(expected);
-    for (const label of Object.values(chapters)) {
-      expect(label.trim().length).toBeGreaterThan(3);
-    }
-    expect(chapters["84"]).toMatch(/^Réacteurs nucléaires, chaudières/);
-  });
-
-  it("cites its sources", async () => {
-    for (const file of ["hs2-fr", "m49-iso3"]) {
-      const json = JSON.parse(
-        await readFile(`data/ref/${file}.json`, "utf8"),
-      ) as { source: { url: string; retrievedAt: string } };
-      expect(json.source.url).toMatch(/^https:\/\//);
-      expect(json.source.retrievedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    }
-  });
-
-  it("maps the reporter codes of the 10 MVP countries to their ISO3", async () => {
-    const { countries } = await refs();
-    expect(Object.keys(REPORTER_CODES).sort()).toEqual([...MVP_ISO3].sort());
-    for (const [iso3, code] of Object.entries(REPORTER_CODES)) {
-      expect(countries[String(code)]).toBe(iso3);
-    }
-  });
-
-  it("keeps World, nes areas, bunkers and free zones out of the countries", async () => {
-    const { countries, aggregates } = await refs();
-    for (const code of ["0", "899", "837", "838", "839", "490", "568"]) {
-      expect(aggregates[code]).toBeDefined();
-      expect(countries[code]).toBeUndefined();
-    }
-    for (const iso3 of Object.values(countries)) {
-      expect(iso3).toMatch(/^[A-Z]{3}$/);
-    }
-  });
-});
 
 describe("comtradeUrl", () => {
   it("builds the exact preview query", () => {
@@ -148,166 +75,11 @@ describe("comtradeUrl", () => {
       "fra-2025-m-partners": [2025, "M", "partners"],
     };
     for (const [name, [year, flow, kind]] of Object.entries(expected)) {
-      const f = await load(name);
+      const f = await loadFixture(name);
       expect(f.queryUrl).toBe(
         comtradeUrl({ reporterCode: 251, year, flow, kind }),
       );
     }
-  });
-});
-
-describe("parsers", () => {
-  it("reads the total of a flow and returns null when the year has no data", async () => {
-    const total = parseTotal(await rowsOf("fra-2025-x-total"), {
-      reporterCode: 251,
-      year: 2025,
-      flow: "X",
-    });
-    expect(total).toBeGreaterThan(5e11);
-    expect(
-      parseTotal(await rowsOf("fra-2026-x-total"), {
-        reporterCode: 251,
-        year: 2026,
-        flow: "X",
-      }),
-    ).toBeNull();
-  });
-
-  it("rejects a body without data (rate limit, server error)", () => {
-    expect(() =>
-      parseResponse(
-        { statusCode: 429, message: "Rate limit is exceeded" },
-        "u",
-      ),
-    ).toThrow(/Unexpected Comtrade response/);
-  });
-
-  it("returns the top 5 HS2 products with their French label and share", async () => {
-    const { chapters } = await refs();
-    const total = parseTotal(await rowsOf("fra-2025-x-total"), {
-      reporterCode: 251,
-      year: 2025,
-      flow: "X",
-    });
-    expect(total).not.toBeNull();
-    const top = parseProducts(
-      await rowsOf("fra-2025-x-products"),
-      total ?? 0,
-      chapters,
-      "X",
-    );
-    expect(top).toHaveLength(5);
-    const values = top.map((p) => p.valueUsd);
-    expect(values).toEqual([...values].sort((a, b) => b - a));
-    for (const p of top) {
-      expect(p.labelFr).toBe(chapters[p.code]);
-      expect(p.sharePct).toBeCloseTo((p.valueUsd / (total ?? 1)) * 100, 1);
-    }
-  });
-
-  it("requires the HS2 chapters to add up to the total within 1 %", async () => {
-    const { chapters } = await refs();
-    const rows = await rowsOf("fra-2025-x-products");
-    const sum = rows.reduce((a, r) => a + (r.primaryValue ?? 0), 0);
-    expect(() => parseProducts(rows, sum * 1.005, chapters, "X")).not.toThrow();
-    expect(() => parseProducts(rows, sum * 1.02, chapters, "X")).toThrow(
-      /sum to/,
-    );
-  });
-
-  it("returns the top 5 partner countries and lists the excluded areas", async () => {
-    const r = await refs();
-    const total = parseTotal(await rowsOf("fra-2025-x-total"), {
-      reporterCode: 251,
-      year: 2025,
-      flow: "X",
-    });
-    const { items, excluded } = parsePartners(
-      await rowsOf("fra-2025-x-partners"),
-      total ?? 0,
-      r,
-      "X",
-      "FRA",
-    );
-    expect(items).toHaveLength(5);
-    for (const p of items) expect(p.code).toMatch(/^[A-Z]{3}$/);
-    expect(items.map((p) => p.valueUsd)).toEqual(
-      items.map((p) => p.valueUsd).sort((a, b) => b - a),
-    );
-    // Aggregates never reach the ranking; the fixture keeps the non-zero ones.
-    expect(excluded.map((e) => e.code)).toEqual([490, 899, 577]);
-    for (const e of excluded)
-      expect(r.aggregates[String(e.code)]).toBe(e.label);
-  });
-
-  const row = (partnerCode: number, primaryValue: number): ComtradeRow => ({
-    period: "2025",
-    reporterCode: 156,
-    flowCode: "M",
-    partnerCode,
-    cmdCode: "TOTAL",
-    primaryValue,
-  });
-
-  it("excludes World, Areas nes, bunkers and free zones", async () => {
-    const { items, excluded } = parsePartners(
-      [
-        row(0, 100),
-        row(899, 10),
-        row(837, 5),
-        row(838, 4),
-        row(276, 30),
-        row(842, 20),
-      ],
-      100,
-      await refs(),
-      "M",
-      "CHN",
-    );
-    expect(items.map((p) => p.code)).toEqual(["DEU", "USA"]);
-    expect(excluded.map((e) => e.code)).toEqual([899, 837, 838]);
-  });
-
-  it("never ranks the reporter as its own partner", async () => {
-    const { items, excluded } = parsePartners(
-      [row(156, 25), row(410, 30), row(392, 20)],
-      100,
-      await refs(),
-      "M",
-      "CHN",
-    );
-    expect(items.map((p) => p.code)).toEqual(["KOR", "JPN"]);
-    expect(excluded).toEqual([
-      { code: 156, label: SELF_PARTNER_LABEL, valueUsd: 25 },
-    ]);
-  });
-
-  it("rejects partners adding up to more than the total", async () => {
-    const r = await refs();
-    expect(() =>
-      parsePartners([row(276, 80), row(842, 40)], 100, r, "M", "CHN"),
-    ).toThrow(/above the total/);
-  });
-
-  it("rejects a partner counted twice and an unknown partner code", async () => {
-    const r = await refs();
-    // 250 and 251 are both France in Comtrade.
-    expect(() =>
-      parsePartners([row(250, 5), row(251, 5)], 100, r, "M", "CHN"),
-    ).toThrow(/appears twice/);
-    expect(() => parsePartners([row(99999, 5)], 100, r, "M", "CHN")).toThrow(
-      /Unknown Comtrade partner code/,
-    );
-  });
-
-  it("treats a null or zero total as no data", () => {
-    const totalRow = (primaryValue: number | null): ComtradeRow => ({
-      ...row(0, 0),
-      primaryValue,
-    });
-    const t = { reporterCode: 156, year: 2025, flow: "M" } as const;
-    expect(parseTotal([totalRow(null)], t)).toBeNull();
-    expect(parseTotal([totalRow(0)], t)).toBeNull();
   });
 });
 
@@ -444,27 +216,5 @@ describe("refreshComtrade", () => {
       refreshComtrade(["FRA", "XXX"], { ...opts, fetch }, dir),
     ).rejects.toThrow(/No Comtrade reporter code/);
     expect(await readFile(join(dir, "CHE.json"), "utf8")).toBe("previous\n");
-  });
-});
-
-describe("committed snapshots", () => {
-  it("are valid and come from the recorded query URLs", async () => {
-    const dir = "data/raw/comtrade";
-    for (const file of (await readdir(dir)).filter((f) =>
-      f.endsWith(".json"),
-    )) {
-      const snap = comtradeSnapshot.parse(
-        JSON.parse(await readFile(join(dir, file), "utf8")),
-      );
-      expect(file).toBe(`${snap.iso3}.json`);
-      expect(snap.exports.totalQueryUrl).toBe(
-        comtradeUrl({
-          reporterCode: snap.reporterCode,
-          year: snap.refYear,
-          flow: "X",
-          kind: "total",
-        }),
-      );
-    }
   });
 });
