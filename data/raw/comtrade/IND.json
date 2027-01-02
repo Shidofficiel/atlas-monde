@@ -1,0 +1,170 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "IND",
+  "reporterCode": 699,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 445769600047.189,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 58616317713.367,
+          "sharePct": 13.15
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 53632999647.647,
+          "sharePct": 12.03
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 36199748436.204,
+          "sharePct": 8.12
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 29779263910.876,
+          "sharePct": 6.68
+        },
+        {
+          "code": "30",
+          "labelFr": "Produits pharmaceutiques",
+          "valueUsd": 25829170110.15,
+          "sharePct": 5.79
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "USA",
+          "valueUsd": 92570077496.315,
+          "sharePct": 20.77
+        },
+        {
+          "code": "ARE",
+          "valueUsd": 38666438796.675,
+          "sharePct": 8.67
+        },
+        {
+          "code": "NLD",
+          "valueUsd": 19056821154.774,
+          "sharePct": 4.28
+        },
+        {
+          "code": "CHN",
+          "valueUsd": 18085971449.002,
+          "sharePct": 4.06
+        },
+        {
+          "code": "GBR",
+          "valueUsd": 13768075173.801,
+          "sharePct": 3.09
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 4154009048.564
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 1904011613.49
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 752731081941.054,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 209101605465.561,
+          "sharePct": 27.78
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 100537835027.546,
+          "sharePct": 13.36
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 93961452352.612,
+          "sharePct": 12.48
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 70691278272.616,
+          "sharePct": 9.39
+        },
+        {
+          "code": "29",
+          "labelFr": "Produits chimiques organiques",
+          "valueUsd": 25731507387.261,
+          "sharePct": 3.42
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=699&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 149494920196.202,
+          "sharePct": 19.86
+        },
+        {
+          "code": "RUS",
+          "valueUsd": 62865355053.399,
+          "sharePct": 8.35
+        },
+        {
+          "code": "ARE",
+          "valueUsd": 55792813865.652,
+          "sharePct": 7.41
+        },
+        {
+          "code": "USA",
+          "valueUsd": 47206027855.089,
+          "sharePct": 6.27
+        },
+        {
+          "code": "SAU",
+          "valueUsd": 31256752173.663,
+          "sharePct": 4.15
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 13246953824.195
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 787584.736
+        }
+      ]
+    }
+  }
+}

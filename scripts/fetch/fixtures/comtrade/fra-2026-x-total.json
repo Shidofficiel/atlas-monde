@@ -1,0 +1,11 @@
+{
+  "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=251&period=2026&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+  "retrievedAt": "2027-01-02",
+  "trimmed": "complete response",
+  "response": {
+    "elapsedTime": "0.04 secs",
+    "count": 0,
+    "data": [],
+    "error": ""
+  }
+}

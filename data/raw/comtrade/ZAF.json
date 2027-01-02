@@ -1,0 +1,185 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "ZAF",
+  "reporterCode": 710,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 115829015975.856,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=710&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=710&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 23728941665.463,
+          "sharePct": 20.49
+        },
+        {
+          "code": "26",
+          "labelFr": "Minerais, scories et cendres",
+          "valueUsd": 17553233945.589,
+          "sharePct": 15.15
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 15234950840.747,
+          "sharePct": 13.15
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 9274535060.062,
+          "sharePct": 8.01
+        },
+        {
+          "code": "08",
+          "labelFr": "Fruits comestibles; écorces d'agrumes ou de melons",
+          "valueUsd": 6002101411.821,
+          "sharePct": 5.18
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=710&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 12392920938.313,
+          "sharePct": 10.7
+        },
+        {
+          "code": "DEU",
+          "valueUsd": 8867971494.372,
+          "sharePct": 7.66
+        },
+        {
+          "code": "USA",
+          "valueUsd": 8259244742.109,
+          "sharePct": 7.13
+        },
+        {
+          "code": "JPN",
+          "valueUsd": 5465326188.508,
+          "sharePct": 4.72
+        },
+        {
+          "code": "GBR",
+          "valueUsd": 5350969994.661,
+          "sharePct": 4.62
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 9775091672.757
+        },
+        {
+          "code": 837,
+          "label": "Bunkers",
+          "valueUsd": 724379879.574
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 475517147.85
+        },
+        {
+          "code": 839,
+          "label": "Special Categories",
+          "valueUsd": 166281920.521
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 105064001200.991,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=710&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=710&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 18434111958.57,
+          "sharePct": 17.55
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 14029593706.579,
+          "sharePct": 13.35
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 10436268900.07,
+          "sharePct": 9.93
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 8719787284.233,
+          "sharePct": 8.3
+        },
+        {
+          "code": "39",
+          "labelFr": "Matières plastiques et ouvrages en ces matières",
+          "valueUsd": 2858807339.286,
+          "sharePct": 2.72
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=710&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 23594492860.434,
+          "sharePct": 22.46
+        },
+        {
+          "code": "IND",
+          "valueUsd": 7640616723.151,
+          "sharePct": 7.27
+        },
+        {
+          "code": "DEU",
+          "valueUsd": 7237293428.862,
+          "sharePct": 6.89
+        },
+        {
+          "code": "USA",
+          "valueUsd": 7222082714.212,
+          "sharePct": 6.87
+        },
+        {
+          "code": "OMN",
+          "valueUsd": 3453440404.202,
+          "sharePct": 3.29
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 653522651.527
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 255277314.018
+        },
+        {
+          "code": 839,
+          "label": "Special Categories",
+          "valueUsd": 240643521.139
+        }
+      ]
+    }
+  }
+}

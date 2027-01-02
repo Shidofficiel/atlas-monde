@@ -1,0 +1,170 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "BRA",
+  "reporterCode": 76,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 348676492137,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=76&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=76&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 56196331689,
+          "sharePct": 16.12
+        },
+        {
+          "code": "12",
+          "labelFr": "Graines et fruits oléagineux; graines, semences et fruits divers; plantes industrielles ou médicinales; pailles et fourrages",
+          "valueUsd": 44671893784,
+          "sharePct": 12.81
+        },
+        {
+          "code": "26",
+          "labelFr": "Minerais, scories et cendres",
+          "valueUsd": 34865843837,
+          "sharePct": 10
+        },
+        {
+          "code": "02",
+          "labelFr": "Viandes et abats comestibles",
+          "valueUsd": 29981045832,
+          "sharePct": 8.6
+        },
+        {
+          "code": "09",
+          "labelFr": "Café, thé, maté et épices",
+          "valueUsd": 15643588688,
+          "sharePct": 4.49
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=76&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 100021440850,
+          "sharePct": 28.69
+        },
+        {
+          "code": "USA",
+          "valueUsd": 38104222130,
+          "sharePct": 10.93
+        },
+        {
+          "code": "ARG",
+          "valueUsd": 18105528787,
+          "sharePct": 5.19
+        },
+        {
+          "code": "NLD",
+          "valueUsd": 11746415581,
+          "sharePct": 3.37
+        },
+        {
+          "code": "ESP",
+          "valueUsd": 8794177621,
+          "sharePct": 2.52
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 1301042641
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 374110653
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 293884011160,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=76&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=76&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 48755219675,
+          "sharePct": 16.59
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 32580403005,
+          "sharePct": 11.09
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 31399839664,
+          "sharePct": 10.68
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 24069291520,
+          "sharePct": 8.19
+        },
+        {
+          "code": "31",
+          "labelFr": "Engrais",
+          "valueUsd": 16725914391,
+          "sharePct": 5.69
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=76&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 75871729539,
+          "sharePct": 25.82
+        },
+        {
+          "code": "USA",
+          "valueUsd": 47785967714,
+          "sharePct": 16.26
+        },
+        {
+          "code": "DEU",
+          "valueUsd": 14786179721,
+          "sharePct": 5.03
+        },
+        {
+          "code": "ARG",
+          "valueUsd": 13414251543,
+          "sharePct": 4.56
+        },
+        {
+          "code": "RUS",
+          "valueUsd": 10286426704,
+          "sharePct": 3.5
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 2613754066
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 30678024
+        }
+      ]
+    }
+  }
+}

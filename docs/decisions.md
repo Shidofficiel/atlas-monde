@@ -2,6 +2,11 @@
 
 Short log of choices that aren't obvious from the code. Newest first. One entry is about 3 lines.
 
+## 2027-01-02: Comtrade, référentiels et exclusions (T7)
+
+- **Why:** `data/ref/hs2-fr.json` reprend les intitulés officiels de la table des matières du SH 2022 en français (OMD), y compris le chapitre 77 réservé, et non des libellés courts inventés. `data/ref/m49-iso3.json` vient de la liste des zones partenaires de Comtrade (codes proches de M49 mais pas identiques : France 251, États-Unis 842) ; Kosovo (412) y est mappé sur KOS, comme dans Natural Earth. Les agrégats (World, Areas nes, soutes, zones franches, regroupements nes) sont exclus du classement mais listés dans `excluded` du snapshot avec leur valeur. Attention : Comtrade range Taïwan dans « Other Asia, nes » (490), donc Taïwan n'apparaît jamais dans les partenaires.
+- **Rejected:** fusionner les agrégats dans le classement (faux « partenaires ») ; pas de pause : l'aperçu répond 429 même à un appel toutes les 5 s. Le script attend donc 5 s entre appels et 60 s avant chaque nouvel essai après un 429 (3 essais au plus).
+
 ## 2027-01-02: affichage des sources (T5)
 
 - **Why:** le bandeau d'obsolescence compare `generatedAt` à la date du jour (> 180 j) ; chaque fait porte en plus son alerte « donnée ancienne » (`retrievedAt` > 180 j). Le texte du lien de source est l'éditeur du registre `data/sources.json`, importé dans le bundle. Les fiches de test sont fictives (« Pays Fictif »), jamais dans `public/data`.
