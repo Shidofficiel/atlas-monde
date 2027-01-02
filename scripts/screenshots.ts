@@ -35,10 +35,11 @@ async function waitForServer(): Promise<void> {
 }
 
 mkdirSync(OUT, { recursive: true });
+// Vite directement (pas `npx`) : arrêter ce processus arrête vraiment le serveur.
 const server = spawn(
-  "npx",
+  process.execPath,
   [
-    "vite",
+    "node_modules/vite/bin/vite.js",
     "preview",
     "--host",
     "127.0.0.1",
