@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createToast } from "./toast.ts";
 
+const GAP = 60;
+
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
 
@@ -14,6 +16,7 @@ describe("createToast", () => {
   it("affiche le message puis l'efface après la durée donnée", () => {
     const toast = createToast(4000);
     toast.show("Pas encore de données pour Allemagne");
+    vi.advanceTimersByTime(GAP);
     expect(toast.element.textContent).toBe(
       "Pas encore de données pour Allemagne",
     );
@@ -28,11 +31,21 @@ describe("createToast", () => {
   it("un nouveau message remplace l'ancien et relance le délai", () => {
     const toast = createToast(4000);
     toast.show("un");
-    vi.advanceTimersByTime(3000);
+    vi.advanceTimersByTime(GAP + 3000);
     toast.show("deux");
-    vi.advanceTimersByTime(3000);
+    vi.advanceTimersByTime(GAP + 3000);
     expect(toast.element.textContent).toBe("deux");
     vi.advanceTimersByTime(1000);
     expect(toast.element.textContent).toBe("");
+  });
+
+  it("le même message montré deux fois vide la zone entre les deux, pour être réannoncé", () => {
+    const toast = createToast(4000);
+    toast.show("Pas de fiche");
+    vi.advanceTimersByTime(GAP);
+    toast.show("Pas de fiche");
+    expect(toast.element.textContent).toBe("");
+    vi.advanceTimersByTime(GAP);
+    expect(toast.element.textContent).toBe("Pas de fiche");
   });
 });

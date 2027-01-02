@@ -1,8 +1,7 @@
 import { parseHash, watchHash, writeHash } from "./app/hash.ts";
+import { createShell } from "./app/shell.ts";
 import { createStore } from "./app/store.ts";
 import { type CardOptions, createCard } from "./card/card.ts";
-import { createFlowToggle } from "./card/flow-toggle.ts";
-import { el } from "./dom.ts";
 import { createFlowModelSelector, type Flow } from "./flows/model.ts";
 import { type Country, indexByIso3 } from "./geo/countries.ts";
 import { createMap } from "./map/map.ts";
@@ -16,14 +15,8 @@ import "./styles/shell.css";
 import "./styles/term.css";
 import "./styles/tokens.css";
 import type { CountryProfile } from "./schema/profile.ts";
-import { createBordersLine } from "./ui/borders-line.ts";
-import { createCardFrame } from "./ui/card-frame.ts";
-import { createFlowsLegend } from "./ui/flows-legend.ts";
-import { createLegend } from "./ui/legend.ts";
 import { createMotionToggle } from "./ui/motion-toggle.ts";
 import { createSearch } from "./ui/search.ts";
-import { createToast } from "./ui/toast.ts";
-import { createTopbar } from "./ui/topbar.ts";
 
 type State = {
   selected: string | null;
@@ -55,33 +48,24 @@ export function mountApp(
     highlight: null,
   });
   restoreMinimalMotion();
-  const mapHost = el("main", undefined, { class: "map-host" });
-  const card = createCardFrame({ onClose: closeCard });
-  const flowToggle = createFlowToggle((flow) =>
-    store.set({ flow, highlight: null }),
-  );
-  card.toolbar.append(flowToggle.element);
-  const toast = createToast();
-  const legend = createLegend();
-  const flowsLegend = createFlowsLegend();
-  legend.append(flowsLegend.element);
-  const topbar = createTopbar(
-    createSearch({
+  const {
+    mapHost,
+    card,
+    flowToggle,
+    toast,
+    legend,
+    flowsLegend,
+    topbar,
+    bordersLine,
+  } = createShell(root, {
+    search: createSearch({
       countries,
       coverage: () => store.get().coverage,
       onChoose: openCountry,
     }),
-  );
-  const bordersLine = createBordersLine();
-  root.replaceChildren(
-    topbar,
-    mapHost,
-    card.element,
-    card.status,
-    legend,
-    bordersLine,
-    toast.element,
-  );
+    onCloseCard: closeCard,
+    onFlowChange: (flow) => store.set({ flow, highlight: null }),
+  });
 
   const cardContent = createCard(card.body, {
     ...cardOptions,
@@ -119,7 +103,7 @@ export function mountApp(
     onUnavailable: notifyUnavailable,
     // Le zoom vers un pays garde ses flèches hors de ces zones.
     obstacles: () =>
-      [topbar, card.element, bordersLine]
+      [topbar, card.element, legend, bordersLine]
         .filter((element) => !element.hidden)
         .map((element) => element.getBoundingClientRect()),
     extraControls: [createMotionToggle()],
@@ -155,19 +139,29 @@ export function mountApp(
         return;
       }
     }
+    // La légende d'abord : le zoom que lance `setFlows` mesure sa taille.
+    flowsLegend.update(flows);
     map.setFlows(flows, highlight);
     cardContent.setFlows(flows);
     flowToggle.update(flows?.flow ?? null);
-    flowsLegend.update(flows);
   };
   render(store.get());
   store.subscribe(render);
   store.subscribe(({ selected }) => writeHash(selected));
-  watchHash((iso3) => {
+  /** Un lien (collé, retour arrière) : on ouvre ce pays, ou on ferme la fiche si le lien est vide. */
+  const followLink = (iso3: string | null): void => {
     if (iso3 === store.get().selected) return;
-    if (iso3 === null) store.set({ selected: null });
-    else openCountry(iso3);
-  });
+    if (iso3 === null) {
+      store.set({ selected: null });
+      return;
+    }
+    openCountry(iso3);
+    // Un pays sans fiche est refusé : l'adresse redit alors ce qui est vraiment ouvert.
+    if (store.get().selected !== iso3) {
+      writeHash(store.get().selected, { replace: true });
+    }
+  };
+  watchHash(followLink);
   const linked = parseHash(location.hash);
-  if (linked !== null) openCountry(linked);
+  if (linked !== null) followLink(linked);
 }

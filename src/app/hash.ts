@@ -8,14 +8,17 @@ export function parseHash(hash: string): string | null {
 /**
  * Met le pays choisi dans l'adresse (`#FRA`), ou l'enlève avec `null`.
  * Chaque choix ajoute une entrée d'historique : le bouton retour revient au pays précédent.
+ * Avec `replace`, l'entrée courante est corrigée au lieu d'en ajouter une (un lien refusé).
  */
-export function writeHash(iso3: string | null): void {
+export function writeHash(
+  iso3: string | null,
+  { replace = false }: { replace?: boolean } = {},
+): void {
   if (parseHash(location.hash) === iso3) return;
-  const url =
-    iso3 === null
-      ? `${location.pathname}${location.search}`
-      : `${location.pathname}${location.search}#${iso3}`;
-  history.pushState(null, "", url);
+  const base = `${location.pathname}${location.search}`;
+  const url = iso3 === null ? base : `${base}#${iso3}`;
+  if (replace) history.replaceState(null, "", url);
+  else history.pushState(null, "", url);
 }
 
 /**

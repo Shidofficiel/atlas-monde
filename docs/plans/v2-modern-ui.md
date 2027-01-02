@@ -107,5 +107,5 @@ V1 passe en premier et seul sur le code, car il pose les frontières de modules 
   Tests : `data:build` produit des octets identiques à main (test de déterminisme existant, plus une comparaison avec les fiches versionnées) ; tous les tests de scripts passent ; aucun fichier de plus de 250 lignes. deps : aucune. parallel-safe : yes (vs tout le front).
 - [x] **V13 Garde-fous qualité.** `scripts/size-budget.ts` (dans `ci`), `e2e/a11y.spec.ts` (axe : carte, fiche ouverte, terme ouvert), `knip` dans `check`.
   Tests : le budget échoue sur un bundle gonflé (fixture) ; axe sans violation « serious » ou « critical » ; knip ne trouve aucun export inutilisé. deps : V9. parallel-safe : yes (vs V11).
-- [ ] **V14 Relecture et décisions.** Passe finale de nommage et de code mort sur `src/`, entrées dans `docs/decisions.md` (thème, flèches, tabulation), README (captures).
+- [x] **V14 Relecture et décisions.** Passe finale de nommage et de code mort sur `src/`, entrées dans `docs/decisions.md` (thème, flèches, tabulation), README (captures).
   Tests : `mise run ci` vert ; knip vert. deps : V8 à V13. parallel-safe : no.

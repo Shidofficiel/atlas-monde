@@ -78,12 +78,3 @@ export function formatDateFr(iso: string): string {
   const [y, m, d] = iso.split("-");
   return `${d}/${m}/${y}`;
 }
-
-const DAY_MS = 86_400_000;
-
-/** Jours entiers écoulés entre une date ISO (minuit UTC) et `today`. */
-export function daysSince(iso: string, today: Date): number {
-  return Math.floor(
-    (today.getTime() - Date.parse(`${iso}T00:00:00Z`)) / DAY_MS,
-  );
-}

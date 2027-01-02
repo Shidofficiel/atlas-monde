@@ -71,3 +71,8 @@ run = "gitleaks git --redact --no-banner ."
 [tasks.ci]
 description = "Everything CI runs"
 depends = ["check", "build", "budget", "e2e", "secrets", "check-links"]
+
+[tasks.screenshots]
+description = "Regenerate the README screenshots in docs/img (needs chromium, see e2e)"
+depends = ["build"]
+run = "node scripts/screenshots.ts"

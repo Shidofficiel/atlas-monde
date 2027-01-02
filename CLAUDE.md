@@ -1,6 +1,6 @@
 # atlas-monde
 
-Carte interactive du monde éducative, en français. Au focus ou au clic sur un pays, une fiche affiche imports/exports, spécialité économique, régime politique et dirigeants actuels. Priorité absolue : **aucune fausse info**. Chaque donnée porte une source, une année de référence, une date de récupération et un niveau de confiance. Plan complet : `docs/plans/world-map-mvp.md` (tâches T1 à T12).
+Carte interactive du monde éducative, en français. Au focus ou au clic sur un pays, une fiche affiche imports/exports, spécialité économique, régime politique et dirigeants actuels. Priorité absolue : **aucune fausse info**. Chaque donnée porte une source, une année de référence, une date de récupération et un niveau de confiance. Plans : `docs/plans/world-map-mvp.md` (T1 à T12), `docs/plans/v2-modern-ui.md` (V1 à V14, interface moderne).
 
 ## Stack
 
@@ -16,14 +16,15 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 - `mise run data:build`: rebuild `public/data/countries` from `data/raw` (offline). `mise run data:refresh`: download fresh snapshots (network, ~15 min) then rebuild
 - `mise run check-links`: dead-link check (network, part of `ci` only). `mise run audit`: weekly audit locally (stale fiches, dead links)
 - `mise run budget`: gzip size of the production build against the budget of `DESIGN.md` section 11 (part of `ci`)
+- `mise run screenshots`: refait les captures du README dans `docs/img` (build + Chromium)
 - `mise run e2e`: Playwright tests (smoke, axe accessibility) on the production build (part of `ci`, not `check`); needs `npx playwright install --with-deps chromium` once. `E2E_PORT=<port>` changes the preview port (default 4173) so parallel worktrees do not collide
 - `npm run dev`: Vite dev server (port 5173)
 
 ## Layout
 
-- `src/`: front (carte, fiche `src/card/`, textes simples `src/text/`, pages Méthodologie et Crédits, schémas Zod). `src/main.ts` est le point d'entrée ; `vite.config.ts` fixe `base: /atlas-monde/` (Pages) et les 3 pages HTML.
+- `src/`: front (état, coque et lien direct `src/app/`, carte et ses couches `src/map/`, flèches `src/flows/`, fiche `src/card/`, textes simples `src/text/`, pages Méthodologie et Crédits, schémas Zod). `src/main.ts` est le point d'entrée ; `vite.config.ts` fixe `base: /atlas-monde/` (Pages) et les 3 pages HTML.
 - `e2e/`: test Playwright. `.github/workflows/pages.yml`: déploiement Pages au push sur `main`.
-- `scripts/`: pipeline de données (fetch, build, validate), exécutés avec `node scripts/x.ts`. `scripts/build-profiles.ts` orchestre, les étapes sont dans `scripts/build/`.
+- `scripts/`: pipeline de données (fetch, build, validate), exécutés avec `node scripts/x.ts`. `scripts/validate.ts` s'appuie sur `scripts/validate/`. `scripts/build-profiles.ts` orchestre, les étapes sont dans `scripts/build/`.
 - `data/`: registre des sources, snapshots bruts. `public/`: géodonnées et fiches JSON générées.
 - `DESIGN.md`: langage visuel (palette, jetons, composants, budget), référence pour toute modification de l'interface.
 - `docs/plans/`: plans. `docs/decisions.md`: décisions non évidentes.

@@ -1,4 +1,5 @@
 import sources from "../../data/sources.json" with { type: "json" };
+import { daysSince } from "../dates.ts";
 import { el } from "../dom.ts";
 import type {
   Classification,
@@ -9,7 +10,6 @@ import type {
   RankedList,
 } from "../schema/profile.ts";
 import {
-  daysSince,
   formatDateFr,
   formatExact,
   formatMeasure,

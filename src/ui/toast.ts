@@ -1,6 +1,8 @@
 import { el } from "../dom.ts";
 
 const DEFAULT_DURATION_MS = 4000;
+/** Pause entre le vidage de la zone et le nouveau texte : sans elle, un même message n'est pas réannoncé. */
+const ANNOUNCE_GAP_MS = 60;
 
 export type Toast = {
   element: HTMLElement;
@@ -13,7 +15,8 @@ export type Toast = {
  */
 export function createToast(durationMs = DEFAULT_DURATION_MS): Toast {
   const element = el("p", undefined, { role: "status", class: "toast" });
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  let announceTimer: ReturnType<typeof setTimeout> | undefined;
+  let hideTimer: ReturnType<typeof setTimeout> | undefined;
 
   const clear = (): void => {
     element.textContent = "";
@@ -23,10 +26,14 @@ export function createToast(durationMs = DEFAULT_DURATION_MS): Toast {
   return {
     element,
     show(message) {
-      clearTimeout(timer);
-      element.textContent = message;
-      element.classList.add("visible");
-      timer = setTimeout(clear, durationMs);
+      clearTimeout(announceTimer);
+      clearTimeout(hideTimer);
+      clear();
+      announceTimer = setTimeout(() => {
+        element.textContent = message;
+        element.classList.add("visible");
+        hideTimer = setTimeout(clear, durationMs);
+      }, ANNOUNCE_GAP_MS);
     },
   };
 }

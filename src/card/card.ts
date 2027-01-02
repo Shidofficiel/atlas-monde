@@ -1,8 +1,8 @@
+import { daysSince } from "../dates.ts";
 import { el } from "../dom.ts";
 import type { FlowModel } from "../flows/model.ts";
 import type { Country } from "../geo/countries.ts";
 import type { CountryProfile } from "../schema/profile.ts";
-import { daysSince } from "../text/format.ts";
 import { renderDetails } from "./details.ts";
 import { createFlowsPanel, type FlowsPanel } from "./flows.ts";
 import { renderHeadline } from "./headline.ts";
