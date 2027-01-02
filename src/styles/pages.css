@@ -10,6 +10,30 @@ body:has(main.page) {
   background-attachment: fixed;
 }
 
+/* « Sur cette page » : des puces de navigation. */
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-5);
+}
+.contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--sp-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-pill);
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.contents a:hover {
+  border-color: var(--c-cyan);
+}
+
 .page-bar {
   position: sticky;
   top: max(var(--gap-edge), env(safe-area-inset-top));
@@ -79,30 +103,6 @@ main.page dd {
   max-width: 70ch;
 }
 
-/* « Sur cette page » : des puces de navigation. */
-.contents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin: 0 0 var(--sp-5);
-}
-.contents a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  padding: 0 var(--sp-3);
-  background: var(--c-surface-2);
-  border: 1px solid var(--c-edge);
-  border-radius: var(--r-pill);
-  color: var(--c-text);
-  font-size: var(--fs-sm);
-  text-decoration: none;
-  transition: border-color var(--dur-fast) var(--ease-out);
-}
-.contents a:hover {
-  border-color: var(--c-cyan);
-}
-
 main.page section {
   margin: var(--sp-4) 0;
   padding: var(--sp-4) var(--sp-5) var(--sp-2);
@@ -115,7 +115,7 @@ main.page section {
 main.page h2 {
   margin: 0 0 var(--sp-3);
   color: var(--c-text-muted);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -148,13 +148,13 @@ main.page small {
 .lexicon {
   margin: 0;
 }
-.lexicon dt {
+main.page .lexicon dt {
   margin-top: var(--sp-4);
   color: var(--c-cyan);
   font-weight: 600;
   scroll-margin-top: calc(var(--topbar-h) + var(--sp-6));
 }
-.lexicon dd {
+main.page .lexicon dd {
   margin: var(--sp-1) 0 0;
 }
 

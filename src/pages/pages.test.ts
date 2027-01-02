@@ -192,9 +192,10 @@ describe("textes à jour de la page méthodologie", () => {
   });
 
   it("explique la correction éditoriale du Premier ministre saoudien", () => {
-    expect(text).toContain("Arabie saoudite");
-    expect(text).toContain("Premier ministre");
-    expect(text).toContain("Agence de presse saoudienne");
+    const politics = root.querySelector("#politique")?.textContent ?? "";
+    expect(politics).toContain("Arabie saoudite");
+    expect(politics).toContain("Premier ministre");
+    expect(politics).toContain("Agence de presse saoudienne");
   });
 
   it("garde des phrases courtes, hors listes de noms de sources", () => {
