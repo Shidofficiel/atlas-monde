@@ -72,6 +72,12 @@ describe("createTerm", () => {
     expect(cardEscapes).toBe(1);
   });
 
+  it("Échap ferme aussi une bulle ouverte au survol seul", () => {
+    term.dispatchEvent(new MouseEvent("mouseenter"));
+    press(document.body, "Escape");
+    expect(bubble.hidden).toBe(true);
+  });
+
   it("le focus clavier montre la définition, la perte de focus la cache", () => {
     button.focus();
     expect(bubble.hidden).toBe(false);

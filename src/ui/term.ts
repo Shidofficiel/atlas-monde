@@ -54,6 +54,20 @@ export function createTerm(id: TermId, options: TermOptions = {}): HTMLElement {
   const closeOnOutsideClick = (event: Event): void => {
     if (event.target instanceof Node && !term.contains(event.target)) hide();
   };
+  // En capture, pour passer avant la fiche, qui se ferme aussi sur Échap.
+  const closeOnEscape = (event: KeyboardEvent): void => {
+    if (event.key !== "Escape") return;
+    event.stopPropagation();
+    const { activeElement } = document;
+    const focusIsElsewhere =
+      activeElement !== document.body && !term.contains(activeElement);
+    hide();
+    if (focusIsElsewhere) return;
+    // Rendre le focus au bouton ne doit pas rouvrir la bulle.
+    returningFocus = true;
+    button.focus();
+    returningFocus = false;
+  };
   function show(): void {
     if (open) return;
     open = true;
@@ -61,6 +75,7 @@ export function createTerm(id: TermId, options: TermOptions = {}): HTMLElement {
     button.setAttribute("aria-expanded", "true");
     keepInViewport(bubble);
     document.addEventListener("click", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape, true);
   }
   function hide(): void {
     open = false;
@@ -68,6 +83,7 @@ export function createTerm(id: TermId, options: TermOptions = {}): HTMLElement {
     bubble.hidden = true;
     button.setAttribute("aria-expanded", "false");
     document.removeEventListener("click", closeOnOutsideClick);
+    document.removeEventListener("keydown", closeOnEscape, true);
   }
 
   button.addEventListener("click", () => {
@@ -88,16 +104,6 @@ export function createTerm(id: TermId, options: TermOptions = {}): HTMLElement {
   term.addEventListener("focusout", (event) => {
     const next = event.relatedTarget;
     if (!(next instanceof Node && term.contains(next))) hide();
-  });
-  term.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !open) return;
-    // La fiche ferme aussi sur Échap : ici, seule la bulle se ferme.
-    event.stopPropagation();
-    hide();
-    // Rendre le focus au bouton ne doit pas rouvrir la bulle.
-    returningFocus = true;
-    button.focus();
-    returningFocus = false;
   });
   return term;
 }

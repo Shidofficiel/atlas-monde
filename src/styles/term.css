@@ -36,6 +36,19 @@
 .term-bubble-above {
   bottom: calc(100% + var(--sp-1));
 }
+/* Pont invisible sur l'écart avec le mot : la souris peut le traverser sans fermer la bulle. */
+.term-bubble::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--sp-1);
+}
+.term-bubble-below::before {
+  bottom: 100%;
+}
+.term-bubble-above::before {
+  top: 100%;
+}
 .term-bubble a {
   color: var(--c-cyan);
 }
