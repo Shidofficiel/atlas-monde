@@ -16,7 +16,8 @@ let bubbleCount = 0;
  * - Souris : la bulle apparaît au survol ; un clic l'épingle.
  * - Clavier : elle apparaît au focus ; Entrée l'épingle, Échap la ferme.
  * - Toucher : un appui l'ouvre, un appui ailleurs la ferme.
- * La définition est reliée au bouton par `aria-describedby`, même bulle fermée.
+ * La définition est reliée au bouton par `aria-describedby`, même bulle fermée : les lecteurs
+ * d'écran la lisent avec le bouton, donc la bulle n'est pas aussi une zone `status` (double annonce).
  */
 export function createTerm(id: TermId, options: TermOptions = {}): HTMLElement {
   const { label, definition, moreUrl } = entryOf(id);
@@ -30,7 +31,6 @@ export function createTerm(id: TermId, options: TermOptions = {}): HTMLElement {
   });
   const bubble = el("span", definition, {
     id: bubbleId,
-    role: "status",
     class: `term-bubble term-bubble-${options.placement ?? "below"}`,
   });
   bubble.hidden = true;

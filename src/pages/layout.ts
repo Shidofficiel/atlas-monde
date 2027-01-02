@@ -88,7 +88,7 @@ export function list(items: (string | Node)[][]): HTMLUListElement {
   return ul;
 }
 
-export function sourceItem(s: Source, detailed: boolean): HTMLElement {
+function sourceItem(s: Source, detailed: boolean): HTMLElement {
   const item = el("li", undefined, { "data-source-id": s.id });
   item.append(
     el("strong", s.name),

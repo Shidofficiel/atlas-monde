@@ -15,10 +15,11 @@ beforeEach(() => {
 });
 
 describe("createBordersLine", () => {
-  it("est une note : une ligne courte toujours visible", () => {
-    expect(line.getAttribute("role")).toBe("note");
+  it("est un repère nommé : une ligne courte toujours visible", () => {
+    expect(line.tagName).toBe("ASIDE");
+    expect(line.getAttribute("aria-label")).toBe("Frontières de la carte");
     expect(line.textContent).toContain("Frontières");
-    const bubble = line.querySelector("[role=status]");
+    const bubble = line.querySelector(".term-bubble");
     const visibleText = (line.textContent ?? "").replace(
       bubble?.textContent ?? "",
       "",
@@ -27,7 +28,7 @@ describe("createBordersLine", () => {
   });
 
   it("le texte complet est celui du lexique, caché jusqu'au clic", () => {
-    const full = line.querySelector<HTMLElement>("[role=status]");
+    const full = line.querySelector<HTMLElement>(".term-bubble");
     expect(full?.hidden).toBe(true);
     button.click();
     expect(full?.hidden).toBe(false);

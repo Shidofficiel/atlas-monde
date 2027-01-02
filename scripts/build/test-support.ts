@@ -6,7 +6,7 @@ import { editorialNotes, type RawCountry } from "./shared.ts";
 /** Day the fiches are built "as of" in these tests. */
 export const ASOF = "2027-01-02";
 export const names = loadNames(".");
-export const notes = editorialNotes.parse(
+const notes = editorialNotes.parse(
   JSON.parse(readFileSync("data/editorial-notes.json", "utf8")),
 );
 export const raw = (iso3: string): RawCountry =>

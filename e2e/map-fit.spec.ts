@@ -16,7 +16,9 @@ test.describe("téléphone en portrait", () => {
     page,
   }) => {
     await page.goto("./");
-    const box = await page.getByRole("note").boundingBox();
+    const box = await page
+      .getByRole("complementary", { name: "Frontières de la carte" })
+      .boundingBox();
     expect(box?.height ?? 0).toBeLessThan(60);
   });
 });

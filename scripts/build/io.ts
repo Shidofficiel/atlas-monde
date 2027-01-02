@@ -21,7 +21,7 @@ const readJson = (path: string): unknown =>
   JSON.parse(readFileSync(path, "utf8"));
 
 /** Bytes written for a JSON file: 2 spaces, final newline. */
-export const serialize = (data: unknown): string =>
+const serialize = (data: unknown): string =>
   `${JSON.stringify(data, null, 2)}\n`;
 
 type NaturalEarthTopology = {

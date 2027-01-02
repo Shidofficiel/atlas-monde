@@ -1,6 +1,6 @@
 import { svgEl } from "../dom.ts";
 
-export const HATCH_ID = "hatch";
+const HATCH_ID = "hatch";
 const TILE = 6;
 const HATCH_ANGLE = 45;
 

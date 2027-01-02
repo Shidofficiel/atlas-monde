@@ -2,6 +2,11 @@
 
 Short log of choices that aren't obvious from the code. Newest first. One entry is about 3 lines.
 
+## 2027-01-02: garde-fous qualité (V13)
+
+- **Why:** `scripts/size-budget.ts` (dans `ci`) mesure le gzip du JS que la page carte charge (son script et ses `modulepreload`, lus dans `dist/index.html`, pas les pages Méthodologie et Crédits) et de toutes les feuilles CSS, et échoue au-delà du budget de `DESIGN.md` (80 Ko et 15 Ko). `knip` est dans `check` avec une configuration minimale (`knip.json`) : il a trouvé 15 exports inutiles, retirés (jamais importés ailleurs), et aucun fichier mort. `e2e/a11y.spec.ts` lance axe, avec toutes les règles, sur 7 états (carte, fiche, détails, terme des frontières, terme de la fiche, recherche, légende des flèches) à 1280 et 390 px. Il a trouvé une vraie violation : la légende et la ligne des frontières étaient hors de tout repère (règle `region`). Ce sont maintenant des `<aside>` nommés. La bulle d'un terme n'est plus `role="status"` : elle est déjà la description du bouton (`aria-describedby`), l'annonce était double. `E2E_PORT` change le port de `vite preview` (4173 par défaut) pour que deux copies de travail lancent les tests ensemble.
+- **Rejected:** exclure une règle axe (aucune n'était nécessaire) ; mesurer tout le dossier `dist/assets` pour le JS (compterait les pages de texte dans le budget de la carte) ; un port libre choisi au hasard dans la config (elle est relue par chaque worker Playwright, les ports divergeraient).
+
 ## 2027-01-02: noms des pays sur la carte (V7)
 
 - **Why:** l'ancre d'un nom est le centre visuel (`polylabel`, ISC, 2 Ko) du plus grand polygone, calculé une fois au démarrage (environ 35 ms pour 240 pays) : le centroïde tombe hors des archipels et en Guyane pour la France. Les noms sont dans le groupe zoomé mais masqués pendant un zoom, puis replacés à la fin (taille fixe à l'écran, recalcul environ 1 ms). La largeur du texte est estimée (0,6 du corps par caractère) au lieu d'être mesurée : pas de mise en page forcée, et le test de chevauchement reste déterministe. Les noms sont les `NAME_FR` de Natural Earth tels quels, y compris « République populaire de Chine ».

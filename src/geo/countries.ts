@@ -2,14 +2,14 @@ import type { Feature, Geometry } from "geojson";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 
-export type CountryProperties = { ISO_A3_EH: string; NAME_FR: string };
+type CountryProperties = { ISO_A3_EH: string; NAME_FR: string };
 export type Country = {
   iso3: string;
   nameFr: string;
   feature: Feature<Geometry, CountryProperties>;
 };
 
-export const GEO_URL = `${import.meta.env.BASE_URL}geo/world-50m.topo.json`;
+const GEO_URL = `${import.meta.env.BASE_URL}geo/world-50m.topo.json`;
 
 const ISO3 = /^[A-Z]{3}$/;
 

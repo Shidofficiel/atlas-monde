@@ -7,8 +7,7 @@ const ITEMS: readonly [hasProfile: boolean, label: string][] = [
 
 /** Légende des deux états des pays : le motif de chaque pastille reprend celui de la carte. */
 export function createLegend(): HTMLElement {
-  const legend = el("div", undefined, {
-    role: "group",
+  const legend = el("aside", undefined, {
     "aria-label": "Légende",
     class: "legend",
   });

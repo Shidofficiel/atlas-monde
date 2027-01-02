@@ -5,7 +5,10 @@ const SUMMARY = "Frontières : vue Natural Earth, certaines sont contestées.";
 
 /** Ligne toujours visible sur les frontières ; un terme ouvre le texte complet. */
 export function createBordersLine(): HTMLElement {
-  const line = el("div", undefined, { role: "note", class: "borders-line" });
+  const line = el("aside", undefined, {
+    "aria-label": "Frontières de la carte",
+    class: "borders-line",
+  });
   line.append(
     SUMMARY,
     " ",

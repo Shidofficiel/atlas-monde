@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
-const PORT = 4173;
+// `E2E_PORT` libère le port quand plusieurs copies de travail lancent les tests en même temps.
+const PORT = Number(process.env.E2E_PORT ?? 4173);
 
 // Le test tourne sur le build de production (`npm run build`), servi sous le même `base` que GitHub Pages.
 export default defineConfig({

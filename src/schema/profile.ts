@@ -17,7 +17,7 @@ const provenanceShape = {
   confidence,
 };
 
-export const crossCheck = z
+const crossCheck = z
   .strictObject({
     sourceId,
     queryUrl: httpsUrl,
@@ -41,7 +41,7 @@ export type CrossCheck = z.infer<typeof crossCheck>;
 
 const units = z.enum(["USD", "personnes", "%"]);
 
-export const measure = z.strictObject({
+const measure = z.strictObject({
   ...provenanceShape,
   kind: z.literal("measure"),
   value: z.number().finite().nonnegative(),
@@ -55,7 +55,7 @@ const share = measure.refine((m) => m.unit === "%" && m.value <= 100, {
 });
 
 /** Poste écarté du classement (agrégat de la source) mais déclaré pour que l'omission reste visible. */
-export const excludedArea = z.strictObject({
+const excludedArea = z.strictObject({
   code: z.number().int(),
   /** Libellé de la source, en anglais : jamais traduit ni reformulé. */
   label: z.string().min(1),
@@ -65,7 +65,7 @@ export const excludedArea = z.strictObject({
 });
 export type ExcludedArea = z.infer<typeof excludedArea>;
 
-export const rankedList = z.strictObject({
+const rankedList = z.strictObject({
   ...provenanceShape,
   kind: z.literal("ranked"),
   items: z
@@ -83,7 +83,7 @@ export const rankedList = z.strictObject({
 });
 export type RankedList = z.infer<typeof rankedList>;
 
-export const label = z.strictObject({
+const label = z.strictObject({
   ...provenanceShape,
   kind: z.literal("label"),
   value: z.string().trim().min(1),
@@ -92,7 +92,7 @@ export const label = z.strictObject({
 });
 export type Label = z.infer<typeof label>;
 
-export const classification = z.strictObject({
+const classification = z.strictObject({
   ...provenanceShape,
   kind: z.literal("classification"),
   scheme: z.literal("V-Dem RoW"),
