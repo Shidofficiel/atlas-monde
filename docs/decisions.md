@@ -2,6 +2,11 @@
 
 Short log of choices that aren't obvious from the code. Newest first. One entry is about 3 lines.
 
+## 2027-01-02: choix humains du plan V2 et frontières de modules (V1)
+
+- **Why:** les 4 décisions du plan V2 sont tranchées. Pays sans fiche : retirés de l'ordre de tabulation, trouvables par la recherche (V10). Frontières : une ligne courte toujours visible, avec un terme qui ouvre le texte complet. Régimes : noms officiels V-Dem gardés, avec une explication simple. Flèches : seulement ce que le pays choisi déclare (5 premiers partenaires), un sens à la fois. V1 ne change rien à l'écran : `src/dom.ts` remplace les 3 copies de `el`, un store central relie `app.ts` à la carte et à la fiche, `map.ts` est découpé en `projection`, `zoom`, `controls` et `layers/countries`, `style.css` en `src/styles/*.css`. `loadCoverage` est posé ici mais branché par V4, qui est son premier consommateur.
+- **Rejected:** garder les 240 arrêts de tabulation ; garder le bandeau de frontières ; reformuler les noms de régimes ; dessiner aussi les chiffres « miroir » des partenaires.
+
 ## 2027-01-02: pages, base Pages et smoke test (T11)
 
 - **Why:** `base: "/atlas-monde/"` (dépôt public, Pages de projet) ; les chemins `geo/` et `data/` passent par `import.meta.env.BASE_URL` et les liens entre pages sont relatifs (`./`, `methodologie.html`). Les pages Méthodologie et Crédits sont rendues par du TypeScript à partir de `data/sources.json` et de `data/crosscheck.config.json` (tolérances), donc une source ou un seuil ne peut pas manquer à la page ; un test unitaire vérifie que chaque source du registre y figure. Le smoke test Playwright tourne sur le build (`vite preview`, même `base`) dans `ci`, pas dans `check` (navigateur, plus lent) ; la CI installe Chromium avec `npx playwright install --with-deps chromium`. `pages.yml` ne tourne qu'au push sur `main` : droits `contents: read` pour le build, `pages: write` et `id-token: write` pour le seul job de déploiement.

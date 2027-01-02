@@ -1,5 +1,6 @@
+import { el } from "../dom.ts";
 import type { SourcesRegistry } from "../schema/registry.ts";
-import { el, link, list, para, section, shell, sourceList } from "./layout.ts";
+import { link, list, para, section, shell, sourceList } from "./layout.ts";
 
 export function renderCredits(
   root: HTMLElement,

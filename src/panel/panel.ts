@@ -1,3 +1,4 @@
+import { el } from "../dom.ts";
 import type { Country } from "../geo/countries.ts";
 import type { CountryProfile } from "../schema/profile.ts";
 import { specialtyText } from "../text/specialty.ts";
@@ -15,15 +16,6 @@ export type PanelOptions = {
 };
 
 export type Panel = { show(country: Country | null): Promise<void> };
-
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 function renderProfile(profile: CountryProfile, today: Date): HTMLElement[] {
   const nodes: HTMLElement[] = [el("h2", profile.nameFr)];

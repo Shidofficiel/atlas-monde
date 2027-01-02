@@ -1,0 +1,11 @@
+main.page {
+  display: block;
+  max-width: 48rem;
+  line-height: 1.5;
+}
+main.page section {
+  margin: 1.5rem 0;
+}
+main.page .sources li {
+  margin: 0.5rem 0;
+}

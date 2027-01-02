@@ -1,18 +1,9 @@
+import { el } from "../dom.ts";
 import type { SourcesRegistry } from "../schema/registry.ts";
-import "../style.css";
+import "../styles/base.css";
+import "../styles/pages.css";
 
 type Source = SourcesRegistry["sources"][number];
-
-export function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  text?: string,
-  attrs: Record<string, string> = {},
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  return node;
-}
 
 export function link(text: string, href: string): HTMLAnchorElement {
   const external = href.startsWith("https://");
