@@ -1,183 +1,29 @@
-// Fetches goods trade from the UN Comtrade public preview API (no key): per country,
-// the totals, the top 5 HS2 products and the top 5 partners of each flow, written to
-// data/raw/comtrade/<iso3>.json. `fetch` is injected and the parsers (comtrade-parse.ts)
-// are pure, so tests never touch the network.
-// Usage: node scripts/fetch/comtrade.ts [ISO3...]   (defaults to the countries of data/countries.json)
+// Fetches goods trade from the UN Comtrade public preview API (no key): per country, the
+// totals, the top 5 HS2 products and the top 5 partners of each flow, written to
+// data/raw/comtrade/<iso3>.json. Calls are batched (comtrade-fetch.ts) and every finished
+// country is checkpointed, so a crash is resumed with --resume (comtrade-staging.ts).
+// Usage: node scripts/fetch/comtrade.ts [--only ISO3[,ISO3]] [--resume]
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { z } from "zod";
+import { loadCountries, publishedIso3 } from "../countries.ts";
+import type { FetchFn } from "./common.ts";
+import { type FetchOptions, fetchTrade } from "./comtrade-fetch.ts";
+import type { References } from "./comtrade-parse.ts";
+import { parseReporters } from "./comtrade-reporters.ts";
 import {
-  type FetchFn,
-  fetchJson,
-  parseIso3Args,
-  writeSnapshots,
-} from "./common.ts";
-import {
-  type ComtradeRow,
-  type Flow,
-  parsePartners,
-  parseProducts,
-  parseResponse,
-  parseTotal,
-  type References,
-} from "./comtrade-parse.ts";
-import { parseReporters, reporterOf } from "./comtrade-reporters.ts";
-import {
-  type ComtradeSnapshot,
-  comtradeSnapshot,
-} from "./comtrade-snapshot.ts";
+  loadStaged,
+  publishStaged,
+  STAGING_DIR,
+  stageSnapshot,
+} from "./comtrade-staging.ts";
 
-export const COMTRADE_BASE =
-  "https://comtradeapi.un.org/public/v1/preview/C/A/HS";
-/** Oldest year accepted is the current year minus 3 (the validator's window). */
-const MAX_LAG_YEARS = 3;
-const MAX_RETRIES_429 = 3;
-
-type QueryKind = "total" | "products" | "partners";
-type Query = {
-  reporterCode: number;
-  year: number;
-  flow: Flow;
-  kind: QueryKind;
+export type RefreshPaths = { publishedDir: string; stagingDir: string };
+export type RefreshSummary = {
+  reused: number;
+  fetched: number;
+  apiCalls: number;
 };
-
-export function comtradeUrl(q: Query): string {
-  const params = new URLSearchParams({
-    reporterCode: String(q.reporterCode),
-    period: String(q.year),
-    cmdCode: q.kind === "products" ? "AG2" : "TOTAL",
-    flowCode: q.flow,
-  });
-  // Without partnerCode the API returns every partner.
-  if (q.kind !== "partners") params.set("partnerCode", "0");
-  // Fix the other dimensions so each (partner, product) appears only once.
-  params.set("partner2Code", "0");
-  params.set("customsCode", "C00");
-  params.set("motCode", "0");
-  return `${COMTRADE_BASE}?${params.toString()}`;
-}
-
-export type FetchOptions = {
-  fetch: FetchFn;
-  refs: References;
-  /** Today. The latest year tried is `now.year - 1`, the oldest `now.year - 3`. */
-  now: Date;
-  /** Pause between two API calls (the preview API rate-limits). */
-  sleep?: (ms: number) => Promise<void>;
-  delayMs?: number;
-  /** Wait before retrying after an HTTP 429 (at most 3 retries per call). */
-  retryDelayMs?: number;
-};
-
-const defaultSleep = (ms: number): Promise<void> =>
-  new Promise((done) => setTimeout(done, ms));
-
-/** Returns the rows of a URL: spaces out the calls and retries a few times on HTTP 429. */
-function rowsFetcher(o: FetchOptions): (url: string) => Promise<ComtradeRow[]> {
-  const sleep = o.sleep ?? defaultSleep;
-  let first = true;
-  return async (url) => {
-    if (!first && o.delayMs) await sleep(o.delayMs);
-    first = false;
-    for (let retry = 0; ; retry++) {
-      const res = await o.fetch(url);
-      if (res.status === 429 && retry < MAX_RETRIES_429) {
-        await sleep(o.retryDelayMs ?? 0);
-        continue;
-      }
-      return parseResponse(await fetchJson(async () => res, url), url);
-    }
-  };
-}
-
-type FlowTotal = { flow: Flow; url: string; value: number };
-
-/** World total of one flow, or null when Comtrade has no data for that year. */
-async function fetchTotal(
-  getRows: (url: string) => Promise<ComtradeRow[]>,
-  target: { reporterCode: number; year: number },
-  flow: Flow,
-): Promise<FlowTotal | null> {
-  const url = comtradeUrl({ ...target, flow, kind: "total" });
-  const value = parseTotal(await getRows(url), { ...target, flow });
-  return value === null ? null : { flow, url, value };
-}
-
-/** Top products and top partners of one flow, each with the query that produced them. */
-async function fetchFlow(
-  getRows: (url: string) => Promise<ComtradeRow[]>,
-  o: FetchOptions,
-  target: { iso3: string; reporterCode: number; year: number },
-  total: FlowTotal,
-) {
-  const { iso3, reporterCode, year } = target;
-  const { flow } = total;
-  const productsUrl = comtradeUrl({
-    reporterCode,
-    year,
-    flow,
-    kind: "products",
-  });
-  const partnersUrl = comtradeUrl({
-    reporterCode,
-    year,
-    flow,
-    kind: "partners",
-  });
-  const products = parseProducts(
-    await getRows(productsUrl),
-    total.value,
-    o.refs.chapters,
-    flow,
-  );
-  const partners = parsePartners(
-    await getRows(partnersUrl),
-    total.value,
-    o.refs,
-    flow,
-    iso3,
-  );
-  return {
-    totalUsd: total.value,
-    totalQueryUrl: total.url,
-    topProducts: { queryUrl: productsUrl, items: products },
-    topPartners: { queryUrl: partnersUrl, ...partners },
-  };
-}
-
-/**
- * Trade snapshot for the latest year that has both totals, trying now-1 down to now-3.
- * Throws when none has data. Nothing is written here, so a failure never touches an
- * existing snapshot.
- */
-export async function fetchCountryTrade(
-  iso3: string,
-  o: FetchOptions,
-): Promise<ComtradeSnapshot> {
-  const { code: reporterCode } = reporterOf(o.refs.reporters, iso3);
-  const getRows = rowsFetcher(o);
-  const thisYear = o.now.getUTCFullYear();
-
-  for (let year = thisYear - 1; year >= thisYear - MAX_LAG_YEARS; year--) {
-    const exportTotal = await fetchTotal(getRows, { reporterCode, year }, "X");
-    const importTotal = await fetchTotal(getRows, { reporterCode, year }, "M");
-    if (exportTotal === null || importTotal === null) continue;
-    const target = { iso3, reporterCode, year };
-    return comtradeSnapshot.parse({
-      sourceId: "comtrade",
-      iso3,
-      reporterCode,
-      refYear: year,
-      retrievedAt: o.now.toISOString().slice(0, 10),
-      classification: "HS2022",
-      exports: await fetchFlow(getRows, o, target, exportTotal),
-      imports: await fetchFlow(getRows, o, target, importTotal),
-    });
-  }
-  throw new Error(
-    `No Comtrade data for ${iso3} between ${thisYear - MAX_LAG_YEARS} and ${thisYear - 1}`,
-  );
-}
 
 export async function loadReferences(root = "."): Promise<References> {
   const read = async (p: string): Promise<unknown> =>
@@ -197,33 +43,101 @@ export async function loadReferences(root = "."): Promise<References> {
   return { ...m49, chapters: hs2.chapters, reporters };
 }
 
-/** Fetches every country, then writes all snapshots: one failure leaves them untouched. */
+/**
+ * Refreshes the snapshots of `countries`. Each finished country is staged at once; the
+ * published snapshots are replaced only when all of them are done, so a failure leaves them
+ * untouched. With `resume`, countries staged recently are not fetched again.
+ */
 export async function refreshComtrade(
-  codes: readonly string[],
+  countries: readonly string[],
   o: FetchOptions,
-  dir: string,
-): Promise<void> {
-  const files = [];
-  for (const code of codes) {
-    files.push({ iso3: code, data: await fetchCountryTrade(code, o) });
+  paths: RefreshPaths,
+  options: { resume?: boolean; log?: (line: string) => void } = {},
+): Promise<RefreshSummary> {
+  const staged = new Set<string>();
+  if (options.resume) {
+    for (const iso3 of countries) {
+      const kept = await loadStaged(
+        paths.stagingDir,
+        iso3,
+        o.refs.reporters,
+        o.now,
+      );
+      if (kept !== undefined) staged.add(iso3);
+    }
   }
-  await writeSnapshots(dir, files);
+  const todo = countries.filter((iso3) => !staged.has(iso3));
+  options.log?.(
+    `Comtrade : ${staged.size} pays déjà prêts, ${todo.length} à récupérer`,
+  );
+  let apiCalls = 0;
+  if (todo.length > 0) {
+    ({ apiCalls } = await fetchTrade(todo, o, async (snapshot) => {
+      await stageSnapshot(paths.stagingDir, snapshot);
+      options.log?.(`Comtrade : ${snapshot.iso3} prêt (${snapshot.refYear})`);
+    }));
+  }
+  await publishStaged(paths.stagingDir, paths.publishedDir, countries);
+  return { reused: staged.size, fetched: todo.length, apiCalls };
+}
+
+/** `--only ISO3[,ISO3]` and `--resume`. Without `--only`, every published country of the registry. */
+export function parseComtradeArgs(
+  args: readonly string[],
+  published: readonly string[],
+): { countries: string[]; resume: boolean } {
+  let only: string[] | undefined;
+  let resume = false;
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i] ?? "";
+    if (arg === "--resume") resume = true;
+    else if (arg === "--only" || arg.startsWith("--only="))
+      only = (arg === "--only" ? (args[++i] ?? "") : arg.slice(7)).split(",");
+    else
+      throw new Error(
+        `Option inconnue : ${arg} (--only ISO3[,ISO3], --resume)`,
+      );
+  }
+  for (const iso3 of only ?? []) {
+    if (!published.includes(iso3))
+      throw new Error(
+        `--only : ${iso3} n'a pas de fiche dans data/countries.json`,
+      );
+  }
+  return { countries: only ?? [...published], resume };
 }
 
 if (import.meta.main) {
-  const codes = parseIso3Args(process.argv.slice(2));
+  const { countries, resume } = parseComtradeArgs(
+    process.argv.slice(2),
+    publishedIso3(loadCountries()),
+  );
+  const fetchFn: FetchFn = (url) => fetch(url);
   loadReferences()
     .then((refs) =>
       refreshComtrade(
-        codes,
-        { fetch, refs, now: new Date(), delayMs: 5000, retryDelayMs: 60000 },
-        "data/raw/comtrade",
+        countries,
+        {
+          fetch: fetchFn,
+          refs,
+          now: new Date(),
+          delayMs: 5000,
+          retryDelayMs: 60000,
+        },
+        { publishedDir: "data/raw/comtrade", stagingDir: STAGING_DIR },
+        { resume, log: console.log },
       ),
     )
     .then(
-      () => console.log(`Comtrade : ${codes.length} snapshot(s) écrit(s)`),
+      (s) =>
+        console.log(
+          `Comtrade : ${countries.length} snapshot(s) écrit(s) (${s.fetched} récupérés en ${s.apiCalls} appels, ${s.reused} repris)`,
+        ),
       (err) => {
         console.error(err);
+        console.error(
+          "Les pays déjà prêts sont gardés : relancer avec --resume.",
+        );
         process.exit(1);
       },
     );

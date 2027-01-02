@@ -34,7 +34,7 @@ description = "Weekly audit (network): fiches older than 180 days and dead links
 run = "node scripts/audit.ts audit-report.md"
 
 [tasks."data:refresh"]
-description = "Download the raw snapshots from the public APIs, then rebuild the fiches (network, slow: about 15 min because of Comtrade rate limits)"
+description = "Download the raw snapshots from the public APIs, then rebuild the fiches (network, slow because of Comtrade rate limits; if it stops, rerun the Comtrade step alone with `node scripts/fetch/comtrade.ts --resume`)"
 run = [
   "node scripts/fetch/worldbank.ts",
   "node scripts/fetch/imf.ts",
