@@ -55,7 +55,17 @@
   stroke-opacity: 0.55;
   stroke-width: 2;
   stroke-dasharray: 3 21;
-  animation: flow-forward var(--dur-flow) linear infinite;
+  /*
+   * Un pas par pixel : les points avancent d'un pixel toutes les 100 ms environ, ce qui
+   * paraît continu, mais redessine la carte 10 fois par seconde et non 60 (une flèche
+   * longue redessine tous les pays qu'elle survole).
+   */
+  animation: flow-forward var(--dur-flow) steps(24) infinite;
+}
+/* Pas d'impulsion pendant un geste de la carte : elle s'arrête et revient ensuite. */
+.map[data-moving] .flow-pulse {
+  visibility: hidden;
+  animation-play-state: paused;
 }
 @keyframes flow-forward {
   to {
