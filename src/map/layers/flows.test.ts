@@ -223,6 +223,25 @@ describe("survol, focus et toucher", () => {
     expect(tooltip.element.hidden).toBe(true);
   });
 
+  it("Échap reste respecté quand un zoom se termine : l'infobulle ne revient pas seule", () => {
+    hits()[0]?.focus();
+    expect(tooltip.element.hidden).toBe(false);
+    hits()[0]?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    layer.showFocusedTooltip();
+    expect(tooltip.element.hidden).toBe(true);
+    hits()[0]?.blur();
+    hits()[0]?.focus();
+    expect(tooltip.element.hidden).toBe(false);
+  });
+
+  it("après un zoom, l'infobulle de la flèche qui a le focus revient", () => {
+    hits()[0]?.focus();
+    layer.setPixelSize(2);
+    expect(tooltip.element.hidden).toBe(true);
+    layer.showFocusedTooltip();
+    expect(tooltip.element.hidden).toBe(false);
+  });
+
   it("l'infobulle disparaît quand les flèches changent", () => {
     hits()[0]?.dispatchEvent(new FocusEvent("focus"));
     layer.update({ model: null, highlight: null });
