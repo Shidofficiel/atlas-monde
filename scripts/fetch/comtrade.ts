@@ -1,18 +1,11 @@
 // Fetches goods trade from the UN Comtrade public preview API (no key): per country,
 // the totals, the top 5 HS2 products and the top 5 partners of each flow, written to
-// data/raw/comtrade/<iso3>.json. `fetch` is injected and the parsers are pure, so tests
-// never touch the network.
+// data/raw/comtrade/<iso3>.json. `fetch` is injected and the parsers (comtrade-parse.ts)
+// are pure, so tests never touch the network.
 // Usage: node scripts/fetch/comtrade.ts [ISO3...]   (defaults to the 10 MVP countries)
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { z } from "zod";
-
-import {
-  httpsUrl,
-  iso3,
-  isoDate,
-  refYear,
-} from "../../src/schema/primitives.ts";
 import {
   type FetchFn,
   fetchJson,
@@ -20,13 +13,25 @@ import {
   parseIso3Args,
   writeSnapshots,
 } from "./common.ts";
+import {
+  type ComtradeRow,
+  type Flow,
+  parsePartners,
+  parseProducts,
+  parseResponse,
+  parseTotal,
+  type References,
+} from "./comtrade-parse.ts";
+import {
+  type ComtradeSnapshot,
+  comtradeSnapshot,
+} from "./comtrade-snapshot.ts";
 
 export const COMTRADE_BASE =
   "https://comtradeapi.un.org/public/v1/preview/C/A/HS";
 /** Oldest year accepted is the current year minus 3 (the validator's window). */
-export const MAX_LAG_YEARS = 3;
-export const SUM_TOLERANCE_PCT = 1;
-export const TOP_N = 5;
+const MAX_LAG_YEARS = 3;
+const MAX_RETRIES_429 = 3;
 
 /** Comtrade reporter codes (close to M49 but not equal: France is 251, USA 842). */
 export const REPORTER_CODES: Record<(typeof MVP_ISO3)[number], number> = {
@@ -42,24 +47,15 @@ export const REPORTER_CODES: Record<(typeof MVP_ISO3)[number], number> = {
   MAR: 504,
 };
 
-export type Flow = "X" | "M";
-export type QueryKind = "total" | "products" | "partners";
-
-export type References = {
-  /** Comtrade area code -> ISO3, countries only (data/ref/m49-iso3.json). */
-  countries: Record<string, string>;
-  /** Comtrade area code -> English label of World, nes areas, bunkers, free zones... */
-  aggregates: Record<string, string>;
-  /** HS2 chapter ("01".."97") -> official French title (data/ref/hs2-fr.json). */
-  chapters: Record<string, string>;
-};
-
-export function comtradeUrl(q: {
+type QueryKind = "total" | "products" | "partners";
+type Query = {
   reporterCode: number;
   year: number;
   flow: Flow;
   kind: QueryKind;
-}): string {
+};
+
+export function comtradeUrl(q: Query): string {
   const params = new URLSearchParams({
     reporterCode: String(q.reporterCode),
     period: String(q.year),
@@ -75,205 +71,6 @@ export function comtradeUrl(q: {
   return `${COMTRADE_BASE}?${params.toString()}`;
 }
 
-const row = z.object({
-  period: z.union([z.string(), z.number()]),
-  reporterCode: z.number(),
-  flowCode: z.string(),
-  partnerCode: z.number(),
-  cmdCode: z.string(),
-  primaryValue: z.number().nullable(),
-});
-const response = z.object({ count: z.number(), data: z.array(row) });
-export type ComtradeRow = z.infer<typeof row>;
-
-/** Parses an API body. A body without `data` (rate limit, server error) throws. */
-export function parseResponse(body: unknown, url: string): ComtradeRow[] {
-  const parsed = response.safeParse(body);
-  if (!parsed.success) {
-    throw new Error(
-      `Unexpected Comtrade response for ${url}: ${JSON.stringify(body).slice(0, 200)}`,
-    );
-  }
-  return parsed.data.data;
-}
-
-const round2 = (n: number): number => Math.round(n * 100) / 100;
-const sharePct = (value: number, total: number): number =>
-  round2((value / total) * 100);
-
-export type Target = { reporterCode: number; year: number; flow: Flow };
-
-/** World total of the flow, or null when Comtrade has no data for that year. */
-export function parseTotal(rows: ComtradeRow[], t: Target): number | null {
-  const matching = rows.filter(
-    (r) =>
-      r.cmdCode === "TOTAL" &&
-      r.partnerCode === 0 &&
-      r.flowCode === t.flow &&
-      r.reporterCode === t.reporterCode &&
-      String(r.period) === String(t.year),
-  );
-  const [only, ...extra] = matching;
-  if (only === undefined) return null;
-  if (extra.length > 0)
-    throw new Error(`Several TOTAL rows for ${JSON.stringify(t)}`);
-  if (only.primaryValue === null || only.primaryValue <= 0) return null;
-  return only.primaryValue;
-}
-
-export type ProductItem = {
-  code: string;
-  labelFr: string;
-  valueUsd: number;
-  sharePct: number;
-};
-
-/** Top HS2 chapters. Throws when the chapters do not add up to the total (+-1 %). */
-export function parseProducts(
-  rows: ComtradeRow[],
-  totalUsd: number,
-  chapters: Record<string, string>,
-  flow: Flow,
-): ProductItem[] {
-  const own = rows.filter(
-    (r) => r.flowCode === flow && /^\d{2}$/.test(r.cmdCode),
-  );
-  const sum = own.reduce((acc, r) => acc + (r.primaryValue ?? 0), 0);
-  const deltaPct = (Math.abs(sum - totalUsd) / totalUsd) * 100;
-  if (deltaPct > SUM_TOLERANCE_PCT) {
-    throw new Error(
-      `HS2 chapters sum to ${sum} but the total is ${totalUsd} (${deltaPct.toFixed(2)} % apart, limit ${SUM_TOLERANCE_PCT} %)`,
-    );
-  }
-  return own
-    .flatMap((r) => {
-      const labelFr = chapters[r.cmdCode];
-      // Chapters 98 and 99 are not goods chapters: they count in the sum, never in the ranking.
-      if (labelFr === undefined || r.primaryValue === null) return [];
-      return [{ code: r.cmdCode, labelFr, valueUsd: r.primaryValue }];
-    })
-    .sort((a, b) => b.valueUsd - a.valueUsd || a.code.localeCompare(b.code))
-    .slice(0, TOP_N)
-    .map((p) => ({ ...p, sharePct: sharePct(p.valueUsd, totalUsd) }));
-}
-
-export const SELF_PARTNER_LABEL = "Reporter itself (re-exports, own zones)";
-
-export type PartnerItem = { code: string; valueUsd: number; sharePct: number };
-export type ExcludedPartner = { code: number; label: string; valueUsd: number };
-
-/**
- * Top partner countries. World, "Areas nes", bunkers, free zones and any other non-country
- * area are kept out of the ranking but listed (with their value) so the omission is visible.
- * So is the reporter itself (re-exports, bonded zones): a country is not its own partner.
- */
-export function parsePartners(
-  rows: ComtradeRow[],
-  totalUsd: number,
-  refs: Pick<References, "countries" | "aggregates">,
-  flow: Flow,
-  reporterIso3: string,
-): { items: PartnerItem[]; excluded: ExcludedPartner[] } {
-  const items = new Map<string, number>();
-  const excluded: ExcludedPartner[] = [];
-  let sum = 0;
-  for (const r of rows) {
-    if (r.flowCode !== flow || r.partnerCode === 0) continue; // 0 = World
-    const value = r.primaryValue ?? 0;
-    sum += value;
-    const code = refs.countries[String(r.partnerCode)];
-    if (code === reporterIso3) {
-      if (value > 0)
-        excluded.push({
-          code: r.partnerCode,
-          label: SELF_PARTNER_LABEL,
-          valueUsd: value,
-        });
-      continue;
-    }
-    if (code !== undefined) {
-      if (items.has(code))
-        throw new Error(
-          `Partner ${code} appears twice (several Comtrade codes)`,
-        );
-      items.set(code, value);
-      continue;
-    }
-    const label = refs.aggregates[String(r.partnerCode)];
-    if (label === undefined)
-      throw new Error(`Unknown Comtrade partner code ${r.partnerCode}`);
-    if (value > 0)
-      excluded.push({ code: r.partnerCode, label, valueUsd: value });
-  }
-  if (sum > totalUsd * (1 + SUM_TOLERANCE_PCT / 100)) {
-    throw new Error(
-      `Partners sum to ${sum}, above the total ${totalUsd} (tolerance ${SUM_TOLERANCE_PCT} %)`,
-    );
-  }
-  return {
-    items: [...items.entries()]
-      .map(([code, valueUsd]) => ({
-        code,
-        valueUsd,
-        sharePct: sharePct(valueUsd, totalUsd),
-      }))
-      .sort((a, b) => b.valueUsd - a.valueUsd || a.code.localeCompare(b.code))
-      .slice(0, TOP_N),
-    excluded: excluded.sort((a, b) => b.valueUsd - a.valueUsd),
-  };
-}
-
-const flowSnapshot = z.strictObject({
-  totalUsd: z.number().positive(),
-  totalQueryUrl: httpsUrl,
-  topProducts: z.strictObject({
-    queryUrl: httpsUrl,
-    items: z
-      .array(
-        z.strictObject({
-          code: z.string().regex(/^\d{2}$/),
-          labelFr: z.string().min(1),
-          valueUsd: z.number().nonnegative(),
-          sharePct: z.number().min(0).max(100),
-        }),
-      )
-      .min(1)
-      .max(TOP_N),
-  }),
-  topPartners: z.strictObject({
-    queryUrl: httpsUrl,
-    items: z
-      .array(
-        z.strictObject({
-          code: iso3,
-          valueUsd: z.number().nonnegative(),
-          sharePct: z.number().min(0).max(100),
-        }),
-      )
-      .min(1)
-      .max(TOP_N),
-    excluded: z.array(
-      z.strictObject({
-        code: z.number().int(),
-        label: z.string().min(1),
-        valueUsd: z.number().positive(),
-      }),
-    ),
-  }),
-});
-
-export const comtradeSnapshot = z.strictObject({
-  sourceId: z.literal("comtrade"),
-  iso3,
-  reporterCode: z.number().int(),
-  refYear,
-  retrievedAt: isoDate,
-  classification: z.literal("HS2022"),
-  exports: flowSnapshot,
-  imports: flowSnapshot,
-});
-export type ComtradeSnapshot = z.infer<typeof comtradeSnapshot>;
-
 export type FetchOptions = {
   fetch: FetchFn;
   refs: References;
@@ -286,28 +83,14 @@ export type FetchOptions = {
   retryDelayMs?: number;
 };
 
-const MAX_RETRIES_429 = 3;
-
 const defaultSleep = (ms: number): Promise<void> =>
   new Promise((done) => setTimeout(done, ms));
 
-/**
- * Trade snapshot for the latest year that has both totals, trying now-1 down to now-3.
- * Throws when none has data. Nothing is written here, so a failure never touches an
- * existing snapshot.
- */
-export async function fetchCountryTrade(
-  code: string,
-  o: FetchOptions,
-): Promise<ComtradeSnapshot> {
-  const reporterCode = (REPORTER_CODES as Record<string, number | undefined>)[
-    code
-  ];
-  if (reporterCode === undefined)
-    throw new Error(`No Comtrade reporter code for ${code}`);
+/** Returns the rows of a URL: spaces out the calls and retries a few times on HTTP 429. */
+function rowsFetcher(o: FetchOptions): (url: string) => Promise<ComtradeRow[]> {
+  const sleep = o.sleep ?? defaultSleep;
   let first = true;
-  const getRows = async (url: string): Promise<ComtradeRow[]> => {
-    const sleep = o.sleep ?? defaultSleep;
+  return async (url) => {
     if (!first && o.delayMs) await sleep(o.delayMs);
     first = false;
     for (let retry = 0; ; retry++) {
@@ -319,72 +102,98 @@ export async function fetchCountryTrade(
       return parseResponse(await fetchJson(async () => res, url), url);
     }
   };
+}
+
+type FlowTotal = { flow: Flow; url: string; value: number };
+
+/** World total of one flow, or null when Comtrade has no data for that year. */
+async function fetchTotal(
+  getRows: (url: string) => Promise<ComtradeRow[]>,
+  target: { reporterCode: number; year: number },
+  flow: Flow,
+): Promise<FlowTotal | null> {
+  const url = comtradeUrl({ ...target, flow, kind: "total" });
+  const value = parseTotal(await getRows(url), { ...target, flow });
+  return value === null ? null : { flow, url, value };
+}
+
+/** Top products and top partners of one flow, each with the query that produced them. */
+async function fetchFlow(
+  getRows: (url: string) => Promise<ComtradeRow[]>,
+  o: FetchOptions,
+  target: { iso3: string; reporterCode: number; year: number },
+  total: FlowTotal,
+) {
+  const { iso3, reporterCode, year } = target;
+  const { flow } = total;
+  const productsUrl = comtradeUrl({
+    reporterCode,
+    year,
+    flow,
+    kind: "products",
+  });
+  const partnersUrl = comtradeUrl({
+    reporterCode,
+    year,
+    flow,
+    kind: "partners",
+  });
+  const products = parseProducts(
+    await getRows(productsUrl),
+    total.value,
+    o.refs.chapters,
+    flow,
+  );
+  const partners = parsePartners(
+    await getRows(partnersUrl),
+    total.value,
+    o.refs,
+    flow,
+    iso3,
+  );
+  return {
+    totalUsd: total.value,
+    totalQueryUrl: total.url,
+    topProducts: { queryUrl: productsUrl, items: products },
+    topPartners: { queryUrl: partnersUrl, ...partners },
+  };
+}
+
+/**
+ * Trade snapshot for the latest year that has both totals, trying now-1 down to now-3.
+ * Throws when none has data. Nothing is written here, so a failure never touches an
+ * existing snapshot.
+ */
+export async function fetchCountryTrade(
+  iso3: string,
+  o: FetchOptions,
+): Promise<ComtradeSnapshot> {
+  const reporterCode = (REPORTER_CODES as Record<string, number | undefined>)[
+    iso3
+  ];
+  if (reporterCode === undefined)
+    throw new Error(`No Comtrade reporter code for ${iso3}`);
+  const getRows = rowsFetcher(o);
   const thisYear = o.now.getUTCFullYear();
 
   for (let year = thisYear - 1; year >= thisYear - MAX_LAG_YEARS; year--) {
-    const totals: { flow: Flow; url: string; value: number | null }[] = [];
-    for (const flow of ["X", "M"] as const) {
-      const url = comtradeUrl({ reporterCode, year, flow, kind: "total" });
-      const value = parseTotal(await getRows(url), {
-        reporterCode,
-        year,
-        flow,
-      });
-      totals.push({ flow, url, value });
-    }
-    const [x, m] = totals;
-    if (x?.value == null || m?.value == null) continue;
-
-    const build = async (
-      flow: Flow,
-      totalUsd: number,
-      totalQueryUrl: string,
-    ) => {
-      const productsUrl = comtradeUrl({
-        reporterCode,
-        year,
-        flow,
-        kind: "products",
-      });
-      const partnersUrl = comtradeUrl({
-        reporterCode,
-        year,
-        flow,
-        kind: "partners",
-      });
-      const items = parseProducts(
-        await getRows(productsUrl),
-        totalUsd,
-        o.refs.chapters,
-        flow,
-      );
-      const partners = parsePartners(
-        await getRows(partnersUrl),
-        totalUsd,
-        o.refs,
-        flow,
-        code,
-      );
-      return {
-        totalUsd,
-        totalQueryUrl,
-        topProducts: { queryUrl: productsUrl, items },
-        topPartners: { queryUrl: partnersUrl, ...partners },
-      };
-    };
+    const exportTotal = await fetchTotal(getRows, { reporterCode, year }, "X");
+    const importTotal = await fetchTotal(getRows, { reporterCode, year }, "M");
+    if (exportTotal === null || importTotal === null) continue;
+    const target = { iso3, reporterCode, year };
     return comtradeSnapshot.parse({
       sourceId: "comtrade",
-      iso3: code,
+      iso3,
       reporterCode,
       refYear: year,
       retrievedAt: o.now.toISOString().slice(0, 10),
       classification: "HS2022",
-      exports: await build("X", x.value, x.url),
-      imports: await build("M", m.value, m.url),
+      exports: await fetchFlow(getRows, o, target, exportTotal),
+      imports: await fetchFlow(getRows, o, target, importTotal),
     });
   }
   throw new Error(
-    `No Comtrade data for ${code} between ${thisYear - MAX_LAG_YEARS} and ${thisYear - 1}`,
+    `No Comtrade data for ${iso3} between ${thisYear - MAX_LAG_YEARS} and ${thisYear - 1}`,
   );
 }
 
