@@ -164,7 +164,12 @@
   font-size: var(--fs-xs);
   font-weight: 600;
 }
-.sources-line {
+.sources-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0;
   color: var(--c-text-muted);
   font-size: var(--fs-xs);
 }

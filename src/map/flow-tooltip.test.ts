@@ -3,7 +3,10 @@ import { createFlowTooltip } from "./flow-tooltip.ts";
 
 const description = {
   title: "Client : Italie",
-  facts: ["7,9 % des ventes de biens", "Source : UN Comtrade, 2025"],
+  facts: [
+    "7,9 % de ses ventes de produits à l'étranger",
+    "Source : UN Comtrade, 2025",
+  ],
   label: "",
 };
 
@@ -20,7 +23,7 @@ describe("createFlowTooltip", () => {
     expect(tooltip.element.hidden).toBe(false);
     expect([...tooltip.element.children].map((c) => c.textContent)).toEqual([
       "Client : Italie",
-      "7,9 % des ventes de biens",
+      "7,9 % de ses ventes de produits à l'étranger",
       "Source : UN Comtrade, 2025",
     ]);
     expect(tooltip.element.style.left).toBe("114px");

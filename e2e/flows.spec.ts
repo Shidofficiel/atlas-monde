@@ -26,12 +26,12 @@ for (const { name, width, height } of VIEWPORTS) {
       await open(page, "FRA");
       expect(await partners(page)).toEqual(["DEU", "USA", "ITA", "ESP", "BEL"]);
       await expect(page.locator(".flows-legend")).toContainText(
-        "couvrent 44,4 % des ventes de biens",
+        "couvrent 44,4 % de ses ventes de produits à l'étranger",
       );
       await page.locator('button[data-flow="buys"]').click();
       expect(await partners(page)).toEqual(["DEU", "CHN", "USA", "ITA", "ESP"]);
       await expect(page.locator(".flows-legend")).toContainText(
-        "des achats de biens",
+        "de ses achats de produits à l'étranger",
       );
     });
 
@@ -45,7 +45,7 @@ for (const { name, width, height } of VIEWPORTS) {
       await expect(chip).toContainText("49,6 %");
       expect(await partners(page)).not.toContain("490");
       await expect(page.locator(".flows-legend")).toContainText(
-        "couvrent 16,3 % des ventes de biens",
+        "couvrent 16,3 % de ses ventes de produits à l'étranger",
       );
     });
 

@@ -38,10 +38,12 @@ describe("légende des flèches", () => {
   it("donne la part couverte par les flèches, somme des parts affichées", () => {
     legend.update(model("FRA"));
     expect(text(legend.element)).toContain(
-      "Ces 5 flèches couvrent 44,4 % des ventes de biens. Le reste n'est pas dessiné.",
+      "Ces 5 flèches couvrent 44,4 % de ses ventes de produits à l'étranger. Le reste n'est pas dessiné.",
     );
     legend.update(model("SAU"));
-    expect(text(legend.element)).toContain("16,3 % des ventes de biens");
+    expect(text(legend.element)).toContain(
+      "16,3 % de ses ventes de produits à l'étranger",
+    );
   });
 
   it("explique l'épaisseur avec deux repères à la bonne taille", () => {

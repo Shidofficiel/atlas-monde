@@ -19,7 +19,7 @@ describe("describeArrow", () => {
     const { title, facts, label } = describeArrow(sells, first);
     expect(title).toBe("Client : Allemagne");
     expect(facts.map(plain)).toEqual([
-      "13,4 % des ventes de biens",
+      "13,4 % de ses ventes de produits à l'étranger",
       expect.stringMatching(/^[\d,]+ milliards de dollars US$/),
       "Source : UN Comtrade, 2025",
       "Fiabilité : moyenne (1 source)",
@@ -34,14 +34,16 @@ describe("describeArrow", () => {
     if (!first) throw new Error("aucune flèche");
     const { title, facts } = describeArrow(buys, first);
     expect(title).toBe("Fournisseur : Allemagne");
-    expect(plain(facts[0] ?? "")).toBe("12,4 % des achats de biens");
+    expect(plain(facts[0] ?? "")).toBe(
+      "12,4 % de ses achats de produits à l'étranger",
+    );
   });
 });
 
 describe("flowCoverageText", () => {
   it("annonce la part couverte par les flèches et que le reste n'est pas dessiné", () => {
     expect(plain(flowCoverageText(sells))).toBe(
-      "Ces 5 flèches couvrent 44,4 % des ventes de biens. Le reste n'est pas dessiné.",
+      "Ces 5 flèches couvrent 44,4 % de ses ventes de produits à l'étranger. Le reste n'est pas dessiné.",
     );
   });
 

@@ -1,6 +1,7 @@
 import { el } from "../dom.ts";
 import type { CountryProfile } from "../schema/profile.ts";
 import { formatDateFr } from "../text/format.ts";
+import { PRODUCTS } from "../text/trade-words.ts";
 import { createTerm } from "../ui/term.ts";
 import { type Fact, renderFact } from "./fact.ts";
 
@@ -38,7 +39,7 @@ function economySection(
       [
         createTerm("exportation", { label: "Exportations" }),
         " de ",
-        createTerm("biens"),
+        createTerm("biens", { label: PRODUCTS }),
       ],
       economy.exportsGoods,
     ),
@@ -47,7 +48,7 @@ function economySection(
       [
         createTerm("importation", { label: "Importations" }),
         " de ",
-        createTerm("biens"),
+        createTerm("biens", { label: PRODUCTS }),
       ],
       economy.importsGoods,
     ),

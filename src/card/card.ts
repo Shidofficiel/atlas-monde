@@ -7,6 +7,7 @@ import { renderDetails } from "./details.ts";
 import { createFlowsPanel, type FlowsPanel } from "./flows.ts";
 import { renderHeadline } from "./headline.ts";
 import { loadProfile } from "./load-profile.ts";
+import { createTradeRecap, type TradeRecap } from "./recap.ts";
 
 const STALE_BANNER_DAYS = 180;
 export const STALE_BANNER_TEXT = "Données potentiellement obsolètes";
@@ -36,6 +37,7 @@ function staleBanner(): HTMLElement {
 
 function renderProfile(
   profile: CountryProfile,
+  recap: TradeRecap,
   flows: FlowsPanel,
   today: Date,
 ): HTMLElement[] {
@@ -43,6 +45,7 @@ function renderProfile(
   return [
     el("h2", profile.nameFr),
     ...(isStale ? [staleBanner()] : []),
+    recap.element,
     renderHeadline(profile),
     flows.element,
     renderDetails(profile, today),
@@ -56,8 +59,10 @@ export function createCard(host: HTMLElement, options: CardOptions = {}): Card {
   const flows = createFlowsPanel({
     onHighlight: (iso3) => options.onFlowHighlight?.(iso3),
   });
+  const recap = createTradeRecap();
   let latestRequest = 0;
   let flowModel: FlowModel | null = null;
+  let shownProfile: CountryProfile | null = null;
 
   return {
     setFlows(model) {
@@ -65,17 +70,21 @@ export function createCard(host: HTMLElement, options: CardOptions = {}): Card {
       if (model === flowModel) return;
       flowModel = model;
       flows.update(model);
+      recap.update(shownProfile, model);
     },
     async show(country) {
       const request = ++latestRequest;
+      shownProfile = null;
       host.replaceChildren();
       if (country === null) return;
       host.append(el("h2", country.nameFr), el("p", "Chargement de la fiche…"));
       try {
         const profile = await load(country.iso3);
         if (request !== latestRequest) return;
-        host.replaceChildren(...renderProfile(profile, flows, today()));
+        shownProfile = profile;
+        host.replaceChildren(...renderProfile(profile, recap, flows, today()));
         flows.update(flowModel);
+        recap.update(profile, flowModel);
         options.onProfile?.(profile);
       } catch {
         if (request !== latestRequest) return;

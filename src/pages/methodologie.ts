@@ -28,8 +28,8 @@ const INDICATORS: readonly (readonly [
 ])[] = [
   ["gdp", "PIB"],
   ["population", "population"],
-  ["exportsGoods", "ventes de biens à l'étranger"],
-  ["importsGoods", "achats de biens à l'étranger"],
+  ["exportsGoods", "ventes de produits à l'étranger"],
+  ["importsGoods", "achats de produits à l'étranger"],
 ];
 
 function publisher(registry: SourcesRegistry, id: string): string {
@@ -113,7 +113,7 @@ function addVerificationRules(
         el("strong", "Recoupement de 2 sources. "),
         "Le ",
         createTerm("pib"),
-        ", la population et le commerce de biens sont comparés à une deuxième source, pour la même année de référence (jamais une prévision ni une autre année). L'écart est calculé par rapport à la source principale, et doit rester sous un seuil :",
+        ", la population et le commerce de produits sont comparés à une deuxième source, pour la même année de référence (jamais une prévision ni une autre année). L'écart est calculé par rapport à la source principale, et doit rester sous un seuil :",
         tolerancesList(registry),
       ],
     ]),

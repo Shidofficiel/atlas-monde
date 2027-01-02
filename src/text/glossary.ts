@@ -33,7 +33,7 @@ export const GLOSSARY = {
   biens: {
     label: "biens",
     definition:
-      "Des objets que l'on peut toucher et transporter : machines, voitures, blé, pétrole. Les services (tourisme, banque) ne sont pas comptés ici.",
+      "Des objets que l'on peut toucher et transporter : voitures, blé, téléphones. Les services (tourisme, banque) ne sont pas comptés. On écrit « produits » dans la fiche ; en économie, on dit « biens ».",
   },
   sh: {
     label: "SH",

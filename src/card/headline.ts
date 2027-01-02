@@ -3,9 +3,15 @@ import type { Flow } from "../flows/model.ts";
 import type { CountryProfile, RankedList } from "../schema/profile.ts";
 import { formatApproxMeasure, formatPercent } from "../text/format.ts";
 import { productName, specialtySentence } from "../text/plain.ts";
+import {
+  aroundProducts,
+  PRODUCTS,
+  shareOfTotalText,
+} from "../text/trade-words.ts";
 import { createTerm } from "../ui/term.ts";
-import { type Fact, sourceName } from "./fact.ts";
+import type { Fact } from "./fact.ts";
 import { renderLeaders } from "./leaders.ts";
+import { renderSourcesNote } from "./sources-note.ts";
 
 const PARTNERS_SHOWN = 3;
 /** Part (en %) des postes écartés du classement à partir de laquelle la vue courte le signale. */
@@ -16,15 +22,11 @@ const EXCLUDED_LARGE_PCT = 25;
 const FLOW_TEXT = {
   sells: {
     topLabel: "Ce qu'il vend le plus",
-    partnersLabel: "Ses premiers clients (part de ses ventes de biens)",
-    shareOf: "de ses ventes de ",
-    ofTotal: "de ses ventes de biens",
+    partnersLabel: `Ses premiers clients (part ${shareOfTotalText("sells")})`,
   },
   buys: {
     topLabel: "Ce qu'il achète le plus",
-    partnersLabel: "Ses premiers fournisseurs (part de ses achats de biens)",
-    shareOf: "de ses achats de ",
-    ofTotal: "de ses achats de biens",
+    partnersLabel: `Ses premiers fournisseurs (part ${shareOfTotalText("buys")})`,
   },
 } as const;
 
@@ -33,12 +35,15 @@ function capitalized(text: string): string {
 }
 
 /** Un chiffre dont les sources se contredisent reste signalé, même dans la vue courte. */
-function isDoubtful(fact: Fact): boolean {
+export function isDoubtful(fact: Fact): boolean {
   if (fact.confidence === "faible") return true;
   return fact.kind === "measure" && fact.crossCheck?.status === "divergent";
 }
 
-function flag(text: string, kind: "faible" | "hors-classement"): HTMLElement {
+export function flag(
+  text: string,
+  kind: "faible" | "hors-classement",
+): HTMLElement {
   const node = el("p", undefined, { class: "flag", "data-flag": kind });
   node.append(el("span", "⚠ ", { "aria-hidden": "true" }), text);
   return node;
@@ -97,10 +102,11 @@ function topProductFigure(
   const text = FLOW_TEXT[flow];
   const [first] = list.items;
   if (first === undefined) throw new Error(`${factId} : liste vide`);
-  const share = el("span", `${formatPercent(first.sharePct)} ${text.shareOf}`, {
+  const { before, after } = aroundProducts(flow);
+  const share = el("span", `${formatPercent(first.sharePct)} ${before}`, {
     class: "figure-detail",
   });
-  share.append(createTerm("biens"));
+  share.append(createTerm("biens", { label: PRODUCTS }), after);
   return figure(
     `${flow}-top`,
     factId,
@@ -134,7 +140,7 @@ function partnersFigure(
     factId,
     text.partnersLabel,
     [partners],
-    flagsFor(list, text.ofTotal),
+    flagsFor(list, shareOfTotalText(flow)),
   );
 }
 
@@ -179,33 +185,6 @@ function sizeFigures(economy: CountryProfile["economy"]): HTMLElement {
   return list;
 }
 
-function yearsText(years: number[]): string {
-  const first = Math.min(...years);
-  const last = Math.max(...years);
-  return first === last ? `${first}` : `${first} à ${last}`;
-}
-
-/** D'où viennent les chiffres de la vue courte, sans avoir à ouvrir les détails. */
-function sourcesLine(profile: CountryProfile): HTMLElement {
-  const { economy, politics } = profile;
-  const shown: Fact[] = [
-    economy.gdp,
-    economy.population,
-    economy.topExports,
-    economy.topImports,
-    economy.exportPartners,
-    economy.importPartners,
-    ...Object.values(politics),
-  ];
-  const publishers = [...new Set(shown.map((f) => sourceName(f.sourceId)))];
-  const years = yearsText(shown.map((f) => f.refYear));
-  return el(
-    "p",
-    `Sources : ${publishers.join(", ")}. Années : ${years}. La phrase est écrite automatiquement à partir de ces données. Chaque chiffre est détaillé plus bas.`,
-    { class: "sources-line", "data-sources-line": "" },
-  );
-}
-
 /** La vue courte : les chiffres clés d'abord, puis deux phrases simples, le pouvoir, les sources. */
 export function renderHeadline(profile: CountryProfile): HTMLElement {
   const { economy } = profile;
@@ -225,7 +204,7 @@ export function renderHeadline(profile: CountryProfile): HTMLElement {
     el("p", specialtySentence(profile), { "data-sentence": "specialty" }),
     sizeFigures(economy),
     renderLeaders(profile.politics),
-    sourcesLine(profile),
+    renderSourcesNote(profile),
   );
   return section;
 }

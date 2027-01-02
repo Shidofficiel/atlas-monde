@@ -315,3 +315,36 @@
     display: none;
   }
 }
+
+/* Résumé des échanges : juste sous la bascule, un liseré dans la couleur du sens (ambre ou cyan). */
+.trade-recap {
+  margin: var(--sp-2) 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-left: 4px solid var(--c-amber);
+  border-radius: var(--r-sm);
+}
+.trade-recap[hidden] {
+  display: none;
+}
+.trade-recap[data-flow="buys"] {
+  border-left-color: var(--c-cyan);
+}
+.trade-recap p {
+  margin: 0 0 var(--sp-1);
+}
+.trade-recap .recap-source {
+  margin: 0;
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+.recap-more {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--c-cyan-bright);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

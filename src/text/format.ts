@@ -78,3 +78,15 @@ export function formatDateFr(iso: string): string {
   const [y, m, d] = iso.split("-");
   return `${d}/${m}/${y}`;
 }
+
+const longDate = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** AAAA-MM-JJ vers « 2 janvier 2027 ». */
+export function formatDateLongFr(iso: string): string {
+  return longDate.format(new Date(`${iso}T00:00:00Z`));
+}
