@@ -1,0 +1,933 @@
+{
+  "source": {
+    "name": "V-Dem Democracy Report 2026 (10th edition), table 1 « Regimes of the World, 2025 »",
+    "url": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+    "page": 15,
+    "year": 2025,
+    "sha256": "ac69482da0b1ce321435128cdecf311aba03703c6062f205581a76a2edfadc21",
+    "publisher": "V-Dem Institute, University of Gothenburg",
+    "retrievedAt": "2027-01-02"
+  },
+  "rows": [
+    {
+      "name": "Australia",
+      "cell": "LD",
+      "iso3": "AUS"
+    },
+    {
+      "name": "Belgium",
+      "cell": "LD",
+      "iso3": "BEL"
+    },
+    {
+      "name": "Costa Rica",
+      "cell": "LD",
+      "iso3": "CRI"
+    },
+    {
+      "name": "Czechia",
+      "cell": "LD",
+      "iso3": "CZE"
+    },
+    {
+      "name": "Denmark",
+      "cell": "LD",
+      "iso3": "DNK"
+    },
+    {
+      "name": "Estonia",
+      "cell": "LD",
+      "iso3": "EST"
+    },
+    {
+      "name": "Finland",
+      "cell": "LD",
+      "iso3": "FIN"
+    },
+    {
+      "name": "Germany",
+      "cell": "LD",
+      "iso3": "DEU"
+    },
+    {
+      "name": "Iceland",
+      "cell": "LD",
+      "iso3": "ISL"
+    },
+    {
+      "name": "Ireland",
+      "cell": "LD",
+      "iso3": "IRL"
+    },
+    {
+      "name": "Japan",
+      "cell": "LD",
+      "iso3": "JPN"
+    },
+    {
+      "name": "Latvia",
+      "cell": "LD",
+      "iso3": "LVA"
+    },
+    {
+      "name": "Luxembourg",
+      "cell": "LD",
+      "iso3": "LUX"
+    },
+    {
+      "name": "Netherlands",
+      "cell": "LD",
+      "iso3": "NLD"
+    },
+    {
+      "name": "New Zealand",
+      "cell": "LD",
+      "iso3": "NZL"
+    },
+    {
+      "name": "Norway",
+      "cell": "LD",
+      "iso3": "NOR"
+    },
+    {
+      "name": "Seychelles",
+      "cell": "LD",
+      "iso3": "SYC"
+    },
+    {
+      "name": "South Korea",
+      "cell": "LD",
+      "iso3": "KOR"
+    },
+    {
+      "name": "Spain",
+      "cell": "LD",
+      "iso3": "ESP"
+    },
+    {
+      "name": "Sweden",
+      "cell": "LD",
+      "iso3": "SWE"
+    },
+    {
+      "name": "Switzerland",
+      "cell": "LD",
+      "iso3": "CHE"
+    },
+    {
+      "name": "Taiwan",
+      "cell": "LD",
+      "iso3": "TWN"
+    },
+    {
+      "name": "Austria",
+      "cell": "LD-",
+      "iso3": "AUT"
+    },
+    {
+      "name": "Barbados",
+      "cell": "LD-",
+      "iso3": "BRB"
+    },
+    {
+      "name": "Chile",
+      "cell": "LD-",
+      "iso3": "CHL"
+    },
+    {
+      "name": "Cyprus",
+      "cell": "LD-",
+      "iso3": "CYP"
+    },
+    {
+      "name": "France",
+      "cell": "LD-",
+      "iso3": "FRA"
+    },
+    {
+      "name": "Italy",
+      "cell": "LD-",
+      "iso3": "ITA"
+    },
+    {
+      "name": "Lithuania",
+      "cell": "LD-",
+      "iso3": "LTU"
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "cell": "LD-",
+      "iso3": "TTO"
+    },
+    {
+      "name": "Uruguay",
+      "cell": "LD-",
+      "iso3": "URY"
+    },
+    {
+      "name": "Brazil",
+      "cell": "ED+",
+      "iso3": "BRA"
+    },
+    {
+      "name": "Canada",
+      "cell": "ED+",
+      "iso3": "CAN"
+    },
+    {
+      "name": "Gambia",
+      "cell": "ED+",
+      "iso3": "GMB"
+    },
+    {
+      "name": "Israel",
+      "cell": "ED+",
+      "iso3": "ISR"
+    },
+    {
+      "name": "Malta",
+      "cell": "ED+",
+      "iso3": "MLT"
+    },
+    {
+      "name": "Mauritius",
+      "cell": "ED+",
+      "iso3": "MUS"
+    },
+    {
+      "name": "Montenegro",
+      "cell": "ED+",
+      "iso3": "MNE"
+    },
+    {
+      "name": "USA",
+      "cell": "ED+",
+      "iso3": "USA"
+    },
+    {
+      "name": "United Kingdom",
+      "cell": "ED+",
+      "iso3": "GBR"
+    },
+    {
+      "name": "Vanuatu",
+      "cell": "ED+",
+      "iso3": "VUT"
+    },
+    {
+      "name": "Argentina",
+      "cell": "ED",
+      "iso3": "ARG"
+    },
+    {
+      "name": "Armenia",
+      "cell": "ED",
+      "iso3": "ARM"
+    },
+    {
+      "name": "Bolivia",
+      "cell": "ED",
+      "iso3": "BOL"
+    },
+    {
+      "name": "Botswana",
+      "cell": "ED",
+      "iso3": "BWA"
+    },
+    {
+      "name": "Bulgaria",
+      "cell": "ED",
+      "iso3": "BGR"
+    },
+    {
+      "name": "Cape Verde",
+      "cell": "ED",
+      "iso3": "CPV"
+    },
+    {
+      "name": "Colombia",
+      "cell": "ED",
+      "iso3": "COL"
+    },
+    {
+      "name": "Croatia",
+      "cell": "ED",
+      "iso3": "HRV"
+    },
+    {
+      "name": "Dominican Republic",
+      "cell": "ED",
+      "iso3": "DOM"
+    },
+    {
+      "name": "Ecuador",
+      "cell": "ED",
+      "iso3": "ECU"
+    },
+    {
+      "name": "Ghana",
+      "cell": "ED",
+      "iso3": "GHA"
+    },
+    {
+      "name": "Greece",
+      "cell": "ED",
+      "iso3": "GRC"
+    },
+    {
+      "name": "Guatemala",
+      "cell": "ED",
+      "iso3": "GTM"
+    },
+    {
+      "name": "Jamaica",
+      "cell": "ED",
+      "iso3": "JAM"
+    },
+    {
+      "name": "Kosovo",
+      "cell": "ED",
+      "iso3": null
+    },
+    {
+      "name": "Lesotho",
+      "cell": "ED",
+      "iso3": "LSO"
+    },
+    {
+      "name": "Liberia",
+      "cell": "ED",
+      "iso3": "LBR"
+    },
+    {
+      "name": "Nepal",
+      "cell": "ED",
+      "iso3": "NPL"
+    },
+    {
+      "name": "Panama",
+      "cell": "ED",
+      "iso3": "PAN"
+    },
+    {
+      "name": "Paraguay",
+      "cell": "ED",
+      "iso3": "PRY"
+    },
+    {
+      "name": "Peru",
+      "cell": "ED",
+      "iso3": "PER"
+    },
+    {
+      "name": "Poland",
+      "cell": "ED",
+      "iso3": "POL"
+    },
+    {
+      "name": "Portugal",
+      "cell": "ED",
+      "iso3": "PRT"
+    },
+    {
+      "name": "Romania",
+      "cell": "ED",
+      "iso3": "ROU"
+    },
+    {
+      "name": "S.Tomé & P.",
+      "cell": "ED",
+      "iso3": "STP"
+    },
+    {
+      "name": "Senegal",
+      "cell": "ED",
+      "iso3": "SEN"
+    },
+    {
+      "name": "Slovakia",
+      "cell": "ED",
+      "iso3": "SVK"
+    },
+    {
+      "name": "Slovenia",
+      "cell": "ED",
+      "iso3": "SVN"
+    },
+    {
+      "name": "Solomon Islands",
+      "cell": "ED",
+      "iso3": "SLB"
+    },
+    {
+      "name": "South Africa",
+      "cell": "ED",
+      "iso3": "ZAF"
+    },
+    {
+      "name": "Sri Lanka",
+      "cell": "ED",
+      "iso3": "LKA"
+    },
+    {
+      "name": "Suriname",
+      "cell": "ED",
+      "iso3": "SUR"
+    },
+    {
+      "name": "Timor-Leste",
+      "cell": "ED",
+      "iso3": "TLS"
+    },
+    {
+      "name": "Bhutan",
+      "cell": "ED-",
+      "iso3": "BTN"
+    },
+    {
+      "name": "Fiji",
+      "cell": "ED-",
+      "iso3": "FJI"
+    },
+    {
+      "name": "Guyana",
+      "cell": "ED-",
+      "iso3": "GUY"
+    },
+    {
+      "name": "Honduras",
+      "cell": "ED-",
+      "iso3": "HND"
+    },
+    {
+      "name": "Kenya",
+      "cell": "ED-",
+      "iso3": "KEN"
+    },
+    {
+      "name": "Malawi",
+      "cell": "ED-",
+      "iso3": "MWI"
+    },
+    {
+      "name": "Malaysia",
+      "cell": "ED-",
+      "iso3": "MYS"
+    },
+    {
+      "name": "Maldives",
+      "cell": "ED-",
+      "iso3": "MDV"
+    },
+    {
+      "name": "Moldova",
+      "cell": "ED-",
+      "iso3": "MDA"
+    },
+    {
+      "name": "Mongolia",
+      "cell": "ED-",
+      "iso3": "MNG"
+    },
+    {
+      "name": "Namibia",
+      "cell": "ED-",
+      "iso3": "NAM"
+    },
+    {
+      "name": "Nigeria",
+      "cell": "ED-",
+      "iso3": "NGA"
+    },
+    {
+      "name": "North Macedonia",
+      "cell": "ED-",
+      "iso3": "MKD"
+    },
+    {
+      "name": "Albania",
+      "cell": "EA+",
+      "iso3": "ALB"
+    },
+    {
+      "name": "Benin",
+      "cell": "EA+",
+      "iso3": "BEN"
+    },
+    {
+      "name": "Bosnia Herzegovina",
+      "cell": "EA+",
+      "iso3": "BIH"
+    },
+    {
+      "name": "Indonesia",
+      "cell": "EA+",
+      "iso3": "IDN"
+    },
+    {
+      "name": "Mexico",
+      "cell": "EA+",
+      "iso3": "MEX"
+    },
+    {
+      "name": "Sierra Leone",
+      "cell": "EA+",
+      "iso3": "SLE"
+    },
+    {
+      "name": "Somaliland",
+      "cell": "EA+",
+      "iso3": null
+    },
+    {
+      "name": "Zambia",
+      "cell": "EA+",
+      "iso3": "ZMB"
+    },
+    {
+      "name": "Algeria",
+      "cell": "EA",
+      "iso3": "DZA"
+    },
+    {
+      "name": "Angola",
+      "cell": "EA",
+      "iso3": "AGO"
+    },
+    {
+      "name": "Azerbaijan",
+      "cell": "EA",
+      "iso3": "AZE"
+    },
+    {
+      "name": "Burundi",
+      "cell": "EA",
+      "iso3": "BDI"
+    },
+    {
+      "name": "CAR",
+      "cell": "EA",
+      "iso3": "CAF"
+    },
+    {
+      "name": "Cambodia",
+      "cell": "EA",
+      "iso3": "KHM"
+    },
+    {
+      "name": "Cameroon",
+      "cell": "EA",
+      "iso3": "CMR"
+    },
+    {
+      "name": "Chad",
+      "cell": "EA",
+      "iso3": "TCD"
+    },
+    {
+      "name": "Comoros",
+      "cell": "EA",
+      "iso3": "COM"
+    },
+    {
+      "name": "Congo",
+      "cell": "EA",
+      "iso3": "COG"
+    },
+    {
+      "name": "DRC",
+      "cell": "EA",
+      "iso3": "COD"
+    },
+    {
+      "name": "Djibouti",
+      "cell": "EA",
+      "iso3": "DJI"
+    },
+    {
+      "name": "Egypt",
+      "cell": "EA",
+      "iso3": "EGY"
+    },
+    {
+      "name": "El Salvador",
+      "cell": "EA",
+      "iso3": "SLV"
+    },
+    {
+      "name": "Equatorial Guinea",
+      "cell": "EA",
+      "iso3": "GNQ"
+    },
+    {
+      "name": "Ethiopia",
+      "cell": "EA",
+      "iso3": "ETH"
+    },
+    {
+      "name": "Gabon",
+      "cell": "EA",
+      "iso3": "GAB"
+    },
+    {
+      "name": "Georgia",
+      "cell": "EA",
+      "iso3": "GEO"
+    },
+    {
+      "name": "Hungary",
+      "cell": "EA",
+      "iso3": "HUN"
+    },
+    {
+      "name": "India",
+      "cell": "EA",
+      "iso3": "IND"
+    },
+    {
+      "name": "Iraq",
+      "cell": "EA",
+      "iso3": "IRQ"
+    },
+    {
+      "name": "Ivory Coast",
+      "cell": "EA",
+      "iso3": "CIV"
+    },
+    {
+      "name": "Kazakhstan",
+      "cell": "EA",
+      "iso3": "KAZ"
+    },
+    {
+      "name": "Kyrgyzstan",
+      "cell": "EA",
+      "iso3": "KGZ"
+    },
+    {
+      "name": "Lebanon",
+      "cell": "EA",
+      "iso3": "LBN"
+    },
+    {
+      "name": "Madagascar",
+      "cell": "EA",
+      "iso3": "MDG"
+    },
+    {
+      "name": "Mauritania",
+      "cell": "EA",
+      "iso3": "MRT"
+    },
+    {
+      "name": "Mozambique",
+      "cell": "EA",
+      "iso3": "MOZ"
+    },
+    {
+      "name": "Nicaraqua",
+      "cell": "EA",
+      "iso3": "NIC"
+    },
+    {
+      "name": "Pakistan",
+      "cell": "EA",
+      "iso3": "PAK"
+    },
+    {
+      "name": "Palestine/West Bank",
+      "cell": "EA",
+      "iso3": null
+    },
+    {
+      "name": "Papua New Guinea",
+      "cell": "EA",
+      "iso3": "PNG"
+    },
+    {
+      "name": "Philippines",
+      "cell": "EA",
+      "iso3": "PHL"
+    },
+    {
+      "name": "Russia",
+      "cell": "EA",
+      "iso3": "RUS"
+    },
+    {
+      "name": "Rwanda",
+      "cell": "EA",
+      "iso3": "RWA"
+    },
+    {
+      "name": "Serbia",
+      "cell": "EA",
+      "iso3": "SRB"
+    },
+    {
+      "name": "Singapore",
+      "cell": "EA",
+      "iso3": "SGP"
+    },
+    {
+      "name": "Tajikistan",
+      "cell": "EA",
+      "iso3": "TJK"
+    },
+    {
+      "name": "Tanzania",
+      "cell": "EA",
+      "iso3": "TZA"
+    },
+    {
+      "name": "Thailand",
+      "cell": "EA",
+      "iso3": "THA"
+    },
+    {
+      "name": "Togo",
+      "cell": "EA",
+      "iso3": "TGO"
+    },
+    {
+      "name": "Tunisia",
+      "cell": "EA",
+      "iso3": "TUN"
+    },
+    {
+      "name": "Türkiye",
+      "cell": "EA",
+      "iso3": "TUR"
+    },
+    {
+      "name": "Uganda",
+      "cell": "EA",
+      "iso3": "UGA"
+    },
+    {
+      "name": "Ukraine",
+      "cell": "EA",
+      "iso3": "UKR"
+    },
+    {
+      "name": "Venezuela",
+      "cell": "EA",
+      "iso3": "VEN"
+    },
+    {
+      "name": "Zanzibar",
+      "cell": "EA",
+      "iso3": null
+    },
+    {
+      "name": "Zimbabwe",
+      "cell": "EA",
+      "iso3": "ZWE"
+    },
+    {
+      "name": "Iran",
+      "cell": "EA-",
+      "iso3": "IRN"
+    },
+    {
+      "name": "Guinea-Bissau",
+      "cell": "CA+",
+      "iso3": "GNB"
+    },
+    {
+      "name": "Turkmenistan",
+      "cell": "CA+",
+      "iso3": "TKM"
+    },
+    {
+      "name": "Uzbekistan",
+      "cell": "CA+",
+      "iso3": "UZB"
+    },
+    {
+      "name": "Afghanistan",
+      "cell": "CA",
+      "iso3": "AFG"
+    },
+    {
+      "name": "Bahrain",
+      "cell": "CA",
+      "iso3": "BHR"
+    },
+    {
+      "name": "Bangladesh",
+      "cell": "CA",
+      "iso3": "BGD"
+    },
+    {
+      "name": "Belarus",
+      "cell": "CA",
+      "iso3": "BLR"
+    },
+    {
+      "name": "Burkina Faso",
+      "cell": "CA",
+      "iso3": "BFA"
+    },
+    {
+      "name": "China",
+      "cell": "CA",
+      "iso3": "CHN"
+    },
+    {
+      "name": "Cuba",
+      "cell": "CA",
+      "iso3": "CUB"
+    },
+    {
+      "name": "Eritrea",
+      "cell": "CA",
+      "iso3": "ERI"
+    },
+    {
+      "name": "Eswatini",
+      "cell": "CA",
+      "iso3": "SWZ"
+    },
+    {
+      "name": "Guinea",
+      "cell": "CA",
+      "iso3": "GIN"
+    },
+    {
+      "name": "Haiti",
+      "cell": "CA",
+      "iso3": "HTI"
+    },
+    {
+      "name": "Hong Kong",
+      "cell": "CA",
+      "iso3": "HKG"
+    },
+    {
+      "name": "Jordan",
+      "cell": "CA",
+      "iso3": "JOR"
+    },
+    {
+      "name": "Kuwait",
+      "cell": "CA",
+      "iso3": "KWT"
+    },
+    {
+      "name": "Laos",
+      "cell": "CA",
+      "iso3": "LAO"
+    },
+    {
+      "name": "Libya",
+      "cell": "CA",
+      "iso3": "LBY"
+    },
+    {
+      "name": "Mali",
+      "cell": "CA",
+      "iso3": "MLI"
+    },
+    {
+      "name": "Morocco",
+      "cell": "CA",
+      "iso3": "MAR"
+    },
+    {
+      "name": "Myanmar",
+      "cell": "CA",
+      "iso3": "MMR"
+    },
+    {
+      "name": "Niger",
+      "cell": "CA",
+      "iso3": "NER"
+    },
+    {
+      "name": "North Korea",
+      "cell": "CA",
+      "iso3": "PRK"
+    },
+    {
+      "name": "Oman",
+      "cell": "CA",
+      "iso3": "OMN"
+    },
+    {
+      "name": "Palestine/Gaza",
+      "cell": "CA",
+      "iso3": null
+    },
+    {
+      "name": "Qatar",
+      "cell": "CA",
+      "iso3": "QAT"
+    },
+    {
+      "name": "Saudi Arabia",
+      "cell": "CA",
+      "iso3": "SAU"
+    },
+    {
+      "name": "Somalia",
+      "cell": "CA",
+      "iso3": "SOM"
+    },
+    {
+      "name": "South Sudan",
+      "cell": "CA",
+      "iso3": "SSD"
+    },
+    {
+      "name": "Sudan",
+      "cell": "CA",
+      "iso3": "SDN"
+    },
+    {
+      "name": "Syria",
+      "cell": "CA",
+      "iso3": "SYR"
+    },
+    {
+      "name": "UAE",
+      "cell": "CA",
+      "iso3": "ARE"
+    },
+    {
+      "name": "Vietnam",
+      "cell": "CA",
+      "iso3": "VNM"
+    },
+    {
+      "name": "Yemen",
+      "cell": "CA",
+      "iso3": "YEM"
+    }
+  ],
+  "crossCheck": {
+    "owidUrl": "https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true",
+    "matched": 176,
+    "total": 179,
+    "mismatches": [
+      {
+        "name": "Madagascar",
+        "iso3": "MDG",
+        "cell": "EA",
+        "owidLabel": "Closed autocracy"
+      },
+      {
+        "name": "Palestine/West Bank",
+        "iso3": null,
+        "cell": "EA",
+        "owidLabel": "Closed autocracy"
+      },
+      {
+        "name": "Uzbekistan",
+        "iso3": "UZB",
+        "cell": "CA+",
+        "owidLabel": "Electoral autocracy"
+      }
+    ]
+  }
+}

@@ -1,11 +1,20 @@
 // Hand-checked inputs of the build that sit next to the raw snapshots:
 // - data/editorial-overrides.json: cited corrections of a Wikidata value (never silent);
-// - data/ref/vdem-row.json: V-Dem's own Regimes of the World classes (Democracy Report table 1),
-//   the primary value the OWID series is checked against.
+// - data/ref/vdem-report.json and data/raw/vdem/: V-Dem's own Regimes of the World classes
+//   (Democracy Report table 1, read from the pinned PDF), the primary value the OWID series is
+//   checked against.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { httpsUrl, iso3, isoDate, refYear } from "../src/schema/primitives.ts";
+import {
+  PIN_PATH,
+  tablePath,
+  type VdemPin,
+  type VdemTable,
+  vdemPin,
+  vdemTable,
+} from "./fetch/vdem-schema.ts";
 
 export const headOfGovernmentOverride = z.strictObject({
   /** Wikidata value being replaced, as the build computes it: if Wikidata changes, the build stops. */
@@ -34,29 +43,31 @@ export const editorialOverrides = z.strictObject({
 });
 export type EditorialOverrides = z.infer<typeof editorialOverrides>;
 
-/** Printed in the report: LD, ED, EA or CA, with an optional +/- for the grey zone. */
-const rowCell = z
-  .string()
-  .regex(
-    /^(LD-?|ED[+-]?|EA[+-]?|CA\+?)$/,
-    "classe imprimée par V-Dem attendue (LD-, ED+, CA+...)",
-  );
+/** V-Dem's class of each country in the pinned report, with the report it comes from. */
+export type VdemRowReference = {
+  source: VdemTable["source"];
+  /** ISO3 -> class as printed (LD-, ED+, CA...). */
+  countries: Record<string, string>;
+};
 
-export const vdemRowReference = z.strictObject({
-  source: z.strictObject({
-    name: z.string().min(1),
-    publisher: z.string().min(1),
-    url: httpsUrl,
-    page: z.number().int().positive(),
-    /** Year of the classes in the table. */
-    year: refYear,
-    retrievedAt: isoDate,
-    sha256: z.string().regex(/^[0-9a-f]{64}$/),
-    legend: z.string().min(1),
-  }),
-  countries: z.record(iso3, rowCell),
-});
-export type VdemRowReference = z.infer<typeof vdemRowReference>;
+/**
+ * The table read from the PDF, as a country -> class map. Refuses a table that was not read from
+ * the report the pin names: a changed pin without a new `mise run data:vdem` stops the build.
+ */
+export function vdemRowFrom(pin: VdemPin, table: VdemTable): VdemRowReference {
+  const { source } = table;
+  const sameReport = (["sha256", "year", "page", "url"] as const).every(
+    (key) => source[key] === pin[key],
+  );
+  if (!sameReport)
+    throw new Error(
+      `${tablePath(pin.year)} ne vient pas du rapport de ${PIN_PATH} (SHA-256, année, page ou URL différents) : lancer mise run data:vdem`,
+    );
+  const countries: Record<string, string> = {};
+  for (const { iso3: country, cell } of table.rows)
+    if (country !== null) countries[country] = cell;
+  return { source, countries };
+}
 
 export const ROW_ABBREVIATIONS = { CA: 0, EA: 1, ED: 2, LD: 3 } as const;
 
@@ -81,5 +92,8 @@ export const loadOverrides = (root: string): EditorialOverrides =>
     readJson(join(root, "data/editorial-overrides.json")),
   );
 
-export const loadVdemRow = (root: string): VdemRowReference =>
-  vdemRowReference.parse(readJson(join(root, "data/ref/vdem-row.json")));
+export function loadVdemRow(root: string): VdemRowReference {
+  const pin = vdemPin.parse(readJson(join(root, PIN_PATH)));
+  const table = vdemTable.parse(readJson(join(root, tablePath(pin.year))));
+  return vdemRowFrom(pin, table);
+}

@@ -15,3 +15,6 @@ Exception : la réponse d'erreur de la Banque mondiale (HTTP 200 avec un tableau
 - `wikidata-fra.json`, `wikidata-che.json` : réponses complètes, non réduites, de `wikidataQueryUrl("FRA")` et `wikidataQueryUrl("CHE")` (voir `scripts/fetch/wikidata.ts`), enregistrées le 2027-01-02 avec le User-Agent générique du dépôt.
 
 Les tests `wikidata.test.ts` et `owid.test.ts` modifient parfois une copie de ces réponses en mémoire (supprimer des libellés, un pays) pour tester un refus ; les fichiers eux-mêmes ne sont jamais retouchés.
+
+- `vdem-table1-page15.txt` : sortie, sans aucun retouche, de `pdftotext -layout -f 15 -l 15` sur le Democracy Report 2026 de V-Dem (https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf, SHA-256 `ac69482d…2dfadc21`), enregistrée le 2027-01-02. C'est la page du tableau 1 en entier (179 lignes), avec les symboles de flèche (caractères privés U+F0xx) et la coquille « Nicaraqua » telle qu'imprimée.
+- `owid-political-regime-2025.csv` : même réponse OWID que ci-dessus, réduite à l'année 2025 (179 entités, en-tête inchangé).

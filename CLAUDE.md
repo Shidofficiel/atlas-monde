@@ -14,6 +14,7 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 - `mise run ci`: the full gate (before every PR)
 - `mise run test -- <pattern>`: run a single test
 - `mise run data:build`: rebuild `public/data/countries` from `data/raw` (offline). `mise run data:refresh`: download fresh snapshots (network, ~15 min) then rebuild
+- `mise run data:vdem`: relit le tableau des régimes dans le PDF V-Dem figé par SHA-256 (`data/ref/vdem-report.json`, réseau, exige `pdftotext`), écrit `data/raw/vdem/` puis reconstruit les fiches
 - `mise run check-links`: dead-link check (network, part of `ci` only). `mise run audit`: weekly audit locally (stale fiches, dead links)
 - `mise run budget`: gzip size of the production build against the budget of `DESIGN.md` section 11 (part of `ci`)
 - `mise run screenshots`: refait les captures du README dans `docs/img` (build + Chromium)

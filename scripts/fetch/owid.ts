@@ -72,7 +72,7 @@ export const owidSnapshot = z
 export type OwidSnapshot = z.infer<typeof owidSnapshot>;
 
 /** Splits one CSV line (RFC 4180 quotes, no embedded newlines). */
-function splitCsvLine(line: string): string[] {
+export function splitCsvLine(line: string): string[] {
   const cells: string[] = [];
   let cur = "";
   let quoted = false;
