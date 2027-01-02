@@ -65,4 +65,28 @@ describe("mountApp", () => {
       "Pays Fictif",
     );
   });
+
+  it("un nouveau clic sur le même pays retente le chargement de la fiche", async () => {
+    const load = vi
+      .fn<NonNullable<PanelOptions["load"]>>()
+      .mockRejectedValueOnce(new Error("HTTP 503"))
+      .mockResolvedValue(fakeProfile());
+    const root = mount(true, load);
+    const click = () =>
+      root
+        .querySelector('path[data-iso3="FRA"]')
+        ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    click();
+    await vi.waitFor(() =>
+      expect(root.querySelector("aside")?.textContent).toContain(
+        "Fiche indisponible",
+      ),
+    );
+    click();
+    await vi.waitFor(() =>
+      expect(root.querySelector("aside h2")?.textContent).toContain(
+        "Pays Fictif",
+      ),
+    );
+  });
 });

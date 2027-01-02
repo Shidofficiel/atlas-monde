@@ -1,4 +1,5 @@
 import sources from "../../data/sources.json" with { type: "json" };
+import { el } from "../dom.ts";
 import type {
   Classification,
   CrossCheck,
@@ -30,17 +31,6 @@ export type FactOptions = {
 
 export function sourceName(id: string): string {
   return sources.sources.find((s) => s.id === id)?.publisher ?? id;
-}
-
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  text?: string,
-  attrs: Record<string, string> = {},
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  return node;
 }
 
 function crossCheckNode(c: CrossCheck, unit: Measure["unit"]): HTMLElement {

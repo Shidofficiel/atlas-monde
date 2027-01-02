@@ -81,7 +81,7 @@ V1 ‖ V2 → V3 → (V4 ‖ V5) → (V6 ‖ V7) → (V8 ‖ V12) → (V9 ‖ V1
 V1 passe en premier et seul sur le code, car il pose les frontières de modules (`app.ts`, `style.css`, `map.ts`) que toutes les tâches suivantes touchent. Ensuite, la voie « carte » (`src/map/**`, `styles/map.css`) et la voie « fiche et texte » (`src/card/**`, `src/text/**`, `src/ui/**`, `styles/card.css`) avancent en parallèle. Chaque tâche ajoute son propre fichier e2e (`e2e/<sujet>.spec.ts`) au lieu de modifier `smoke.spec.ts`. V12 (scripts) n'a aucun fichier commun avec le front.
 
 ## 6. Tasks
-- [ ] **V1 Frontières de modules (sans changement visible).** `src/dom.ts`, `src/app/store.ts`, `src/app/coverage.ts`, découpe de `map.ts` en `projection`, `zoom`, `controls` et `layers/countries`, découpe de `style.css` en `src/styles/*.css`, `app.ts` réduit au câblage.
+- [x] **V1 Frontières de modules (sans changement visible).** `src/dom.ts`, `src/app/store.ts`, `src/app/coverage.ts`, découpe de `map.ts` en `projection`, `zoom`, `controls` et `layers/countries`, découpe de `style.css` en `src/styles/*.css`, `app.ts` réduit au câblage.
   Tests : store (set notifie les abonnés une fois, pas de notification si la valeur est identique) ; `loadCoverage` sur fixture, et sur 404 renvoie `null` ; tous les tests existants passent sans être modifiés, sauf leurs imports. deps : aucune. parallel-safe : no.
 - [x] **V2 `DESIGN.md`.** Document seul, à la racine : palette et contrastes, typographie, jetons, styles avec fiche et sans fiche, flèches, mouvement, règles mobiles, budget. Il sert de référence à la revue de V3 à V11.
   Tests : aucun (document) ; chaque couple de couleurs texte/fond listé porte son rapport de contraste. deps : aucune. parallel-safe : yes.

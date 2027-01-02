@@ -1,0 +1,60 @@
+aside {
+  padding: 0 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-height: 6rem;
+  overflow-wrap: anywhere;
+}
+.fact {
+  margin: 0.75rem 0;
+}
+.fact-label {
+  font-weight: 600;
+}
+.fact ol {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+.provenance {
+  color: #444;
+}
+.badge {
+  padding: 0 0.35rem;
+  border-radius: 3px;
+  border: 1px solid #888;
+  white-space: nowrap;
+}
+.badge-élevée {
+  background: #d9f2df;
+  border-color: #2e7d32;
+}
+.badge-moyenne {
+  background: #fff4d6;
+  border-color: #c58a00;
+}
+.badge-faible {
+  background: #fadbd8;
+  border-color: #b3261e;
+  font-weight: 600;
+}
+.crosscheck {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+.crosscheck-divergent,
+.stale {
+  color: #8a1c14;
+  font-weight: 600;
+}
+.crosscheck-note,
+.stale-banner {
+  margin: 0.25rem 0;
+  padding: 0.35rem 0.5rem;
+  background: #fff4d6;
+  border-left: 4px solid #c58a00;
+  font-size: 0.9rem;
+}
+.specialty-note {
+  color: #444;
+  font-size: 0.85rem;
+}

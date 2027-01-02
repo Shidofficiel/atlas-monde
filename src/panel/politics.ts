@@ -1,3 +1,4 @@
+import { el } from "../dom.ts";
 import type { CountryProfile } from "../schema/profile.ts";
 import { renderFactValue } from "./fact.ts";
 import { formatDateFr } from "./format.ts";
@@ -14,12 +15,10 @@ export function renderPolitics(
   p: CountryProfile["politics"],
   today: Date,
 ): HTMLElement[] {
-  const heading = document.createElement("h3");
-  heading.textContent = "Politique";
-  const note = document.createElement("p");
-  note.textContent = POLITICS_NOTE;
-  note.className = "politics-note";
-  note.setAttribute("data-politics-note", "");
+  const note = el("p", POLITICS_NOTE, {
+    class: "politics-note",
+    "data-politics-note": "",
+  });
 
   const fact = (
     id: string,
@@ -29,7 +28,7 @@ export function renderPolitics(
   const at = (f: { retrievedAt: string }) => formatDateFr(f.retrievedAt);
 
   return [
-    heading,
+    el("h3", "Politique"),
     fact("politics.regime", "Régime politique (classification)", p.regime),
     fact(
       "politics.constitutionalForm",
