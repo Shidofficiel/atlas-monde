@@ -7,7 +7,7 @@ test("Tab jusqu'à la France, Entrée : le PIB s'affiche avec sa source", async 
   await page.goto("./");
   await page.locator("path.country").first().waitFor();
 
-  const MAX_TABS = 400;
+  const MAX_TABS = 20;
   let found = false;
   for (let i = 0; i < MAX_TABS && !found; i++) {
     await page.keyboard.press("Tab");

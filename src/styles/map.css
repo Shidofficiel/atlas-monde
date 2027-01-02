@@ -12,6 +12,7 @@
   touch-action: none;
 }
 
+/* Pays : par défaut (couverture inconnue) ce sont des pays comme les autres. */
 .country {
   fill: var(--c-land);
   stroke: var(--c-nodata-stroke);
@@ -36,6 +37,54 @@
   fill: var(--c-land-selected);
   stroke: var(--c-cyan-bright);
   stroke-width: 2;
+}
+
+/* Avec fiche : contour cyan plein et halo, ils invitent à cliquer. */
+.country[data-has-profile="true"] {
+  stroke: var(--c-cyan);
+  stroke-width: 1.25;
+}
+.country[data-has-profile="true"]:hover {
+  stroke: var(--c-cyan-bright);
+  stroke-width: 2;
+}
+.country[data-has-profile="true"]:focus-visible {
+  stroke: var(--c-focus);
+  stroke-width: 2.5;
+}
+.country[data-has-profile="true"].selected {
+  stroke: var(--c-cyan-bright);
+  stroke-width: 2;
+}
+.country-glow {
+  fill: none;
+  stroke: var(--c-cyan);
+  stroke-width: 4;
+  stroke-opacity: 0.18;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.country-glow.selected {
+  stroke-width: 7;
+  stroke-opacity: 0.32;
+}
+
+/* Sans fiche : hachures, contour pointillé, aucune réaction au survol. */
+.country[data-has-profile="false"],
+.country[data-has-profile="false"]:hover,
+.country[data-has-profile="false"]:focus-visible {
+  fill: url(#hatch);
+  stroke: var(--c-nodata-stroke);
+  stroke-width: 0.75;
+  stroke-dasharray: 3 3;
+  cursor: not-allowed;
+}
+.hatch-base {
+  fill: var(--c-nodata);
+}
+.hatch-line {
+  stroke: var(--c-nodata-hatch);
+  stroke-width: 1;
 }
 
 .map-controls {
@@ -65,15 +114,121 @@
   background: var(--c-land-hover);
 }
 
+/* Légende et message : au-dessus de la carte, comme la barre du haut. */
+.legend {
+  position: fixed;
+  z-index: var(--z-ui);
+  bottom: max(var(--gap-edge), env(safe-area-inset-bottom));
+  left: max(var(--gap-edge), env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--c-surface-glass);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(12px);
+  font-size: var(--fs-sm);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .legend {
+    background: var(--c-surface);
+  }
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.legend-swatch {
+  flex: none;
+  width: 24px;
+  height: 16px;
+  border-radius: 3px;
+}
+.legend-swatch[data-has-profile="true"] {
+  background: var(--c-land);
+  border: 1.25px solid var(--c-cyan);
+  box-shadow: 0 0 6px rgb(61 224 255 / 0.4);
+}
+.legend-swatch[data-has-profile="false"] {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--c-nodata) 0 3px,
+    var(--c-nodata-hatch) 3px 4px
+  );
+  border: 1px dashed var(--c-nodata-stroke);
+}
+
+.toast {
+  position: fixed;
+  z-index: var(--z-toast);
+  bottom: calc(max(var(--gap-edge), env(safe-area-inset-bottom)) + 3.5rem);
+  left: 50%;
+  max-width: calc(100vw - 2 * var(--gap-edge));
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4);
+  transform: translate(-50%, var(--sp-2));
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-panel);
+  font-size: var(--fs-sm);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+.toast.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+@media (max-width: 1100px) {
+  /* La ligne des frontières, centrée en bas, s'approche de la légende : celle-ci monte d'un cran. */
+  .legend {
+    bottom: calc(max(var(--gap-edge), env(safe-area-inset-bottom)) + 3rem);
+  }
+}
+
+@media (max-width: 719px) {
+  /* Le bas de l'écran est pris par la ligne des frontières et la fiche : la légende passe en haut à droite. */
+  .legend {
+    top: calc(
+      max(var(--gap-edge), env(safe-area-inset-top)) +
+      var(--topbar-h) +
+      var(--gap-edge)
+    );
+    right: max(var(--gap-edge), env(safe-area-inset-right));
+    bottom: auto;
+    left: auto;
+    gap: var(--sp-1);
+    padding: var(--sp-2);
+    font-size: var(--fs-xs);
+  }
+}
+
 @media (forced-colors: active) {
-  .country {
+  .country,
+  .country[data-has-profile="true"] {
     fill: Canvas;
     stroke: CanvasText;
+    stroke-width: 2;
+  }
+  .country[data-has-profile="false"],
+  .country[data-has-profile="false"]:hover {
+    fill: Canvas;
     stroke-width: 1;
   }
   .country.selected,
   .country:focus-visible {
     fill: Highlight;
     stroke: CanvasText;
+  }
+  .country-glow {
+    display: none;
   }
 }

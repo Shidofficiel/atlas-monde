@@ -71,6 +71,8 @@
     padding: 0 var(--sp-3);
   }
   .borders-line {
+    /* Sur deux lignes, le texte se répartit et « En savoir plus » ne reste pas seul. */
+    text-wrap: balance;
     /* La fiche occupe le bas de l'écran : la ligne passe au-dessus d'elle. */
     bottom: calc(var(--card-h-mobile) + var(--gap-edge));
   }
