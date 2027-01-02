@@ -197,3 +197,52 @@ describe("couverture des fiches", () => {
     expect(ctx.host.querySelector("pattern#hatch")).not.toBeNull();
   });
 });
+
+describe("noms des pays", () => {
+  let ctx: ReturnType<typeof setup>;
+  beforeEach(() => {
+    ctx = setup();
+    ctx.map.setCoverage(new Set(["FRA", "BRA"]));
+  });
+
+  const labelOf = (name: string): SVGTextElement | undefined =>
+    [...ctx.host.querySelectorAll<SVGTextElement>(".country-label")].find(
+      (text) => text.textContent === name,
+    );
+
+  it("écrit le nom français des pays avec fiche, cachés aux lecteurs d'écran", () => {
+    expect(labelOf("France")?.getAttribute("data-has-profile")).toBe("true");
+    expect(labelOf("Brésil")).toBeDefined();
+    expect(
+      ctx.host.querySelector(".country-labels")?.getAttribute("aria-hidden"),
+    ).toBe("true");
+  });
+
+  it("passent au-dessus des pays et de leurs halos, même après la couverture", () => {
+    const countriesGroup = ctx.host.querySelector(".countries");
+    expect(countriesGroup?.nextElementSibling?.classList).toContain(
+      "country-labels",
+    );
+  });
+
+  it("ne prend aucun focus et n'ajoute aucun pays à l'ordre de tabulation", () => {
+    expect(ctx.host.querySelectorAll(".country-label[tabindex]")).toHaveLength(
+      0,
+    );
+  });
+
+  it("replace les noms à la fin d'un zoom", () => {
+    const labels = ctx.host.querySelector(".country-labels");
+    const before = ctx.host.querySelectorAll(".country-label").length;
+    ctx.map.zoomBy(4);
+    expect(labels?.hasAttribute("data-moving")).toBe(false);
+    expect(ctx.host.querySelectorAll(".country-label").length).not.toBe(before);
+  });
+
+  it("garde un seul nom par pays", () => {
+    const names = [...ctx.host.querySelectorAll(".country-label")].map(
+      (text) => text.textContent,
+    );
+    expect(new Set(names).size).toBe(names.length);
+  });
+});

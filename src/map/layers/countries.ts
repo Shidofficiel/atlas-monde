@@ -26,12 +26,13 @@ export function createCountriesLayer(
     countries.map((country) => [country.iso3, country.nameFr]),
   );
   const glows = new Map<string, SVGPathElement>();
+  /** Tout ce que cette couche dessine : d'autres couches (noms, flèches) se posent au-dessus. */
+  const group = svgEl("g", { class: "countries" });
   const glowLayer = svgEl("g", {
     class: "country-glows",
     "aria-hidden": "true",
   });
   let coverage: Coverage = null;
-  let parent: SVGGElement | undefined;
   let highlighted: string | undefined;
 
   const hasProfile = (iso3: string): boolean =>
@@ -53,7 +54,7 @@ export function createCountriesLayer(
       glows.set(iso3, glowShape(shape));
     }
     glowLayer.replaceChildren(...glows.values());
-    parent?.append(...covered.map(([, shape]) => shape), glowLayer);
+    group.append(...covered.map(([, shape]) => shape), glowLayer);
   }
 
   function highlight(selected: string | null): void {
@@ -72,10 +73,10 @@ export function createCountriesLayer(
   }
 
   return {
-    mount(target) {
-      parent = target;
-      target.append(...shapes.values(), glowLayer);
-      listenToCountries(target, {
+    mount(parent) {
+      group.append(...shapes.values(), glowLayer);
+      parent.append(group);
+      listenToCountries(group, {
         ...handlers,
         onChoose: (iso3) =>
           hasProfile(iso3)

@@ -3,7 +3,9 @@ import { svgEl } from "../dom.ts";
 import type { Country } from "../geo/countries.ts";
 import { createZoomControls } from "./controls.ts";
 import { createHatch } from "./hatch.ts";
+import { labelView } from "./labels/placement.ts";
 import { createCountriesLayer } from "./layers/countries.ts";
+import { createLabelsLayer } from "./layers/labels.ts";
 import {
   createProjection,
   homeFocus,
@@ -11,6 +13,9 @@ import {
   MAP_WIDTH,
 } from "./projection.ts";
 import { createZoom } from "./zoom.ts";
+
+/** Attente après le dernier `resize` avant de replacer les noms. */
+const RESIZE_DELAY_MS = 150;
 
 export type MapOptions = {
   /** Appelé avec l'ISO3 du pays sélectionné, ou `null` à la désélection. */
@@ -47,10 +52,18 @@ export function createMap(
   });
   const hatch = createHatch();
   const layer = svgEl("g");
+  const labelsLayer = createLabelsLayer(countries, projection);
   svg.append(hatch.defs, layer);
   const zoom = createZoom(svg, layer, {
     homeFocus: homeFocus(projection),
-    onZoom: hatch.setZoom,
+    onZoom: (scale) => {
+      hatch.setZoom(scale);
+      labelsLayer.setMoving(true);
+    },
+    onEnd: () => {
+      relayoutLabels();
+      labelsLayer.setMoving(false);
+    },
   });
 
   let selected: string | null = null;
@@ -68,15 +81,26 @@ export function createMap(
     },
   });
   countriesLayer.mount(layer);
+  labelsLayer.mount(layer);
 
   function select(iso3: string | null): void {
     selected = iso3 !== null && byIso3.has(iso3) ? iso3 : null;
-    countriesLayer.update({ selected, coverage });
+    updateLayers();
   }
 
   function setCoverage(next: ReadonlySet<string> | null): void {
     coverage = next;
-    countriesLayer.update({ selected, coverage });
+    updateLayers();
+  }
+
+  function updateLayers(): void {
+    for (const mapLayer of [countriesLayer, labelsLayer]) {
+      mapLayer.update({ selected, coverage });
+    }
+  }
+
+  function relayoutLabels(): void {
+    labelsLayer.relayout(labelView(zoom.transform(), zoom.viewport()));
   }
 
   function choose(iso3: string | null): void {
@@ -87,6 +111,10 @@ export function createMap(
   const controls = createZoomControls(zoom);
   host.append(controls, svg);
   zoom.startAtHome();
+  // Une vue de départ sans zoom ne déclenche pas de « fin de zoom » : on place les noms ici.
+  relayoutLabels();
+  const relayoutOnResize = debounced(relayoutLabels, RESIZE_DELAY_MS);
+  window.addEventListener("resize", relayoutOnResize);
 
   return {
     select,
@@ -97,9 +125,18 @@ export function createMap(
     resetZoom: zoom.reset,
     selected: () => selected,
     destroy: () => {
+      window.removeEventListener("resize", relayoutOnResize);
       zoom.destroy();
       controls.remove();
       svg.remove();
     },
+  };
+}
+
+function debounced(action: () => void, delayMs: number): () => void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return () => {
+    clearTimeout(timer);
+    timer = setTimeout(action, delayMs);
   };
 }
