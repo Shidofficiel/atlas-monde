@@ -6,3 +6,5 @@ coverage/
 *.log
 .DS_Store
 audit-report.md
+playwright-report/
+test-results/

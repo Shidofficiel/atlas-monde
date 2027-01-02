@@ -15,11 +15,13 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 - `mise run test -- <pattern>`: run a single test
 - `mise run data:build`: rebuild `public/data/countries` from `data/raw` (offline). `mise run data:refresh`: download fresh snapshots (network, ~15 min) then rebuild
 - `mise run check-links`: dead-link check (network, part of `ci` only). `mise run audit`: weekly audit locally (stale fiches, dead links)
+- `mise run e2e`: Playwright smoke test on the production build (part of `ci`, not `check`); needs `npx playwright install --with-deps chromium` once
 - `npm run dev`: Vite dev server (port 5173)
 
 ## Layout
 
-- `src/`: front (carte, panneau, schémas Zod). `src/main.ts` est le point d'entrée.
+- `src/`: front (carte, panneau, pages Méthodologie et Crédits, schémas Zod). `src/main.ts` est le point d'entrée ; `vite.config.ts` fixe `base: /atlas-monde/` (Pages) et les 3 pages HTML.
+- `e2e/`: test Playwright. `.github/workflows/pages.yml`: déploiement Pages au push sur `main`.
 - `scripts/`: pipeline de données (fetch, build, validate), exécutés avec `node scripts/x.ts`.
 - `data/`: registre des sources, snapshots bruts. `public/`: géodonnées et fiches JSON générées.
 - `docs/plans/`: plans. `docs/decisions.md`: décisions non évidentes.

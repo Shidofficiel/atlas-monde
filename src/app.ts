@@ -1,5 +1,6 @@
 import { type Country, indexByIso3 } from "./geo/countries.ts";
 import { createMap } from "./map/map.ts";
+import { nav } from "./pages/layout.ts";
 import { createPanel, type PanelOptions } from "./panel/panel.ts";
 import "./style.css";
 
@@ -28,7 +29,7 @@ export function mountApp(
   panel.setAttribute("aria-label", "Fiche du pays");
   main.append(mapHost, panel);
 
-  root.append(title, warning, main);
+  root.append(nav(), title, warning, main);
 
   const byIso3 = indexByIso3(countries);
   const fiche = createPanel(panel, panelOptions);
