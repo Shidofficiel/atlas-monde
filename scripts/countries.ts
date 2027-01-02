@@ -1,7 +1,7 @@
 // The registry of countries (data/countries.json): which countries get a fiche, in which
 // wave, and which ones are withheld on purpose with a reason code. Adding a country is one
 // more line here. The fetch scripts and the build read the list from this file only.
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { iso3 } from "../src/schema/primitives.ts";
@@ -93,3 +93,43 @@ export const checkAgainstMap = (
     .map(
       (c) => `${c.iso3} : absent de la carte Natural Earth (${REGISTRY_PATH})`,
     );
+
+/** One entry on one line, like the file is written by hand: `{ "iso3": "FRA", "wave": 1 }`. */
+const entryLine = (c: Country): string =>
+  `{ ${Object.entries(c)
+    .map(([key, value]) => `${JSON.stringify(key)}: ${JSON.stringify(value)}`)
+    .join(", ")} }`;
+
+/** The bytes of the registry (what Biome expects): one entry per line, a final newline. */
+export const serializeCountries = (countries: readonly Country[]): string =>
+  `{\n  "countries": [\n${countries.map((c) => `    ${entryLine(c)}`).join(",\n")}\n  ]\n}\n`;
+
+export const saveCountries = (
+  root: string,
+  countries: readonly Country[],
+): void =>
+  writeFileSync(join(root, REGISTRY_PATH), serializeCountries(countries));
+
+/**
+ * The registry with these countries published in `wave`. A withheld country changes in place
+ * (it keeps its place in the list); an unknown one goes at the end; a published one is kept.
+ */
+export function withPublished(
+  countries: readonly Country[],
+  iso3s: readonly string[],
+  wave: number,
+): Country[] {
+  const promoted = countries.map(
+    (c): Country =>
+      "status" in c && iso3s.includes(c.iso3) ? { iso3: c.iso3, wave } : c,
+  );
+  const listed = new Set(countries.map((c) => c.iso3));
+  const fresh = iso3s.filter((iso3) => !listed.has(iso3));
+  return [...promoted, ...fresh.map((iso3) => ({ iso3, wave }))];
+}
+
+/** The registry without these countries. */
+export const without = (
+  countries: readonly Country[],
+  iso3s: readonly string[],
+): Country[] => countries.filter((c) => !iso3s.includes(c.iso3));

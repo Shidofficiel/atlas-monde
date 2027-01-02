@@ -1,9 +1,13 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   checkAgainstMap,
   loadCountries,
   parseCountries,
   publishedIso3,
+  serializeCountries,
+  without,
+  withPublished,
 } from "./countries.ts";
 
 const parse = (countries: unknown[]) => parseCountries({ countries });
@@ -86,5 +90,55 @@ describe("checkAgainstMap", () => {
     expect(errors).toHaveLength(2);
     expect(errors[0]).toMatch(/XXX.*Natural Earth/);
     expect(errors[1]).toMatch(/YYY.*Natural Earth/);
+  });
+});
+
+describe("serializeCountries", () => {
+  it("writes the committed registry byte for byte", () => {
+    expect(serializeCountries(loadCountries("."))).toBe(
+      readFileSync("data/countries.json", "utf8"),
+    );
+  });
+
+  it("writes a withheld country on one line", () => {
+    const line = serializeCountries([
+      { iso3: "AFG", status: "withheld", reason: "trade-not-reported" },
+    ]);
+    expect(line).toContain(
+      '{ "iso3": "AFG", "status": "withheld", "reason": "trade-not-reported" }',
+    );
+  });
+});
+
+describe("withPublished", () => {
+  const registry = parse([
+    { iso3: "FRA", wave: 1 },
+    { iso3: "VNM", status: "withheld", reason: "trade-too-old" },
+  ]);
+
+  it("appends a new country and keeps the others as they are", () => {
+    expect(withPublished(registry, ["DEU"], 2)).toEqual([
+      ...registry,
+      { iso3: "DEU", wave: 2 },
+    ]);
+  });
+
+  it("publishes a withheld country in place", () => {
+    expect(withPublished(registry, ["VNM"], 2)).toEqual([
+      { iso3: "FRA", wave: 1 },
+      { iso3: "VNM", wave: 2 },
+    ]);
+  });
+
+  it("never changes the wave of a published country", () => {
+    expect(withPublished(registry, ["FRA"], 2)).toEqual(registry);
+  });
+});
+
+describe("without", () => {
+  it("drops the countries named", () => {
+    expect(
+      publishedIso3(without(loadCountries("."), ["FRA", "MAR"])),
+    ).toHaveLength(8);
   });
 });

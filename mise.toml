@@ -48,6 +48,14 @@ run = [
   "node scripts/build-profiles.ts",
 ]
 
+[tasks."data:add"]
+description = "Add countries in one command: `mise run data:add -- DEU[,GBR] [--wave N]`. Checks eligibility, fetches only the new countries (network, Comtrade is slow), registers, rebuilds, validates and prints what needs a human. All or nothing; run it again after a crash"
+run = "node scripts/add-country.ts"
+
+[tasks."data:remove"]
+description = "Take countries off the map: `mise run data:remove -- DEU` removes the registry line, the snapshots and the fiche, then rebuilds (offline)"
+run = "node scripts/remove-country.ts"
+
 [tasks.eligibility]
 description = "Decide which countries of the map can get a fiche and why the others cannot (network, 13 calls, about 1 min); writes data/eligibility.json"
 run = "node scripts/eligibility.ts"

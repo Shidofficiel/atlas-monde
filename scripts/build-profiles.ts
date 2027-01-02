@@ -90,32 +90,29 @@ function loadAllRaw(root: string, iso3s: readonly string[]) {
   return { raws, errors };
 }
 
-/** Latest retrieval date of all snapshots: the date the fiches are "as of". */
-const latestRetrievalDate = (raws: readonly RawCountry[]): string | undefined =>
-  raws
-    .flatMap((r) => [
-      r.worldbank.retrievedAt,
-      r.imf.retrievedAt,
-      r.comtrade.retrievedAt,
-      r.owid.retrievedAt,
-      r.wikidata.retrievedAt,
-    ])
-    .sort()
-    .at(-1);
+/** The latest of non-empty ISO dates. */
+const latest = (dates: readonly string[]): string =>
+  dates.reduce((a, b) => (a.localeCompare(b) > 0 ? a : b));
+
+/** Latest retrieval date of the snapshots of one country: the date its fiche is "as of". */
+const asOfOf = (raw: RawCountry): string =>
+  latest([
+    raw.worldbank.retrievedAt,
+    raw.imf.retrievedAt,
+    raw.comtrade.retrievedAt,
+    raw.owid.retrievedAt,
+    raw.wikidata.retrievedAt,
+  ]);
 
 /** Builds and validates every profile; the errors of all countries are collected. */
-function buildValidProfiles(
-  raws: readonly RawCountry[],
-  asOf: string,
-  root: string,
-) {
+function buildValidProfiles(raws: readonly RawCountry[], root: string) {
   const registry = loadRegistry(root);
   const profiles: CountryProfile[] = [];
   const withheld: Withheld[] = [];
   const errors: string[] = [];
   for (const raw of raws) {
     try {
-      const built = buildProfileWithReport(raw, asOf);
+      const built = buildProfileWithReport(raw, asOfOf(raw));
       const problems = validateProfile(built.profile, registry);
       if (problems.length > 0)
         errors.push(...problems.map((m) => `${built.profile.iso3} : ${m}`));
@@ -148,21 +145,21 @@ function registeredIso3(root: string): { iso3s: string[]; errors: string[] } {
 /**
  * Builds all profiles and the index, then writes them. Nothing is written if any country
  * fails or any profile fails `validate`: the caller gets the list of errors.
- * `asOf` is the latest retrieval date of the snapshots.
  */
 export function buildAll(root: string): string[] {
   const registered = registeredIso3(root);
   if (registered.errors.length > 0) return registered.errors;
 
   const { raws, errors: loadErrors } = loadAllRaw(root, registered.iso3s);
-  const asOf = latestRetrievalDate(raws);
-  if (asOf === undefined) return [...loadErrors, "aucun snapshot"];
+  if (raws.length === 0) return [...loadErrors, "aucun snapshot"];
+  // Each fiche is as of its own snapshots (adding a country never changes the others); the index, as of the newest.
+  const asOf = latest(raws.map(asOfOf));
 
   const {
     profiles,
     withheld,
     errors: buildErrors,
-  } = buildValidProfiles(raws, asOf, root);
+  } = buildValidProfiles(raws, root);
   const errors = [
     ...loadErrors,
     ...buildErrors,
