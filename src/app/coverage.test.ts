@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { jsonResponse } from "../panel/testing.ts";
+import { jsonResponse } from "../testing.ts";
 import { loadCoverage } from "./coverage.ts";
 
 const index = {

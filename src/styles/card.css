@@ -70,6 +70,108 @@
   }
 }
 
+/* Vue courte : les chiffres clés d'abord. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0;
+  padding: 0;
+  list-style: none;
+}
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+  padding: var(--sp-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-sm);
+}
+.figure-label {
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+.figure-value {
+  color: var(--c-cyan-bright);
+  font-size: var(--fs-md);
+  line-height: 1.25;
+}
+.figure-detail {
+  font-size: var(--fs-sm);
+}
+.figure[data-figure$="-partners"] {
+  grid-column: 1 / -1;
+}
+.figure-partners {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+.figure-partners li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.figure-partners li span:last-child {
+  font-weight: 600;
+}
+.headline > p {
+  margin: var(--sp-2) 0;
+}
+.sizes,
+.leaders {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0;
+}
+.size,
+.leader {
+  display: grid;
+  gap: 0;
+}
+.size dt,
+.leader dt {
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+.size dd,
+.leader dd {
+  margin: 0;
+}
+.size dd {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.flag {
+  margin: var(--sp-1) 0 0;
+  padding: var(--sp-1) var(--sp-2);
+  border-left: 4px solid var(--c-bad);
+  background: var(--c-surface);
+  color: var(--c-bad);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.sources-line {
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+
+/* Détails : repliés par défaut, mais tout le sourcé reste dans la page. */
+.card-details {
+  margin-top: var(--sp-3);
+  border-top: 1px solid var(--c-edge);
+}
+.card-details > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--c-cyan);
+  font-weight: 600;
+  cursor: pointer;
+}
 .fact {
   margin: var(--sp-3) 0;
 }
@@ -80,6 +182,7 @@
   margin: var(--sp-1) 0;
   padding-left: 1.25rem;
 }
+.exact,
 .provenance {
   color: var(--c-text-muted);
 }
@@ -87,7 +190,9 @@
   padding: 0 0.35rem;
   border: 1px solid currentColor;
   border-radius: var(--r-sm);
-  white-space: nowrap;
+}
+.badge .term-button {
+  color: inherit;
 }
 .badge-élevée {
   color: var(--c-ok);
@@ -98,10 +203,6 @@
 .badge-faible {
   color: var(--c-bad);
   font-weight: 600;
-}
-.crosscheck {
-  text-decoration: underline dotted;
-  cursor: help;
 }
 .crosscheck-divergent,
 .stale {
@@ -115,8 +216,4 @@
   background: var(--c-surface-2);
   border-left: 4px solid var(--c-warn);
   font-size: var(--fs-sm);
-}
-.specialty-note {
-  color: var(--c-text-muted);
-  font-size: var(--fs-xs);
 }

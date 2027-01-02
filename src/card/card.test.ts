@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Country } from "../geo/countries.ts";
-import { createPanel, STALE_BANNER_TEXT } from "./panel.ts";
-import { fakeProfile } from "./testing.ts";
+import { fakeProfile, visibleText } from "../testing.ts";
+import { createCard, STALE_BANNER_TEXT } from "./card.ts";
 
 const country = {
   iso3: "XYZ",
@@ -24,22 +24,24 @@ function must(selector: string, root: ParentNode = host): Element {
 }
 
 const text = (el: Element | null) =>
-  (el?.textContent ?? "").replace(/\s+/g, " ");
+  visibleText(el)
+    .replace(/\s+/g, " ")
+    .replace(/\u00a0/g, " ");
 
 async function show(
   profileOverrides: Record<string, unknown> = {},
   today = new Date("2027-01-02T00:00:00Z"),
 ) {
   const load = vi.fn().mockResolvedValue(fakeProfile(profileOverrides));
-  const panel = createPanel(host, { load, today: () => today });
-  await panel.show(country);
-  return { panel, load };
+  const card = createCard(host, { load, today: () => today });
+  await card.show(country);
+  return { card, load };
 }
 
-describe("createPanel", () => {
+describe("createCard", () => {
   it("reste vide quand rien n'est sélectionné", async () => {
-    const panel = createPanel(host, { load: vi.fn() });
-    await panel.show(null);
+    const card = createCard(host, { load: vi.fn() });
+    await card.show(null);
     expect(host.childElementCount).toBe(0);
   });
 
@@ -64,7 +66,7 @@ describe("createPanel", () => {
     }
   });
 
-  it("formate les valeurs à la française avec leur unité", async () => {
+  it("formate les valeurs à la française, en milliards, avec la valeur exacte à côté", async () => {
     await show({
       "economy.gdp.value": 1_234_000_000_000,
       "economy.population.value": 68_000_000,
@@ -72,7 +74,10 @@ describe("createPanel", () => {
     });
     const gdp = must('[data-fact="economy.gdp"]');
     expect(text(must("[data-value]", gdp))).toContain(
-      "1,23 billion de dollars US",
+      "1 234 milliards de dollars US",
+    );
+    expect(text(must("[data-exact]", gdp))).toContain(
+      "valeur exacte : 1 234 000 000 000 USD",
     );
     expect(text(must('[data-fact="economy.population"]'))).toContain(
       "68 millions de personnes",
@@ -82,11 +87,19 @@ describe("createPanel", () => {
     );
   });
 
-  it("affiche le recoupement ok avec une confiance élevée", async () => {
+  it("dit la fiabilité en mots simples et montre le recoupement, sans info-bulle title", async () => {
     await show();
     const gdp = must('[data-fact="economy.gdp"]');
-    expect(text(must("[data-confidence]", gdp))).toContain("élevée");
-    expect(must("[data-crosscheck]", gdp).getAttribute("title")).toContain("5");
+    expect(text(must("[data-confidence]", gdp))).toContain(
+      "fiabilité : bonne (2 sources d'accord)",
+    );
+    expect(must("[data-confidence]", gdp).getAttribute("data-confidence")).toBe(
+      "élevée",
+    );
+    expect(text(must("[data-crosscheck-detail]", gdp))).toContain(
+      "accepté jusqu'à 5 %",
+    );
+    expect(gdp.querySelector("[title]")).toBeNull();
   });
 
   it("montre le badge « faible » et la note si le recoupement diverge", async () => {
@@ -101,18 +114,24 @@ describe("createPanel", () => {
       },
     });
     const gdp = must('[data-fact="economy.gdp"]');
-    expect(text(must("[data-confidence]", gdp))).toContain("faible");
+    expect(text(must("[data-confidence]", gdp))).toContain(
+      "faible (sources en désaccord)",
+    );
     const note = must("[data-crosscheck-note]", gdp);
     expect(text(note)).toContain("Écart de périmètre entre les deux sources");
     expect(must("[data-crosscheck]", gdp).getAttribute("data-status")).toBe(
       "divergent",
     );
+    const shortGdp = must('[data-short] [data-size="gdp"]');
+    expect(text(must('[data-flag="faible"]', shortGdp))).toContain(
+      "Sources en désaccord",
+    );
   });
 
   it("affiche « fiche indisponible » quand le chargement échoue", async () => {
     const load = vi.fn().mockRejectedValue(new Error("HTTP 404"));
-    const panel = createPanel(host, { load });
-    await panel.show(country);
+    const card = createCard(host, { load });
+    await card.show(country);
     expect(text(host)).toContain("Pays Fictif");
     expect(text(host)).toContain("Fiche indisponible");
     expect(host.querySelector("[data-fact]")).toBeNull();
@@ -134,24 +153,21 @@ describe("createPanel", () => {
     const regime = must('[data-fact="politics.regime"]');
     const t = text(regime);
     expect(t.toLowerCase()).toContain("classification");
-    expect(t).toContain("V-Dem");
-    expect(t).toContain("démocratie libérale");
+    expect(t).toContain("Selon V-Dem (2025) : démocratie libérale");
     expect(must("a[data-definition]", regime)).not.toBeNull();
     expect(must("a[data-source]", regime)).not.toBeNull();
   });
 
-  it("rend visible la part des postes écartés du classement, avec leur note", async () => {
-    await show({
-      "economy.exportPartners.excluded": [
-        {
-          code: 490,
-          label: "Other Asia, nes",
-          valueUsd: 50,
-          sharePct: 8.4,
-          note: "Note de test.",
-        },
-      ],
-    });
+  const excludedArea = (sharePct: number) => ({
+    code: 490,
+    label: "Other Asia, nes",
+    valueUsd: 50,
+    sharePct,
+    note: "Note de test.",
+  });
+
+  it("garde visible, dans les détails, la part des postes écartés du classement, avec leur note", async () => {
+    await show({ "economy.exportPartners.excluded": [excludedArea(8.4)] });
     const t = text(
       must('[data-fact="economy.exportPartners"] [data-excluded]'),
     );
@@ -160,11 +176,43 @@ describe("createPanel", () => {
     expect(t).toContain("Note de test.");
   });
 
-  it("affiche la spécialité issue du gabarit, avec le détail sourcé des exportations", async () => {
-    await show();
-    expect(text(must("[data-specialty]"))).toContain(
-      "Premières exportations : Machines (HS84, 50 %)",
+  it("signale aussi dans la vue courte que les clients sont incomplets quand les postes écartés pèsent 5 % ou plus", async () => {
+    await show({ "economy.exportPartners.excluded": [excludedArea(8.4)] });
+    const clients = must('[data-short] [data-figure="sells-partners"]');
+    expect(text(must('[data-flag="hors-classement"]', clients))).toContain(
+      "n'est pas rattachée à un pays",
     );
+    await show({ "economy.exportPartners.excluded": [excludedArea(4.9)] });
+    expect(host.querySelector('[data-flag="hors-classement"]')).toBeNull();
+  });
+
+  it("dit « une grande partie » quand les postes écartés pèsent le quart ou plus", async () => {
+    await show({ "economy.importPartners.excluded": [excludedArea(30)] });
+    const suppliers = must('[data-short] [data-figure="buys-partners"]');
+    expect(text(must('[data-flag="hors-classement"]', suppliers))).toContain(
+      "Une grande partie de ses achats n'est pas rattachée à un pays",
+    );
+  });
+
+  it("met les chiffres clés et une phrase simple avant les détails repliés", async () => {
+    await show();
+    const short = must("[data-short]");
+    const details = must("details[data-details]");
+    expect(
+      short.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect((details as HTMLDetailsElement).open).toBe(false);
+    expect(text(must("summary", details))).toBe(
+      "Voir les détails et les sources",
+    );
+    expect(text(must('[data-sentence="specialty"]'))).toBe(
+      "Ce pays vend surtout : machines et appareils mécaniques ; véhicules terrestres et pièces.",
+    );
+    expect(text(must('[data-figure="sells-top"]'))).toContain(
+      "Machines et appareils mécaniques",
+    );
+    expect(text(must('[data-figure="sells-top"]'))).toContain("50 %");
+    expect(host.querySelectorAll("[data-short] [data-fact]")).toHaveLength(0);
   });
 
   it("ignore une réponse périmée quand la sélection a changé", async () => {
@@ -178,9 +226,9 @@ describe("createPanel", () => {
           }),
       )
       .mockResolvedValueOnce(fakeProfile({ iso3: "ABC", nameFr: "Autre" }));
-    const panel = createPanel(host, { load });
-    const first = panel.show(country);
-    await panel.show({ ...country, iso3: "ABC", nameFr: "Autre" });
+    const card = createCard(host, { load });
+    const first = card.show(country);
+    await card.show({ ...country, iso3: "ABC", nameFr: "Autre" });
     resolveFirst(fakeProfile());
     await first;
     expect(host.querySelector("h2")?.textContent).toBe("Autre");

@@ -1,8 +1,8 @@
 import { createStore } from "./app/store.ts";
+import { type CardOptions, createCard } from "./card/card.ts";
 import { el } from "./dom.ts";
 import { type Country, indexByIso3 } from "./geo/countries.ts";
 import { createMap } from "./map/map.ts";
-import { createPanel, type PanelOptions } from "./panel/panel.ts";
 import "./styles/base.css";
 import "./styles/card.css";
 import "./styles/map.css";
@@ -23,13 +23,13 @@ type State = {
 
 export type AppOptions = {
   coverage?: ReadonlySet<string> | null;
-  panel?: PanelOptions;
+  card?: CardOptions;
 };
 
 export function mountApp(
   root: HTMLElement,
   countries: readonly Country[] = [],
-  { coverage = null, panel: panelOptions = {} }: AppOptions = {},
+  { coverage = null, card: cardOptions = {} }: AppOptions = {},
 ): void {
   const store = createStore<State>({ selected: null, coverage });
   const mapHost = el("main", undefined, { class: "map-host" });
@@ -45,7 +45,7 @@ export function mountApp(
     toast.element,
   );
 
-  const panel = createPanel(card.body, panelOptions);
+  const cardContent = createCard(card.body, cardOptions);
   const byIso3 = indexByIso3(countries);
   const announcement = (selected: string | null): string => {
     const country = selected === null ? undefined : byIso3.get(selected);
@@ -53,7 +53,7 @@ export function mountApp(
   };
   const showCard = (selected: string | null): void => {
     const country = selected === null ? null : (byIso3.get(selected) ?? null);
-    void panel.show(country);
+    void cardContent.show(country);
   };
   const map = createMap(mapHost, countries, {
     onSelect: (selected) => {

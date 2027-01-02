@@ -18,6 +18,8 @@ test("Tab jusqu'à la France, Entrée : le PIB s'affiche avec sa source", async 
   expect(found, "la France doit être atteignable au clavier").toBe(true);
   await page.keyboard.press("Enter");
 
+  await expect(page.locator("[data-short]")).toBeVisible();
+  await page.getByText("Voir les détails et les sources").click();
   const gdp = page.locator('[data-fact="economy.gdp"]');
   await expect(gdp).toBeVisible();
   await expect(gdp).toContainText("PIB");
