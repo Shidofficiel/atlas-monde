@@ -22,6 +22,8 @@ import { buildSectorShares } from "./build/sectors.ts";
 import { BuildError, type RawCountry } from "./build/shared.ts";
 import { unusedEditorialInputs } from "./build/unused-inputs.ts";
 import { checkAgainstMap, loadCountries, publishedIso3 } from "./countries.ts";
+import { eligibilityErrors } from "./eligibility/check.ts";
+import { loadEligibility } from "./eligibility/schema.ts";
 import { loadRegistry } from "./validate/registry.ts";
 import { validateProfile } from "./validate.ts";
 
@@ -129,11 +131,14 @@ function buildValidProfiles(
   return { profiles, withheld, errors };
 }
 
-/** The countries that get a fiche, or the errors of a registry that is invalid or lists a country missing from the map. */
+/** The countries that get a fiche, or the errors of a registry that is invalid, lists a country missing from the map or publishes one that is not eligible. */
 function registeredIso3(root: string): { iso3s: string[]; errors: string[] } {
   try {
     const countries = loadCountries(root);
-    const errors = checkAgainstMap(countries, loadNames(root));
+    const errors = [
+      ...checkAgainstMap(countries, loadNames(root)),
+      ...eligibilityErrors(root),
+    ];
     return { iso3s: publishedIso3(countries), errors };
   } catch (e) {
     return { iso3s: [], errors: [(e as Error).message] };
@@ -165,7 +170,7 @@ export function buildAll(root: string): string[] {
   ];
   if (errors.length > 0) return errors;
 
-  writeProfiles(root, profiles, asOf);
+  writeProfiles(root, profiles, asOf, loadEligibility(root).withheld);
   writeReport(root, withheld);
   console.log(`build-profiles : ${profiles.length} fiche(s), asOf ${asOf}`);
   for (const w of withheld)

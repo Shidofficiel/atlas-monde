@@ -48,6 +48,10 @@ run = [
   "node scripts/build-profiles.ts",
 ]
 
+[tasks.eligibility]
+description = "Decide which countries of the map can get a fiche and why the others cannot (network, 13 calls, about 1 min); writes data/eligibility.json"
+run = "node scripts/eligibility.ts"
+
 [tasks."data:vdem"]
 description = "Read V-Dem's regime table from the pinned PDF of data/ref/vdem-report.json (network, needs pdftotext), then rebuild the fiches"
 run = [

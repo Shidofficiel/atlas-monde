@@ -7,6 +7,8 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { z } from "zod";
 import { loadCountries, publishedIso3 } from "../countries.ts";
+import { checkPublishable } from "../eligibility/check.ts";
+import { loadEligibility } from "../eligibility/schema.ts";
 import type { FetchFn } from "./common.ts";
 import { type FetchOptions, fetchTrade } from "./comtrade-fetch.ts";
 import type { References } from "./comtrade-parse.ts";
@@ -113,6 +115,12 @@ if (import.meta.main) {
     publishedIso3(loadCountries()),
   );
   const fetchFn: FetchFn = (url) => fetch(url);
+  // Countries that cannot get a fiche would stop the whole refresh: say so before any call.
+  const notPublishable = checkPublishable(countries, loadEligibility());
+  if (notPublishable.length > 0) {
+    for (const line of notPublishable) console.error(line);
+    process.exit(1);
+  }
   loadReferences()
     .then((refs) =>
       refreshComtrade(

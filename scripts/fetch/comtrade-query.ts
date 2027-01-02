@@ -16,6 +16,7 @@ const MAX_RETRIES_429 = 3;
 
 export type QueryKind = "total" | "products" | "partners";
 export type Query = {
+  /** Empty: every reporter of the year. */
   reporterCodes: readonly number[];
   year: number;
   flows: readonly Flow[];
@@ -23,12 +24,12 @@ export type Query = {
 };
 
 export function comtradeUrl(q: Query): string {
-  const params = new URLSearchParams({
-    reporterCode: q.reporterCodes.join(","),
-    period: String(q.year),
-    cmdCode: q.kind === "products" ? "AG2" : "TOTAL",
-    flowCode: q.flows.join(","),
-  });
+  const params = new URLSearchParams();
+  if (q.reporterCodes.length > 0)
+    params.set("reporterCode", q.reporterCodes.join(","));
+  params.set("period", String(q.year));
+  params.set("cmdCode", q.kind === "products" ? "AG2" : "TOTAL");
+  params.set("flowCode", q.flows.join(","));
   // Without partnerCode the API returns every partner.
   if (q.kind !== "partners") params.set("partnerCode", "0");
   // Fix the other dimensions so each (partner, product) appears only once.
@@ -47,7 +48,7 @@ export const singleQueryUrl = (
 ): string =>
   comtradeUrl({ ...q, reporterCodes: [q.reporterCode], flows: [q.flow] });
 
-/** The smaller queries that together answer `q`: one per reporter, then one per flow. */
+/** The smaller queries that together answer `q`: one per reporter (when named), then one per flow. */
 function split(q: Query): Query[] | null {
   if (q.reporterCodes.length > 1)
     return q.reporterCodes.map((code) => ({ ...q, reporterCodes: [code] }));

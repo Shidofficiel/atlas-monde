@@ -20,3 +20,8 @@ Les tests `wikidata.test.ts` et `owid.test.ts` modifient parfois une copie de ce
 - `owid-political-regime-2025.csv` : même réponse OWID que ci-dessus, réduite à l'année 2025 (179 entités, en-tête inchangé).
 - `batch-*.json` (Comtrade, enregistrés le 2027-01-02) : réponses réelles des appels par lots de `comtrade-query.ts` (plusieurs déclarants et `flowCode=X,M` dans un appel). Totaux de FRA et USA pour 2025 (4 lignes) et 2026 (réponse vide), produits AG2 de FRA et USA (388 lignes, réponse complète), partenaires de FRA et USA réduits au total mondial, aux agrégats non nuls et aux 7 plus gros pays de chaque sens. L'API coupe une réponse à 500 lignes sans erreur (`count` vaut alors 500, observé pour 3 déclarants en AG2) : pour rester légers, les tests abaissent `rowLimit` jusqu'à la taille d'une vraie réponse enregistrée.
 - `replayAnyReporter` (`comtrade-fixtures.ts`) rejoue les lignes enregistrées de FRA en changeant seulement le code du déclarant demandé : il sert à compter les appels et tester la reprise sur 10 pays, jamais à vérifier une valeur.
+
+Éligibilité (`scripts/eligibility/fixtures/`, enregistrées le 2027-01-02) :
+
+- `comtrade-totals.json` : les 8 réponses de `period=2026` à `2019` (`cmdCode=TOTAL`, `flowCode=X,M`, sans `reporterCode`), réduites à FRA, DEU, CHE, USA, CAN, RUS, VNM et CUB et aux 6 champs lus par `parseResponse` et `parseTotal`.
+- `worldbank-{gdp,population,agri,industry,services}-2019-2027.json` : réponses de `https://api.worldbank.org/v2/country/all/indicator/<ID>?format=json&date=2019:2027&per_page=3000`, réduites à quelques pays (dont CAN, dont les parts des secteurs s'arrêtent en 2022, et CUB, dont le PIB s'arrête en 2020) ; l'en-tête est celui de la réponse complète, hors `total` et `per_page`.

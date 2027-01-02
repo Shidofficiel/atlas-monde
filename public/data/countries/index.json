@@ -41,5 +41,934 @@
       "iso3": "ZAF",
       "nameFr": "Afrique du Sud"
     }
+  ],
+  "withheld": [
+    {
+      "iso3": "ABW",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "AFG",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) après 2019.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=4&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "AIA",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/AIA/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "ALA",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/ALA/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "AND",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "ARE",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=784&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "ASM",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (dernier : 2022).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/ASM/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "ATA",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/ATA/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "ATF",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/ATF/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "ATG",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "BGD",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=50&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "BHS",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "BLM",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/BLM/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "BLR",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) après 2021.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=112&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "BLZ",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "BMU",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "BRN",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "CMR",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=120&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "COK",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/COK/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "CUB",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (dernier : 2020).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/CUB/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "CUW",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "CYM",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "CYN",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/CYN/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "DJI",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=262&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "DMA",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "ERI",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (aucun depuis 2019).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/ERI/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "ESH",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/ESH/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "ETH",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=231&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "FLK",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/FLK/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "FRO",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "FSM",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "GAB",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=266&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "GGY",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/GGY/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "GIN",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=324&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "GNB",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=624&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "GNQ",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=226&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "GRD",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "GRL",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (dernier : 2023).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/GRL/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "GUM",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (dernier : 2022).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/GUM/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "HMD",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/HMD/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "HTI",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=332&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "IMN",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (dernier : 2023).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/IMN/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "IOT",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/IOT/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "IRN",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=364&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "JEY",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/JEY/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "KAS",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/KAS/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "KIR",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "KNA",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "KOS",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/KOS/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "LAO",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=418&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "LBY",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) après 2019.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=434&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "LCA",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "LIE",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "MAC",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "MAF",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (dernier : 2021).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/MAF/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "MCO",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "MHL",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "MNG",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=496&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "MNP",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (dernier : 2022).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/MNP/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "MSR",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/MSR/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "NCL",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "NFK",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/NFK/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "NIU",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/NIU/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "NPL",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) après 2022.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=524&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "NRU",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "PCN",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/PCN/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "PLW",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "PRI",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "PRK",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (aucun depuis 2019).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/PRK/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "PSE",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "PYF",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "RUS",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) après 2021.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=643&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SDN",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=729&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SGS",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/SGS/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SHN",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/SHN/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SLB",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=90&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SLE",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=694&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SMR",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (dernier : 2023).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/SMR/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SOL",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/SOL/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SOM",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=706&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SPM",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/SPM/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SSD",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (aucun depuis 2019).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/SSD/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SWZ",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=748&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SXM",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "SYR",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (dernier : 2022).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/SYR/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "TCA",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "TCD",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=148&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "TJK",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=762&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "TKM",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=795&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "TLS",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=626&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "TON",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "TUV",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "TWN",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/TWN/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "VAT",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/VAT/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "VCT",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "VEN",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=862&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "VGB",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (aucun depuis 2019).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/VGB/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "VIR",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (dernier : 2022).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/VIR/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "VNM",
+      "reason": "trade-too-old",
+      "sentence": "Derniers chiffres du commerce publiés par l'ONU (UN Comtrade) : 2023. Nous n'affichons que des chiffres de 2024 ou plus.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=704&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "VUT",
+      "reason": "trade-not-reported",
+      "sentence": "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) de 2019 à 2026.",
+      "source": "UN Comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=548&period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "WLF",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a publié aucun chiffre pour ce pays depuis 2019.",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/WLF/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "WSM",
+      "reason": "no-vdem",
+      "sentence": "V-Dem ne classe pas ce pays dans son rapport sur 2025.",
+      "source": "V-Dem",
+      "queryUrl": "https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf",
+      "yearChecked": 2025,
+      "checkedAt": "2027-01-02"
+    },
+    {
+      "iso3": "YEM",
+      "reason": "no-worldbank",
+      "sentence": "La Banque mondiale n'a pas de chiffres de 2024 ou plus pour ce pays : PIB (aucun depuis 2019).",
+      "source": "Banque mondiale",
+      "queryUrl": "https://api.worldbank.org/v2/country/YEM/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "yearChecked": 2024,
+      "checkedAt": "2027-01-02"
+    }
   ]
 }

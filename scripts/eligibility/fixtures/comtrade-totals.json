@@ -1,0 +1,820 @@
+{
+  "retrievedAt": "2027-01-02",
+  "years": {
+    "2019": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2019&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "response": {
+        "count": 16,
+        "data": [
+          {
+            "period": "2019",
+            "reporterCode": 124,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 453651555186.53
+          },
+          {
+            "period": "2019",
+            "reporterCode": 124,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 445513105927.581
+          },
+          {
+            "period": "2019",
+            "reporterCode": 192,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 9901427082.19
+          },
+          {
+            "period": "2019",
+            "reporterCode": 192,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 2062468878.17
+          },
+          {
+            "period": "2019",
+            "reporterCode": 251,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 643208112669.297
+          },
+          {
+            "period": "2019",
+            "reporterCode": 251,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 556364114008.325
+          },
+          {
+            "period": "2019",
+            "reporterCode": 276,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1239895409104.581
+          },
+          {
+            "period": "2019",
+            "reporterCode": 276,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1493267430847.512
+          },
+          {
+            "period": "2019",
+            "reporterCode": 643,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 247161342900.21
+          },
+          {
+            "period": "2019",
+            "reporterCode": 643,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 426720332660.17
+          },
+          {
+            "period": "2019",
+            "reporterCode": 704,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 253442015854.49
+          },
+          {
+            "period": "2019",
+            "reporterCode": 704,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 264610322649.83
+          },
+          {
+            "period": "2019",
+            "reporterCode": 757,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 276388086970.536
+          },
+          {
+            "period": "2019",
+            "reporterCode": 757,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 313685932750.639
+          },
+          {
+            "period": "2019",
+            "reporterCode": 842,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 2567492197103
+          },
+          {
+            "period": "2019",
+            "reporterCode": 842,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1644276220783
+          }
+        ]
+      }
+    },
+    "2020": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2020&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "response": {
+        "count": 16,
+        "data": [
+          {
+            "period": "2020",
+            "reporterCode": 124,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 405204923044.594
+          },
+          {
+            "period": "2020",
+            "reporterCode": 124,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 388173370601.212
+          },
+          {
+            "period": "2020",
+            "reporterCode": 192,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 7230346246.01
+          },
+          {
+            "period": "2020",
+            "reporterCode": 192,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1702811945.14
+          },
+          {
+            "period": "2020",
+            "reporterCode": 251,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 584473104915.354
+          },
+          {
+            "period": "2020",
+            "reporterCode": 251,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 489904375771.441
+          },
+          {
+            "period": "2020",
+            "reporterCode": 276,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1173167331768.128
+          },
+          {
+            "period": "2020",
+            "reporterCode": 276,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1385852259832.315
+          },
+          {
+            "period": "2020",
+            "reporterCode": 643,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 231664185422.99
+          },
+          {
+            "period": "2020",
+            "reporterCode": 643,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 337103969643.061
+          },
+          {
+            "period": "2020",
+            "reporterCode": 704,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 261309451920.758
+          },
+          {
+            "period": "2020",
+            "reporterCode": 704,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 281441457236.895
+          },
+          {
+            "period": "2020",
+            "reporterCode": 757,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 290402110277.216
+          },
+          {
+            "period": "2020",
+            "reporterCode": 757,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 318580420583.977
+          },
+          {
+            "period": "2020",
+            "reporterCode": 842,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 2405381557667
+          },
+          {
+            "period": "2020",
+            "reporterCode": 842,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1430253623489
+          }
+        ]
+      }
+    },
+    "2021": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2021&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "response": {
+        "count": 16,
+        "data": [
+          {
+            "period": "2021",
+            "reporterCode": 124,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 491691971781.561
+          },
+          {
+            "period": "2021",
+            "reporterCode": 124,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 501623466672.538
+          },
+          {
+            "period": "2021",
+            "reporterCode": 192,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 8431206697.96
+          },
+          {
+            "period": "2021",
+            "reporterCode": 192,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1966039995.32
+          },
+          {
+            "period": "2021",
+            "reporterCode": 251,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 724478501548.476
+          },
+          {
+            "period": "2021",
+            "reporterCode": 251,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 585177396978.298
+          },
+          {
+            "period": "2021",
+            "reporterCode": 276,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1424674986141.296
+          },
+          {
+            "period": "2021",
+            "reporterCode": 276,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1635599573787.609
+          },
+          {
+            "period": "2021",
+            "reporterCode": 643,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 293497128020.043
+          },
+          {
+            "period": "2021",
+            "reporterCode": 643,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 492313790696.653
+          },
+          {
+            "period": "2021",
+            "reporterCode": 704,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 330752261349.424
+          },
+          {
+            "period": "2021",
+            "reporterCode": 704,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 335792597810
+          },
+          {
+            "period": "2021",
+            "reporterCode": 757,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 323356086951.794
+          },
+          {
+            "period": "2021",
+            "reporterCode": 757,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 379770927042.891
+          },
+          {
+            "period": "2021",
+            "reporterCode": 842,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 2932976075226
+          },
+          {
+            "period": "2021",
+            "reporterCode": 842,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1753136708106
+          }
+        ]
+      }
+    },
+    "2022": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2022&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "response": {
+        "count": 14,
+        "data": [
+          {
+            "period": "2022",
+            "reporterCode": 124,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 571773402336.481
+          },
+          {
+            "period": "2022",
+            "reporterCode": 124,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 599941807666.279
+          },
+          {
+            "period": "2022",
+            "reporterCode": 192,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 9833119746.1
+          },
+          {
+            "period": "2022",
+            "reporterCode": 192,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 2170008997.95
+          },
+          {
+            "period": "2022",
+            "reporterCode": 251,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 839860609993.965
+          },
+          {
+            "period": "2022",
+            "reporterCode": 251,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 632759243092.236
+          },
+          {
+            "period": "2022",
+            "reporterCode": 276,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1598522313901.285
+          },
+          {
+            "period": "2022",
+            "reporterCode": 276,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1695806689768.824
+          },
+          {
+            "period": "2022",
+            "reporterCode": 704,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 358788312545.154
+          },
+          {
+            "period": "2022",
+            "reporterCode": 704,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 370909157438.999
+          },
+          {
+            "period": "2022",
+            "reporterCode": 757,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 356235312307.771
+          },
+          {
+            "period": "2022",
+            "reporterCode": 757,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 400057174592.488
+          },
+          {
+            "period": "2022",
+            "reporterCode": 842,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 3372902165775
+          },
+          {
+            "period": "2022",
+            "reporterCode": 842,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 2062089832731
+          }
+        ]
+      }
+    },
+    "2023": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2023&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "response": {
+        "count": 12,
+        "data": [
+          {
+            "period": "2023",
+            "reporterCode": 124,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 558529223348.125
+          },
+          {
+            "period": "2023",
+            "reporterCode": 124,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 567344538003.471
+          },
+          {
+            "period": "2023",
+            "reporterCode": 251,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 803968336404.732
+          },
+          {
+            "period": "2023",
+            "reporterCode": 251,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 660448721960.556
+          },
+          {
+            "period": "2023",
+            "reporterCode": 276,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1486210293966.102
+          },
+          {
+            "period": "2023",
+            "reporterCode": 276,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1711347832972.371
+          },
+          {
+            "period": "2023",
+            "reporterCode": 704,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 325443689199
+          },
+          {
+            "period": "2023",
+            "reporterCode": 704,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 353077513296.001
+          },
+          {
+            "period": "2023",
+            "reporterCode": 757,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 365372487609.004
+          },
+          {
+            "period": "2023",
+            "reporterCode": 757,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 419922543423.509
+          },
+          {
+            "period": "2023",
+            "reporterCode": 842,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 3168471121076
+          },
+          {
+            "period": "2023",
+            "reporterCode": 842,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 2018542583771
+          }
+        ]
+      }
+    },
+    "2024": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "response": {
+        "count": 10,
+        "data": [
+          {
+            "period": "2024",
+            "reporterCode": 124,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 559984823566.62
+          },
+          {
+            "period": "2024",
+            "reporterCode": 124,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 569285839778.316
+          },
+          {
+            "period": "2024",
+            "reporterCode": 251,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 762044581837.767
+          },
+          {
+            "period": "2024",
+            "reporterCode": 251,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 645958957524.044
+          },
+          {
+            "period": "2024",
+            "reporterCode": 276,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1433364222068.972
+          },
+          {
+            "period": "2024",
+            "reporterCode": 276,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1684875473415.448
+          },
+          {
+            "period": "2024",
+            "reporterCode": 757,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 366907753242.044
+          },
+          {
+            "period": "2024",
+            "reporterCode": 757,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 441482971093.794
+          },
+          {
+            "period": "2024",
+            "reporterCode": 842,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 3356812501330
+          },
+          {
+            "period": "2024",
+            "reporterCode": 842,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 2063802611123
+          }
+        ]
+      }
+    },
+    "2025": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "response": {
+        "count": 10,
+        "data": [
+          {
+            "period": "2025",
+            "reporterCode": 124,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 564204282399.693
+          },
+          {
+            "period": "2025",
+            "reporterCode": 124,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 555462267704.95
+          },
+          {
+            "period": "2025",
+            "reporterCode": 251,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 799156647799.82
+          },
+          {
+            "period": "2025",
+            "reporterCode": 251,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 689169581790.518
+          },
+          {
+            "period": "2025",
+            "reporterCode": 276,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1549668892335.318
+          },
+          {
+            "period": "2025",
+            "reporterCode": 276,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 1773844706381.987
+          },
+          {
+            "period": "2025",
+            "reporterCode": 757,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 508727615985.975
+          },
+          {
+            "period": "2025",
+            "reporterCode": 757,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 553517336652.113
+          },
+          {
+            "period": "2025",
+            "reporterCode": 842,
+            "flowCode": "M",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 3504272131456
+          },
+          {
+            "period": "2025",
+            "reporterCode": 842,
+            "flowCode": "X",
+            "partnerCode": 0,
+            "cmdCode": "TOTAL",
+            "primaryValue": 2177127769561
+          }
+        ]
+      }
+    },
+    "2026": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2026&cmdCode=TOTAL&flowCode=X,M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "response": {
+        "count": 0,
+        "data": []
+      }
+    }
+  }
+}

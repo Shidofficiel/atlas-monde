@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { countryProfile } from "../src/schema/profile.ts";
+import { eligibilityErrors } from "./eligibility/check.ts";
 import { checkCrossCheck } from "./validate/cross-check.ts";
 import { checkAbsence, checkFact, collectFacts } from "./validate/facts.ts";
 import { issueMessages } from "./validate/issues.ts";
@@ -30,7 +31,10 @@ export function validateAll(root: string): string[] {
   const registry = loadRegistry(root);
   const dir = join(root, "public/data/countries");
   const files = profileFiles(dir);
-  const errors = files.flatMap((file) => validateFile(dir, file, registry));
+  const errors = [
+    ...eligibilityErrors(root),
+    ...files.flatMap((file) => validateFile(dir, file, registry)),
+  ];
   console.log(
     `validate : ${files.length} fiche(s), ${registry.sourceIds.size} source(s)`,
   );
