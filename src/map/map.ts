@@ -163,12 +163,9 @@ export function createMap(
       ...(options.obstacles?.() ?? []),
       controls.getBoundingClientRect(),
     ]);
-    framedView = fitTransform(
-      flowFramePoints(model, anchors),
-      viewport,
-      insets,
+    framedView = zoom.moveTo(
+      fitTransform(flowFramePoints(model, anchors), viewport, insets),
     );
-    zoom.moveTo(framedView);
   }
 
   /** Un changement de taille recadre la vue, sauf si l'utilisateur l'a déplacée depuis. */

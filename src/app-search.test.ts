@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type AppOptions, mountApp } from "./app.ts";
 import { parseCountries } from "./geo/countries.ts";
+import { trackHashListeners } from "./testing.ts";
 
 const countries = parseCountries(
   JSON.parse(readFileSync(resolve("public/geo/world-50m.topo.json"), "utf8")),
@@ -40,8 +41,15 @@ function goTo(hash: string): void {
   window.dispatchEvent(new Event("hashchange"));
 }
 
-beforeEach(() => history.replaceState(null, "", "/"));
-afterEach(() => history.replaceState(null, "", "/"));
+let forgetHashListeners = (): void => {};
+beforeEach(() => {
+  history.replaceState(null, "", "/");
+  forgetHashListeners = trackHashListeners();
+});
+afterEach(() => {
+  forgetHashListeners();
+  history.replaceState(null, "", "/");
+});
 
 describe("recherche", () => {
   it("la barre du haut contient le champ de recherche", () => {
@@ -57,14 +65,16 @@ describe("recherche", () => {
     expect(location.hash).toBe("#FRA");
   });
 
-  it("choisir l'Allemagne (sans fiche) affiche le même message qu'un clic, sans fiche ni hash", () => {
+  it("choisir l'Allemagne (sans fiche) affiche le même message qu'un clic, sans fiche ni hash", async () => {
     const load = pendingLoad();
     const root = mount(load);
     search(root, "allemagne");
     expect(load).not.toHaveBeenCalled();
     expect(cardIsOpen(root)).toBe(false);
-    expect(root.querySelector(".toast")?.textContent).toBe(
-      "Pas encore de données pour Allemagne",
+    await vi.waitFor(() =>
+      expect(root.querySelector(".toast")?.textContent).toBe(
+        "Pas encore de données pour Allemagne",
+      ),
     );
     expect(location.hash).toBe("");
   });
@@ -97,13 +107,34 @@ describe("lien direct", () => {
     },
   );
 
-  it("#DEU (sans fiche) affiche le message au lieu d'une fiche", () => {
+  it("#DEU (sans fiche) affiche le message au lieu d'une fiche", async () => {
     history.replaceState(null, "", "/#DEU");
     const root = mount();
     expect(cardIsOpen(root)).toBe(false);
-    expect(root.querySelector(".toast")?.textContent).toBe(
-      "Pas encore de données pour Allemagne",
+    await vi.waitFor(() =>
+      expect(root.querySelector(".toast")?.textContent).toBe(
+        "Pas encore de données pour Allemagne",
+      ),
     );
+  });
+
+  it("#DEU au chargement : le hash est vidé, puisqu'aucune fiche n'est ouverte", () => {
+    history.replaceState(null, "", "/#DEU");
+    mount();
+    expect(location.hash).toBe("");
+  });
+
+  it("#DEU collé pendant qu'une fiche est ouverte : le hash redit la fiche ouverte, sans nouvelle entrée", () => {
+    const root = mount();
+    goTo("#FRA");
+    const length = history.length;
+    goTo("#DEU");
+    expect(cardIsOpen(root)).toBe(true);
+    expect(root.querySelector('[role="status"]')?.textContent).toBe(
+      "Fiche ouverte : France",
+    );
+    expect(location.hash).toBe("#FRA");
+    expect(history.length).toBe(length);
   });
 
   it("le hash suit la sélection : clic sur un pays, puis fermeture", () => {

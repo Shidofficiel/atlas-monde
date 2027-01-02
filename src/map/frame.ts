@@ -29,8 +29,9 @@ const NO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
 
 /**
  * La part de l'écran que cachent les objets posés sur la carte. Chacun est rangé
- * du côté dont il est le plus proche, sauf les objets larges (barre du haut,
- * panneau du téléphone) qui occupent le haut ou le bas.
+ * du côté où il cache le moins de carte : la barre du haut en haut, la fiche sur son côté,
+ * une légende de coin sur la plus petite de ses deux bandes. Les objets larges (barre du haut,
+ * panneau du téléphone) n'occupent que le haut ou le bas.
  */
 export function insetsFromObstacles(
   viewport: Viewport,
@@ -38,26 +39,20 @@ export function insetsFromObstacles(
 ): Insets {
   const insets = { ...NO_INSETS };
   for (const rect of obstacles) {
-    const distances = {
-      left: rect.left,
-      right: viewport.width - rect.right,
-      top: rect.top,
-      bottom: viewport.height - rect.bottom,
+    const covered = {
+      left: rect.right,
+      right: viewport.width - rect.left,
+      top: rect.bottom,
+      bottom: viewport.height - rect.top,
     };
     const isWide = rect.right - rect.left >= FULL_WIDTH_SHARE * viewport.width;
     const sides: (keyof Insets)[] = isWide
       ? ["top", "bottom"]
       : ["left", "right", "top", "bottom"];
     const side = sides.reduce((best, next) =>
-      distances[next] < distances[best] ? next : best,
+      covered[next] < covered[best] ? next : best,
     );
-    const covered = {
-      left: rect.right,
-      right: viewport.width - rect.left,
-      top: rect.bottom,
-      bottom: viewport.height - rect.top,
-    }[side];
-    insets[side] = Math.max(insets[side], covered);
+    insets[side] = Math.max(insets[side], covered[side]);
   }
   return insets;
 }

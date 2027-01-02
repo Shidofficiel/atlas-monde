@@ -35,6 +35,17 @@ describe("writeHash", () => {
     expect(history.length).toBe(length);
   });
 
+  it("avec replace, corrige l'entrée courante sans en ajouter", () => {
+    writeHash("FRA");
+    const length = history.length;
+    writeHash("JPN", { replace: true });
+    expect(location.hash).toBe("#JPN");
+    expect(history.length).toBe(length);
+    writeHash(null, { replace: true });
+    expect(location.hash).toBe("");
+    expect(history.length).toBe(length);
+  });
+
   it("laisse un hash invalide tranquille quand rien n'est à fermer", () => {
     history.replaceState(null, "", "/#pas-valide");
     writeHash(null);

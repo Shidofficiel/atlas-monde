@@ -61,6 +61,19 @@ describe("insetsFromObstacles", () => {
     expect(phoneInsets()).toEqual({ top: 64, right: 0, bottom: 380, left: 60 });
   });
 
+  it("range la légende du coin bas gauche sur sa plus petite bande, en bas", () => {
+    const legend = rect(16, 560, 300, 784);
+    expect(insetsFromObstacles(DESKTOP, [legend]).bottom).toBe(240);
+    expect(insetsFromObstacles(DESKTOP, [legend]).left).toBe(0);
+  });
+
+  it("range la légende du coin haut droit du téléphone sur sa plus petite bande", () => {
+    const legend = rect(190, 72, 374, 190);
+    const insets = insetsFromObstacles(PHONE, [TOPBAR(PHONE), legend]);
+    expect(insets.top).toBe(190);
+    expect(insets.right).toBe(0);
+  });
+
   it("garde le plus grand recouvrement quand plusieurs objets sont du même côté", () => {
     const bordersLine = rect(400, 760, 880, 784);
     const insets = insetsFromObstacles(DESKTOP, [DESKTOP_CARD, bordersLine]);

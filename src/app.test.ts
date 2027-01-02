@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mountApp } from "./app.ts";
 import type { CardOptions } from "./card/card.ts";
 import { parseCountries } from "./geo/countries.ts";
 import { countryProfile } from "./schema/profile.ts";
-import { fakeProfile } from "./testing.ts";
+import { fakeProfile, trackHashListeners } from "./testing.ts";
 
 const realProfile = (iso3: string) =>
   countryProfile.parse(
@@ -15,6 +15,12 @@ const realProfile = (iso3: string) =>
 const countries = parseCountries(
   JSON.parse(readFileSync(resolve("public/geo/world-50m.topo.json"), "utf8")),
 );
+
+let forgetHashListeners = (): void => {};
+beforeEach(() => {
+  forgetHashListeners = trackHashListeners();
+});
+afterEach(() => forgetHashListeners());
 
 function mount(
   withCountries = false,
@@ -174,7 +180,7 @@ describe("mountApp", () => {
   describe("pays sans fiche", () => {
     const coverage = new Set(["FRA"]);
 
-    it("un clic sur l'Allemagne ne charge rien et affiche un message court", () => {
+    it("un clic sur l'Allemagne ne charge rien et affiche un message court", async () => {
       const load = vi.fn<NonNullable<CardOptions["load"]>>();
       const root = mount(true, load, coverage);
       root
@@ -184,8 +190,10 @@ describe("mountApp", () => {
       expect(root.querySelector("aside.card")?.hasAttribute("hidden")).toBe(
         true,
       );
-      expect(root.querySelector(".toast")?.textContent).toBe(
-        "Pas encore de données pour Allemagne",
+      await vi.waitFor(() =>
+        expect(root.querySelector(".toast")?.textContent).toBe(
+          "Pas encore de données pour Allemagne",
+        ),
       );
     });
 
@@ -240,6 +248,26 @@ describe("mountApp", () => {
       expect(root.querySelector<HTMLElement>(".flows-legend")?.hidden).toBe(
         false,
       );
+    });
+
+    it("le zoom vers les flèches compte la légende comme un obstacle, déjà montrée", async () => {
+      const root = mount(true, () => Promise.resolve(realProfile("FRA")));
+      const flowsLegend = root.querySelector<HTMLElement>(".flows-legend");
+      const legendWasShown: boolean[] = [];
+      const measure = vi
+        .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+        .mockImplementation(function (this: HTMLElement) {
+          if (this.classList.contains("legend")) {
+            legendWasShown.push(flowsLegend?.hidden === false);
+          }
+          return new DOMRect();
+        });
+      root
+        .querySelector('path[data-iso3="FRA"]')
+        ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      await vi.waitFor(() => expect(legendWasShown).not.toHaveLength(0));
+      measure.mockRestore();
+      expect(legendWasShown).toEqual([true]);
     });
 
     it("la bascule Achats dessine les fournisseurs déclarés", async () => {

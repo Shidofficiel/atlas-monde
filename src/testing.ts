@@ -1,4 +1,5 @@
 // Aides de test : fiche manifestement fictive, jamais importée par le front.
+import { vi } from "vitest";
 import { validProfile, withPath } from "./schema/fixtures.ts";
 import { type CountryProfile, countryProfile } from "./schema/profile.ts";
 
@@ -24,4 +25,18 @@ export function visibleText(node: Element | null): string {
   const copy = node.cloneNode(true) as Element;
   for (const bubble of copy.querySelectorAll(".term-bubble")) bubble.remove();
   return copy.textContent ?? "";
+}
+
+/**
+ * Les applications montées par un test ne sont jamais démontées et écoutent toutes `hashchange`
+ * sur la même fenêtre. À appeler avant de monter : renvoie la fonction qui retire ces écouteurs.
+ */
+export function trackHashListeners(): () => void {
+  const spy = vi.spyOn(window, "addEventListener");
+  return () => {
+    for (const [type, listener] of spy.mock.calls) {
+      if (type === "hashchange") window.removeEventListener(type, listener);
+    }
+    spy.mockRestore();
+  };
 }

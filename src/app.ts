@@ -119,7 +119,7 @@ export function mountApp(
     onUnavailable: notifyUnavailable,
     // Le zoom vers un pays garde ses flèches hors de ces zones.
     obstacles: () =>
-      [topbar, card.element, bordersLine]
+      [topbar, card.element, legend, bordersLine]
         .filter((element) => !element.hidden)
         .map((element) => element.getBoundingClientRect()),
     extraControls: [createMotionToggle()],
@@ -155,19 +155,29 @@ export function mountApp(
         return;
       }
     }
+    // La légende d'abord : le zoom que lance `setFlows` mesure sa taille.
+    flowsLegend.update(flows);
     map.setFlows(flows, highlight);
     cardContent.setFlows(flows);
     flowToggle.update(flows?.flow ?? null);
-    flowsLegend.update(flows);
   };
   render(store.get());
   store.subscribe(render);
   store.subscribe(({ selected }) => writeHash(selected));
-  watchHash((iso3) => {
+  /** Un lien (collé, retour arrière) : on ouvre ce pays, ou on ferme la fiche si le lien est vide. */
+  const followLink = (iso3: string | null): void => {
     if (iso3 === store.get().selected) return;
-    if (iso3 === null) store.set({ selected: null });
-    else openCountry(iso3);
-  });
+    if (iso3 === null) {
+      store.set({ selected: null });
+      return;
+    }
+    openCountry(iso3);
+    // Un pays sans fiche est refusé : l'adresse redit alors ce qui est vraiment ouvert.
+    if (store.get().selected !== iso3) {
+      writeHash(store.get().selected, { replace: true });
+    }
+  };
+  watchHash(followLink);
   const linked = parseHash(location.hash);
-  if (linked !== null) openCountry(linked);
+  if (linked !== null) followLink(linked);
 }

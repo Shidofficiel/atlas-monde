@@ -49,6 +49,14 @@ function showWorldAt(width: number, height: number): void {
   }
 }
 
+/** Le zoom du calque : [déplacement x, déplacement y, échelle]. */
+function layerView(): number[] {
+  const numbers = layer
+    .getAttribute("transform")
+    ?.match(/-?[\d.]+(?:e-?\d+)?/g);
+  return (numbers ?? []).map(Number);
+}
+
 /** Où un point de la carte tombe à l'écran, d'après la transformation du calque. */
 function screenPosition([x, y]: readonly [number, number]): [number, number] {
   const match = /translate\(([-\d.e]+),([-\d.e]+)\) scale\(([\d.e]+)\)/.exec(
@@ -143,6 +151,32 @@ describe("cadrage de la vue sur les flèches", () => {
     map.setFlows(null, null);
     expect(layer.getAttribute("transform")).toBe(framed);
   });
+});
+
+describe("cadrage et limites du zoom", () => {
+  const WITH_PROFILE = [
+    "BRA",
+    "CHE",
+    "CHN",
+    "FRA",
+    "IND",
+    "JPN",
+    "MAR",
+    "SAU",
+    "USA",
+    "ZAF",
+  ];
+
+  it.each(WITH_PROFILE)(
+    "%s : la vue cadrée est déjà dans les limites, le geste suivant ne la fait pas sauter",
+    (iso3) => {
+      map.select(iso3);
+      map.setFlows(model(iso3), null);
+      const framed = layerView();
+      map.zoomBy(1);
+      expect(layerView()).toEqual(framed.map((value) => expect.closeTo(value)));
+    },
+  );
 });
 
 describe("changement de taille de la fenêtre", () => {

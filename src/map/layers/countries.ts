@@ -28,33 +28,39 @@ export function createCountriesLayer(
   const glows = new Map<string, SVGPathElement>();
   /** Tout ce que cette couche dessine : d'autres couches (noms, flèches) se posent au-dessus. */
   const group = svgEl("g", { class: "countries" });
+  // Trois sous-groupes, du dessous au dessus : les pays sans fiche, ceux avec fiche, leurs halos.
+  // L'ordre de dessin ne dépend que de la couverture, jamais de l'historique des changements.
+  const withoutProfileLayer = svgEl("g");
+  const withProfileLayer = svgEl("g");
   const glowLayer = svgEl("g", {
     class: "country-glows",
     "aria-hidden": "true",
   });
+  group.append(withoutProfileLayer, withProfileLayer, glowLayer);
   let coverage: Coverage = null;
   let highlighted: string | undefined;
 
   const hasProfile = (iso3: string): boolean =>
     coverage === null || coverage.has(iso3);
 
+  /** Les pays avec fiche passent au-dessus de leurs voisins, et reçoivent un halo. */
   function applyCoverage(next: Coverage): void {
     coverage = next;
+    glows.clear();
+    const withProfile: SVGPathElement[] = [];
+    const withoutProfile: SVGPathElement[] = [];
     for (const [iso3, shape] of shapes) {
       setAvailability(shape, names.get(iso3) ?? iso3, next?.has(iso3) ?? null);
+      if (next?.has(iso3)) {
+        withProfile.push(shape);
+        glows.set(iso3, glowShape(shape));
+      } else {
+        withoutProfile.push(shape);
+      }
     }
-    showGlows();
-  }
-
-  /** Les pays avec fiche passent au-dessus de leurs voisins, et reçoivent un halo. */
-  function showGlows(): void {
-    glows.clear();
-    const covered = [...shapes].filter(([iso3]) => coverage?.has(iso3));
-    for (const [iso3, shape] of covered) {
-      glows.set(iso3, glowShape(shape));
-    }
+    withoutProfileLayer.replaceChildren(...withoutProfile);
+    withProfileLayer.replaceChildren(...withProfile);
     glowLayer.replaceChildren(...glows.values());
-    group.append(...covered.map(([, shape]) => shape), glowLayer);
   }
 
   function highlight(selected: string | null): void {
@@ -74,7 +80,7 @@ export function createCountriesLayer(
 
   return {
     mount(parent) {
-      group.append(...shapes.values(), glowLayer);
+      withoutProfileLayer.append(...shapes.values());
       parent.append(group);
       listenToCountries(group, {
         ...handlers,

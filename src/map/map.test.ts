@@ -29,6 +29,12 @@ function pathOf(host: HTMLElement, iso3: string): SVGPathElement {
   return el;
 }
 
+/** Les pays dans l'ordre où ils sont dessinés (le dernier est au-dessus). */
+const drawOrder = (host: HTMLElement): (string | null)[] =>
+  [...host.querySelectorAll("path[data-iso3]")].map((shape) =>
+    shape.getAttribute("data-iso3"),
+  );
+
 describe("createMap", () => {
   let ctx: ReturnType<typeof setup>;
   beforeEach(() => {
@@ -182,6 +188,16 @@ describe("couverture des fiches", () => {
     expect(glows[0]?.getAttribute("d")).toBe(
       pathOf(ctx.host, "FRA").getAttribute("d"),
     );
+  });
+
+  it("l'ordre de dessin ne dépend que de la couverture, pas des changements passés", () => {
+    ctx.map.setCoverage(new Set(["FRA", "DEU"]));
+    ctx.map.setCoverage(new Set(["FRA"]));
+    const fresh = setup();
+    fresh.map.setCoverage(new Set(["FRA"]));
+    const order = drawOrder(ctx.host);
+    expect(order).toEqual(drawOrder(fresh.host));
+    expect(order.at(-1)).toBe("FRA");
   });
 
   it("une couverture inconnue (null) rend tous les pays cliquables", () => {
