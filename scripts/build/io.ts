@@ -3,6 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CountryProfile } from "../../src/schema/profile.ts";
+import type { EligibilityFile } from "../eligibility/schema.ts";
 import { comtradeSnapshot } from "../fetch/comtrade-snapshot.ts";
 import { imfSnapshot } from "../fetch/imf.ts";
 import { owidSnapshot } from "../fetch/owid.ts";
@@ -72,11 +73,15 @@ export function loadRaw(
   };
 }
 
-/** Writes one fiche per country and the index, sorted by ISO3. */
+/**
+ * Writes one fiche per country and the index, sorted by ISO3. The index also lists the countries
+ * checked and withheld, each with its sourced reason (data/eligibility.json).
+ */
 export function writeProfiles(
   root: string,
   profiles: readonly CountryProfile[],
   asOf: string,
+  withheld: EligibilityFile["withheld"],
 ): void {
   const dir = join(root, PROFILES_DIR);
   mkdirSync(dir, { recursive: true });
@@ -86,6 +91,9 @@ export function writeProfiles(
     generatedAt: asOf,
     countries: profiles
       .map((p) => ({ iso3: p.iso3, nameFr: p.nameFr }))
+      .sort((a, b) => a.iso3.localeCompare(b.iso3)),
+    withheld: Object.entries(withheld)
+      .map(([iso3, entry]) => ({ iso3, ...entry }))
       .sort((a, b) => a.iso3.localeCompare(b.iso3)),
   };
   writeFileSync(join(dir, "index.json"), serialize(index));

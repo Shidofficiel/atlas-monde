@@ -15,6 +15,7 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 - `mise run test -- <pattern>`: run a single test
 - `node scripts/fetch/comtrade.ts [--only ISO3[,ISO3]] [--resume]`: Comtrade seul, par lots (environ 1,5 appel par pays, 5 s d'écart). Après une coupure, `--resume` reprend les pays déjà prêts (`data/raw/.staging/`)
 - `mise run data:build`: rebuild `public/data/countries` from `data/raw` (offline). `mise run data:refresh`: download fresh snapshots (network, slow: Comtrade rate limits) then rebuild
+- `mise run eligibility`: décide quels pays de la carte peuvent avoir une fiche et pourquoi les autres non (réseau, 13 appels, environ 1 min) ; écrit `data/eligibility.json`, relu par `validate`, le build et le refresh Comtrade
 - `mise run data:vdem`: relit le tableau des régimes dans le PDF V-Dem figé par SHA-256 (`data/ref/vdem-report.json`, réseau, exige `pdftotext`), écrit `data/raw/vdem/` puis reconstruit les fiches
 - `mise run check-links`: dead-link check of every link (network, slow at scale: weekly audit). `mise run check-links:changed`: only the links added or changed against `origin/main` (part of `ci`; `node scripts/check-links.ts --changed-since <ref>`). `mise run audit`: weekly audit locally (stale fiches, dead links)
 - `mise run budget`: gzip size of the production build against the budget of `DESIGN.md` section 11 (part of `ci`)
@@ -26,7 +27,7 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 
 - `src/`: front (état, coque et lien direct `src/app/`, carte et ses couches `src/map/`, flèches `src/flows/`, fiche `src/card/`, textes simples `src/text/`, pages Méthodologie et Crédits, schémas Zod). `src/main.ts` est le point d'entrée ; `vite.config.ts` fixe `base: /atlas-monde/` (Pages) et les 3 pages HTML.
 - `e2e/`: test Playwright. `.github/workflows/pages.yml`: déploiement Pages au push sur `main`.
-- `scripts/`: pipeline de données (fetch, build, validate) et contrôle des liens (`scripts/check-links.ts`, étapes dans `scripts/links/`), exécutés avec `node scripts/x.ts`. `scripts/countries.ts` lit le registre `data/countries.json` (la seule liste des pays : une ligne de plus pour ajouter un pays). `scripts/validate.ts` s'appuie sur `scripts/validate/`. `scripts/build-profiles.ts` orchestre, les étapes sont dans `scripts/build/`.
+- `scripts/`: pipeline de données (fetch, build, validate) et contrôle des liens (`scripts/check-links.ts`, étapes dans `scripts/links/`), exécutés avec `node scripts/x.ts`. `scripts/countries.ts` lit le registre `data/countries.json` (la seule liste des pays : une ligne de plus pour ajouter un pays). `scripts/eligibility.ts` (et `scripts/eligibility/`) décide de l'éligibilité. `scripts/validate.ts` s'appuie sur `scripts/validate/`. `scripts/build-profiles.ts` orchestre, les étapes sont dans `scripts/build/`.
 - `data/`: registre des sources, snapshots bruts, `build-report.json` (valeurs mesurées mais non publiées, écrit par le build). `public/`: géodonnées et fiches JSON générées (format versionné par `schemaVersion`).
 - `DESIGN.md`: langage visuel (palette, jetons, composants, budget), référence pour toute modification de l'interface.
 - `docs/plans/`: plans. `docs/decisions.md`: décisions non évidentes.

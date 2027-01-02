@@ -72,11 +72,15 @@ async function findTotals(
   const missing = reporters.filter((r) => !found.has(r.iso3));
   if (missing.length > 0) {
     throw new Error(
-      `No Comtrade data for ${missing.map((r) => r.iso3).join(", ")} between ${thisYear - MAX_LAG_YEARS} and ${thisYear - 1}`,
+      `No Comtrade data for ${missing.map((r) => r.iso3).join(", ")} between ${thisYear - MAX_LAG_YEARS} and ${thisYear - 1}. ${WITHHELD_ADVICE}`,
     );
   }
   return reporters.flatMap((r) => found.get(r.iso3) ?? []);
 }
+
+/** The refresh stops at the first country it cannot build: this tells what to do about it. */
+const WITHHELD_ADVICE =
+  'Move the country to "withheld" in data/countries.json (see mise run eligibility), then run again with --resume.';
 
 const ownRows = (rows: ComtradeRow[], code: number): ComtradeRow[] =>
   rows.filter((r) => r.reporterCode === code);
@@ -119,6 +123,21 @@ function buildSnapshot(
   });
 }
 
+/** `buildSnapshot`, with the country named in the error: its figures may not add up. */
+function buildSnapshotOrName(
+  c: Totals,
+  rows: { products: ComtradeRow[]; partners: ComtradeRow[] },
+  o: FetchOptions,
+): ComtradeSnapshot {
+  try {
+    return buildSnapshot(c, rows, o.refs, o.now);
+  } catch (e) {
+    throw new Error(`${c.iso3} : ${(e as Error).message}. ${WITHHELD_ADVICE}`, {
+      cause: e,
+    });
+  }
+}
+
 /**
  * Fetches the trade of every country and calls `onSnapshot` as each one is complete.
  * Throws at the first failure. Nothing is written here.
@@ -155,9 +174,7 @@ export async function fetchTrade(
           flows: FLOWS,
           kind: "partners",
         });
-        await onSnapshot(
-          buildSnapshot(c, { products, partners }, o.refs, o.now),
-        );
+        await onSnapshot(buildSnapshotOrName(c, { products, partners }, o));
       }
     }
   }

@@ -304,6 +304,11 @@ describe("validateAll", () => {
     const root = mkdtempSync(join(tmpdir(), "validate-"));
     roots.push(root);
     cpSync("data", join(root, "data"), { recursive: true });
+    mkdirSync(join(root, "public/geo"), { recursive: true });
+    cpSync(
+      "public/geo/world-50m.topo.json",
+      join(root, "public/geo/world-50m.topo.json"),
+    );
     mkdirSync(join(root, "public/data/countries"), { recursive: true });
     for (const [name, content] of Object.entries(files)) {
       writeFileSync(
@@ -317,6 +322,18 @@ describe("validateAll", () => {
   it("passe sur le dépôt courant", () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     expect(validateAll(".")).toEqual([]);
+  });
+
+  it("signale un pays de la carte absent de data/eligibility.json", () => {
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const root = sandbox({});
+    const path = join(root, "data/eligibility.json");
+    const file = JSON.parse(readFileSync(path, "utf8"));
+    delete file.withheld.RUS;
+    writeFileSync(path, JSON.stringify(file));
+    expect(validateAll(root).join("\n")).toMatch(
+      /RUS : absent de data\/eligibility.json/,
+    );
   });
 
   it("valide chaque fiche et ignore index.json", () => {

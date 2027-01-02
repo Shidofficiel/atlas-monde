@@ -151,6 +151,29 @@ describe("fetchTrade", () => {
     expect(calls.some((u) => u.includes("period=2025"))).toBe(false);
   });
 
+  it("says which country to move to withheld when its figures do not add up", async () => {
+    const { fetch } = await replayBatches();
+    const inflated: typeof fetch = async (url) => {
+      const res = await fetch(url);
+      const q = new URL(url).searchParams;
+      if (q.get("reporterCode") !== "842" || q.has("partnerCode")) return res;
+      const body = (await res.json()) as {
+        data: { partnerCode: number; primaryValue: number }[];
+      };
+      for (const r of body.data) if (r.partnerCode !== 0) r.primaryValue *= 10;
+      return Response.json(body);
+    };
+    await expect(
+      collect(["FRA", "USA"], {
+        fetch: inflated,
+        refs: await refs(),
+        now: NOW,
+      }),
+    ).rejects.toThrow(
+      /USA : .*above the total.*withheld.*data\/countries\.json/s,
+    );
+  });
+
   it("refuses a country without reporter code before any call", async () => {
     const { fetch, calls } = await replayAnyReporter();
     await expect(

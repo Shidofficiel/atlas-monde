@@ -6,13 +6,15 @@ import { join } from "node:path";
 import { z } from "zod";
 import { iso3 } from "../src/schema/primitives.ts";
 
-/** Why a country is evaluated but has no fiche. Fixed codes: the text is a template, never free. */
-const withheldReason = z.enum([
+/**
+ * Why a country is evaluated but has no fiche. Fixed codes: the text is a template, never free.
+ * Missing sector shares alone do not withhold a country (the fiche shows the fact as absent).
+ */
+export const withheldReason = z.enum([
   "trade-not-reported",
   "trade-too-old",
   "no-worldbank",
   "no-vdem",
-  "sectors-too-old",
 ]);
 
 const publishedCountry = z.strictObject({

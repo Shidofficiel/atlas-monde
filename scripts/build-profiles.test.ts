@@ -181,6 +181,50 @@ describe("buildAll", () => {
     });
   });
 
+  describe("éligibilité (data/eligibility.json)", () => {
+    type EligibilityJson = {
+      eligible: string[];
+      withheld: Record<string, unknown>;
+    };
+    const editEligibility = (
+      root: string,
+      edit: (file: EligibilityJson) => void,
+    ) => {
+      const path = join(root, "data/eligibility.json");
+      const file: EligibilityJson = JSON.parse(readFileSync(path, "utf8"));
+      edit(file);
+      writeFileSync(path, JSON.stringify(file));
+    };
+
+    it("un pays publié qui n'est plus éligible fait échouer le build, en nommant data/countries.json", () => {
+      const root = sandbox();
+      editEligibility(root, (file) => {
+        file.eligible = file.eligible.filter((c) => c !== "FRA");
+        file.withheld.FRA = file.withheld.RUS;
+      });
+      const errors = buildAll(root).join("\n");
+      expect(errors).toMatch(/FRA.*withheld.*data\/countries\.json/);
+      expect(existsSync(join(root, "public/data/countries"))).toBe(false);
+    });
+
+    it("l'index liste les pays retenus avec leur raison sourcée, triés", () => {
+      const root = sandbox();
+      expect(buildAll(root)).toEqual([]);
+      const { withheld } = JSON.parse(readAll(root)["index.json"] ?? "");
+      const rus = withheld.find((w: { iso3: string }) => w.iso3 === "RUS");
+      expect(rus).toMatchObject({
+        iso3: "RUS",
+        reason: "trade-not-reported",
+        source: "UN Comtrade",
+        yearChecked: 2024,
+      });
+      expect(rus.queryUrl).toMatch(/^https:\/\/comtradeapi\.un\.org/);
+      const codes = withheld.map((w: { iso3: string }) => w.iso3);
+      expect(codes).toEqual([...codes].sort());
+      expect(codes).not.toContain("FRA");
+    });
+  });
+
   it("l'index liste les 10 pays avec leur nom français", () => {
     const root = sandbox();
     buildAll(root);
