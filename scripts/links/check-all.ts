@@ -46,7 +46,7 @@ export async function checkLinks(
   const results: LinkResult[] = new Array(urls.size);
   const byHost = new Map<string, Entry[]>();
   [...urls].forEach(([url, files], index) => {
-    const host = new URL(url).host;
+    const host = URL.canParse(url) ? new URL(url).host : url;
     byHost.set(host, [...(byHost.get(host) ?? []), { index, url, files }]);
   });
   const limited = limiter(concurrency);

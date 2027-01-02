@@ -129,4 +129,14 @@ describe("checkLinks", () => {
     expect(results.every((r) => r.status === "warn")).toBe(true);
     expect(results.some((r) => r.detail.includes("non testé"))).toBe(false);
   });
+
+  it("une URL mal formée est un avertissement, elle ne fait pas tomber le contrôle", async () => {
+    const { fetchFn } = probe(okResponse);
+    const results = await checkLinks(new Map([["https://", ["F.json"]]]), {
+      fetchFn,
+      retryDelayMs: 0,
+    });
+    expect(results).toHaveLength(1);
+    expect(results[0]?.status).not.toBe("ok");
+  });
 });
