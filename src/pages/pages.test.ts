@@ -4,8 +4,18 @@ import { describe, expect, it } from "vitest";
 import config from "../../data/crosscheck.config.json" with { type: "json" };
 import registry from "../../data/sources.json" with { type: "json" };
 import { sourcesRegistry } from "../schema/registry.ts";
+import { entryOf, TERM_IDS } from "../text/glossary.ts";
 import { renderCredits } from "./credits.ts";
 import { renderMethodologie } from "./methodologie.ts";
+
+const MAX_SENTENCE_WORDS = 30;
+
+/** Le texte d'un bloc sans les bulles des termes (cachées) ni ses sous-listes. */
+function ownText(block: Element): string {
+  const copy = block.cloneNode(true) as Element;
+  for (const part of copy.querySelectorAll(".term-bubble, ul")) part.remove();
+  return copy.textContent ?? "";
+}
 
 function mount(render: (root: HTMLElement) => void): HTMLElement {
   document.body.innerHTML = '<div id="app"></div>';
@@ -122,6 +132,94 @@ describe("page méthodologie", () => {
     expect(text).toContain("CC BY-SA 4.0");
     expect(root.querySelector('a[href="./"]')).not.toBeNull();
     expect(root.querySelector('a[href="credits.html"]')).not.toBeNull();
+  });
+});
+
+describe("Lexique de la page méthodologie", () => {
+  const root = mount((r) =>
+    renderMethodologie(r, sourcesRegistry.parse(registry)),
+  );
+  const lexicon = root.querySelector("#lexique");
+
+  it("montre chaque terme du glossaire avec sa définition, dans l'ordre", () => {
+    expect(lexicon).not.toBeNull();
+    const entries = [...(lexicon?.querySelectorAll("dt") ?? [])];
+    expect(entries.map((dt) => dt.textContent)).toEqual(
+      TERM_IDS.map((id) => entryOf(id).label),
+    );
+    for (const id of TERM_IDS) {
+      const dd = lexicon?.querySelector(`#lexique-${id} + dd`);
+      expect(dd?.textContent, id).toContain(entryOf(id).definition);
+    }
+  });
+
+  it("donne un lien https d'explication quand le glossaire en a un", () => {
+    for (const id of TERM_IDS) {
+      const { moreUrl } = entryOf(id);
+      if (!moreUrl) continue;
+      const dd = lexicon?.querySelector(`#lexique-${id} + dd`);
+      expect(dd?.querySelector(`a[href="${moreUrl}"]`), id).not.toBeNull();
+    }
+  });
+
+  it("a un titre et des ancres propres à chaque terme", () => {
+    expect(lexicon?.querySelector("h2")?.textContent).toBe("Lexique");
+    const ids = [...(lexicon?.querySelectorAll("dt") ?? [])].map((dt) => dt.id);
+    expect(new Set(ids).size).toBe(TERM_IDS.length);
+  });
+});
+
+describe("textes à jour de la page méthodologie", () => {
+  const root = mount((r) =>
+    renderMethodologie(r, sourcesRegistry.parse(registry)),
+  );
+  const text = root.textContent ?? "";
+
+  it("décrit la fiche courte, ses détails repliés et le gabarit de la spécialité", () => {
+    expect(text).not.toContain("phrase de spécialité");
+    expect(text).toContain("Voir les détails et les sources");
+    expect(text).toContain("Ses trois premiers produits vendus");
+  });
+
+  it("dit ce que montrent les flèches du commerce, et ce qu'elles ne montrent pas", () => {
+    const section = root.querySelector("#fleches")?.textContent ?? "";
+    expect(section).toContain("5 premiers");
+    expect(section).toContain("déclar");
+    expect(section).toContain("Hors carte");
+    expect(section).toContain("Other Asia, nes");
+    expect(section).toContain("Taïwan");
+    expect(section).toContain("pas ce que le partenaire déclare");
+  });
+
+  it("explique la correction éditoriale du Premier ministre saoudien", () => {
+    expect(text).toContain("Arabie saoudite");
+    expect(text).toContain("Premier ministre");
+    expect(text).toContain("Agence de presse saoudienne");
+  });
+
+  it("garde des phrases courtes, hors listes de noms de sources", () => {
+    const tooLong: string[] = [];
+    for (const p of root.querySelectorAll("p, li")) {
+      if (p.closest(".sources, #lexique")) continue;
+      for (const sentence of ownText(p).split(/(?<=[.!?])\s+/)) {
+        if (sentence.split(/\s+/).length > MAX_SENTENCE_WORDS) {
+          tooLong.push(sentence);
+        }
+      }
+    }
+    expect(tooLong).toEqual([]);
+  });
+
+  it("explique les mots difficiles avec un terme cliquable", () => {
+    expect(root.querySelectorAll("button.term-button").length).toBeGreaterThan(
+      0,
+    );
+  });
+
+  it("a une navigation qui marque la page en cours", () => {
+    expect(root.querySelector('nav a[aria-current="page"]')?.textContent).toBe(
+      "Méthodologie",
+    );
   });
 });
 
