@@ -16,7 +16,7 @@ import {
   comtradeApi,
   singleQueryUrl,
 } from "./comtrade-query.ts";
-import { reporterOf } from "./comtrade-reporters.ts";
+import { type Reporter, reporterOf } from "./comtrade-reporters.ts";
 import {
   type ComtradeSnapshot,
   comtradeSnapshot,
@@ -36,8 +36,8 @@ export type FetchOptions = ApiOptions & {
   now: Date;
 };
 
-type Reporter = { iso3: string; code: number; note?: string };
-type Totals = Reporter & { year: number; totalUsd: Record<Flow, number> };
+type Country = { iso3: string } & Reporter;
+type Totals = Country & { year: number; totalUsd: Record<Flow, number> };
 
 const chunks = <T>(list: readonly T[], size: number): T[][] =>
   Array.from({ length: Math.ceil(list.length / size) }, (_, i) =>
@@ -47,7 +47,7 @@ const chunks = <T>(list: readonly T[], size: number): T[][] =>
 /** Latest year (now-1 down to now-3) with both totals, for each country: one call per year. */
 async function findTotals(
   api: ComtradeApi,
-  reporters: Reporter[],
+  reporters: Country[],
   thisYear: number,
 ): Promise<Totals[]> {
   const found = new Map<string, Totals>();
@@ -128,10 +128,12 @@ export async function fetchTrade(
   o: FetchOptions,
   onSnapshot: (snapshot: ComtradeSnapshot) => Promise<void>,
 ): Promise<{ apiCalls: number }> {
-  const reporters = countries.map((iso3): Reporter => {
-    const { code, note } = reporterOf(o.refs.reporters, iso3);
-    return { iso3, code, ...(note === undefined ? {} : { note }) };
-  });
+  const reporters = countries.map(
+    (iso3): Country => ({
+      iso3,
+      ...reporterOf(o.refs.reporters, iso3),
+    }),
+  );
   const api = comtradeApi(o);
   const totals = await findTotals(api, reporters, o.now.getUTCFullYear());
 

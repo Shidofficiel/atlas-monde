@@ -58,6 +58,8 @@ describe("staging", () => {
     expect(await loadStaged(dir, "FRA", recoded, NOW)).toBeUndefined();
     await writeFile(join(dir, "FRA.json"), '{"sourceId":"comtrade"}\n');
     expect(await loadStaged(dir, "FRA", reporters, NOW)).toBeUndefined();
+    await writeFile(join(dir, "FRA.json"), '{"sourceId":"comtra');
+    expect(await loadStaged(dir, "FRA", reporters, NOW)).toBeUndefined();
   });
 
   it("publishes the staged files and empties the staging, or publishes nothing", async () => {

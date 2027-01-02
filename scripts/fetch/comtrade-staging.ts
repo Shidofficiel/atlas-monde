@@ -33,13 +33,13 @@ export async function loadStaged(
   reporters: Reporters,
   now: Date,
 ): Promise<ComtradeSnapshot | undefined> {
-  let raw: string;
+  let parsed: ReturnType<typeof comtradeSnapshot.safeParse>;
   try {
-    raw = await readFile(join(dir, `${iso3}.json`), "utf8");
+    const raw = await readFile(join(dir, `${iso3}.json`), "utf8");
+    parsed = comtradeSnapshot.safeParse(JSON.parse(raw));
   } catch {
-    return undefined;
+    return undefined; // missing, or cut in the middle by the crash
   }
-  const parsed = comtradeSnapshot.safeParse(JSON.parse(raw));
   if (!parsed.success) return undefined;
   const snapshot = parsed.data;
   const { code, note } = reporterOf(reporters, iso3);
