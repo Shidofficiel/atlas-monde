@@ -84,6 +84,15 @@ describe("buildAll", () => {
     expect(validateAll(root)).toEqual([]);
   });
 
+  it("une note sans écart divergent correspondant fait échouer le build", () => {
+    const root = sandbox();
+    const file = join(root, "data/editorial-notes.json");
+    const n = JSON.parse(readFileSync(file, "utf8"));
+    n.crosscheck["XXX.gdp"] = { refYear: 2025, deltaPct: 1, note: "orpheline" };
+    writeFileSync(file, JSON.stringify(n));
+    expect(buildAll(root).join("\n")).toMatch(/XXX\.gdp : note inutilisée/);
+  });
+
   it("l'index liste les 10 pays avec leur nom français", () => {
     const root = sandbox();
     buildAll(root);

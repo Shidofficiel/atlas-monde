@@ -460,6 +460,13 @@ export function buildAll(
       errors.push(e.message);
     }
   }
+  // A note must describe a divergence that exists: a typo or a removed country is an error.
+  for (const key of Object.keys(notes.crosscheck)) {
+    const [code, indicator] = key.split(".") as [string, CrossKey];
+    const p = profiles.find((x) => x.iso3 === code);
+    if (p?.economy[indicator].crossCheck?.status !== "divergent")
+      errors.push(`${key} : note inutilisée dans data/editorial-notes.json`);
+  }
   if (errors.length > 0) return errors;
 
   const dir = join(root, "public/data/countries");
