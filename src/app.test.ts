@@ -45,7 +45,7 @@ describe("mountApp", () => {
     expect(note?.textContent).toContain("contest");
     const button = note?.querySelector("button");
     const full = note?.querySelector<HTMLElement>(
-      `#${button?.getAttribute("aria-controls")}`,
+      `#${button?.getAttribute("aria-describedby")}`,
     );
     expect(full?.hidden).toBe(true);
     button?.click();

@@ -7,6 +7,7 @@ import "./styles/base.css";
 import "./styles/card.css";
 import "./styles/map.css";
 import "./styles/shell.css";
+import "./styles/term.css";
 import "./styles/tokens.css";
 import { createBordersLine } from "./ui/borders-line.ts";
 import { createCardFrame } from "./ui/card-frame.ts";
