@@ -104,7 +104,7 @@ export function parseComtradeArgs(
         `--only : ${iso3} n'a pas de fiche dans data/countries.json`,
       );
   }
-  return { countries: only ?? [...published], resume };
+  return { countries: [...new Set(only ?? published)], resume };
 }
 
 if (import.meta.main) {

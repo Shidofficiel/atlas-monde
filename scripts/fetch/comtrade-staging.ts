@@ -50,7 +50,7 @@ export async function loadStaged(
   return fresh && upToDate ? snapshot : undefined;
 }
 
-/** Replaces the published snapshots by the staged ones, all or none, then empties the staging. */
+/** Replaces the published snapshots by the staged ones (all read first: a missing file publishes nothing), then empties the staging. */
 export async function publishStaged(
   stagingDir: string,
   publishedDir: string,

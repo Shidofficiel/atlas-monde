@@ -206,7 +206,7 @@ describe("parseComtradeArgs", () => {
       countries: ["FRA", "CHE"],
       resume: true,
     });
-    expect(parseComtradeArgs(["--only=USA"], published).countries).toEqual([
+    expect(parseComtradeArgs(["--only=USA,USA"], published).countries).toEqual([
       "USA",
     ]);
   });
