@@ -1,0 +1,185 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "CIV",
+  "reporterCode": 384,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 29432666115.651,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=384&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=384&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "18",
+          "labelFr": "Cacao et ses préparations",
+          "valueUsd": 11871706577.487,
+          "sharePct": 40.34
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 4697161055.205,
+          "sharePct": 15.96
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 3702510443.998,
+          "sharePct": 12.58
+        },
+        {
+          "code": "40",
+          "labelFr": "Caoutchouc et ouvrages en caoutchouc",
+          "valueUsd": 3487427658.974,
+          "sharePct": 11.85
+        },
+        {
+          "code": "08",
+          "labelFr": "Fruits comestibles; écorces d'agrumes ou de melons",
+          "valueUsd": 2485364998.621,
+          "sharePct": 8.44
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=384&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHE",
+          "valueUsd": 4267284513.229,
+          "sharePct": 14.5
+        },
+        {
+          "code": "NLD",
+          "valueUsd": 3714944598.246,
+          "sharePct": 12.62
+        },
+        {
+          "code": "MLI",
+          "valueUsd": 1674918595.924,
+          "sharePct": 5.69
+        },
+        {
+          "code": "VNM",
+          "valueUsd": 1579742462.89,
+          "sharePct": 5.37
+        },
+        {
+          "code": "USA",
+          "valueUsd": 1573005581.61,
+          "sharePct": 5.34
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 196805716.575
+        },
+        {
+          "code": 838,
+          "label": "Free Zones",
+          "valueUsd": 13001818.881
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 1977648.178
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 19583421272.797,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=384&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=384&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 4410506207.469,
+          "sharePct": 22.52
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 1978795836.742,
+          "sharePct": 10.1
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 1467846493.044,
+          "sharePct": 7.5
+        },
+        {
+          "code": "10",
+          "labelFr": "Céréales",
+          "valueUsd": 1455853866.721,
+          "sharePct": 7.43
+        },
+        {
+          "code": "03",
+          "labelFr": "Poissons et crustacés, mollusques et autres invertébrés aquatiques",
+          "valueUsd": 1062332829.393,
+          "sharePct": 5.42
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=384&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 3755526467.417,
+          "sharePct": 19.18
+        },
+        {
+          "code": "NGA",
+          "valueUsd": 1949144394.128,
+          "sharePct": 9.95
+        },
+        {
+          "code": "FRA",
+          "valueUsd": 1249749650.683,
+          "sharePct": 6.38
+        },
+        {
+          "code": "IND",
+          "valueUsd": 1073615659.309,
+          "sharePct": 5.48
+        },
+        {
+          "code": "USA",
+          "valueUsd": 954325145.673,
+          "sharePct": 4.87
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 462561294.196
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 29776615.686
+        },
+        {
+          "code": 838,
+          "label": "Free Zones",
+          "valueUsd": 3431858.68
+        },
+        {
+          "code": 568,
+          "label": "Other Europe, nes",
+          "valueUsd": 1482495.306
+        }
+      ]
+    }
+  }
+}

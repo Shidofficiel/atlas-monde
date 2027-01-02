@@ -136,7 +136,7 @@ describe("buildAll", () => {
     o.headOfGovernment.XXX = o.headOfGovernment.SAU;
     writeFileSync(file, JSON.stringify(o));
     expect(buildAll(root).join("\n")).toMatch(
-      /XXX : surcharge inutilisée dans data\/editorial-overrides.json/,
+      /XXX : surcharge \(headOfGovernment\) inutilisée dans data\/editorial-overrides.json/,
     );
   });
 
@@ -225,12 +225,12 @@ describe("buildAll", () => {
     });
   });
 
-  it("l'index liste les 10 pays avec leur nom français", () => {
+  it("l'index liste les 40 pays avec leur nom français", () => {
     const root = sandbox();
     buildAll(root);
     const index = JSON.parse(readAll(root)["index.json"] ?? "");
     expect(index.generatedAt).toBe(ASOF);
-    expect(index.countries).toHaveLength(10);
+    expect(index.countries).toHaveLength(40);
     expect(index.countries).toContainEqual({ iso3: "FRA", nameFr: "France" });
   });
 

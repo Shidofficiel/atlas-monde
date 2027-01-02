@@ -285,6 +285,12 @@
           "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
         },
         {
+          "code": 710,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 289750615.044,
+          "sharePct": 0.28
+        },
+        {
           "code": 899,
           "label": "Areas, nes",
           "valueUsd": 255277314.018,

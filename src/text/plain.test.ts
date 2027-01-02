@@ -24,8 +24,8 @@ describe("phrases simples", () => {
     );
   });
 
-  it("la phrase de chacune des 10 vraies fiches tient en 20 mots au plus", () => {
-    expect(realProfiles).toHaveLength(10);
+  it("la phrase de chacune des 40 vraies fiches tient en 20 mots au plus", () => {
+    expect(realProfiles).toHaveLength(40);
     for (const profile of realProfiles) {
       const sentence = specialtySentence(profile) ?? "";
       expect(wordCount(sentence), sentence).toBeLessThanOrEqual(20);

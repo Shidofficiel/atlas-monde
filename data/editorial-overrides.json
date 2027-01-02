@@ -1,4 +1,17 @@
 {
+  "constitutionalForm": {
+    "KEN": {
+      "replaces": "",
+      "value": "régime présidentiel",
+      "wikidataQid": "Q49892",
+      "sourceId": "constitute",
+      "queryUrl": "https://www.constituteproject.org/constitution/Kenya_2010?lang=en",
+      "humanUrl": "https://www.constituteproject.org/constitution/Kenya_2010?lang=en",
+      "refYear": 2026,
+      "retrievedAt": "2027-01-02",
+      "note": "Cette valeur remplace l'absence de valeur courante dans Wikidata (propriété P122 vide pour le Kenya). La Constitution du Kenya de 2010 déclare que « Kenya is a sovereign Republic » (article 4, alinéa 1) et que le président est chef de l'État et du gouvernement et exerce l'autorité exécutive de la République avec l'aide du vice-président et des secrétaires de cabinet (article 131, alinéa 1). Le libellé « régime présidentiel » est celui que Wikidata (Q49892) utilise déjà pour l'Indonésie, le Pérou ou le Mexique. Saisie éditoriale, vérifiée le 2027-01-02."
+    }
+  },
   "headOfGovernment": {
     "SAU": {
       "replaces": "Salmane ben Abdelaziz Al Saoud",
@@ -10,6 +23,50 @@
       "refYear": 2026,
       "retrievedAt": "2027-01-02",
       "note": "Cette valeur remplace celle de Wikidata (propriété P6), qui ne liste que le roi Salmane. Le prince héritier Mohammed ben Salmane est Premier ministre depuis l'ordonnance royale du 27 septembre 2022 (dépêche Reuters du 27 septembre 2022 : https://www.dailymaverick.co.za/article/2022-09-28-saudi-king-names-crown-prince-mbs-as-prime-minister/). L'Agence de presse saoudienne (SPA, agence officielle) le désigne encore « Crown Prince and Prime Minister » le 29 décembre 2026, à la tête du Conseil des ministres. Saisie éditoriale, vérifiée le 2027-01-02."
+    },
+    "GHA": {
+      "replaces": "Nana Addo Dankwa Akufo-Addo",
+      "value": "John Dramani Mahama",
+      "wikidataQid": "Q50678",
+      "sourceId": "cia-world-leaders",
+      "queryUrl": "https://www.cia.gov/resources/world-leaders/foreign-governments/ghana/",
+      "humanUrl": "https://www.cia.gov/resources/world-leaders/foreign-governments/ghana/",
+      "refYear": 2026,
+      "retrievedAt": "2027-01-02",
+      "note": "Cette valeur remplace celle de Wikidata (propriété P6), qui donne encore Nana Akufo-Addo, président jusqu'au 7 janvier 2025. Au Ghana, le président dirige aussi le gouvernement et la liste de la CIA (World Leaders, mise à jour le 2025-12-15) ne compte aucun Premier ministre : elle donne « Pres. John MAHAMA ». Wikidata lui-même donne John Dramani Mahama comme chef de l'État depuis le 7 janvier 2025 (propriété P35). Le site de la présidence du Ghana (https://www.presidency.gov.gh/) titre sur « Mahama » (priorités de la présidence de l'Union africaine en 2027). Saisie éditoriale, vérifiée le 2027-01-02."
+    },
+    "KWT": {
+      "replaces": "Sabah Al-Khalid Al-Sabah",
+      "value": "Ahmad Al Abdullah Al Sabah",
+      "wikidataQid": "Q16151955",
+      "sourceId": "kuwait-times",
+      "queryUrl": "https://kuwaittimes.com/article/55591/kuwait/his-highness-the-prime-minister-receives-uk-defence-secretary-streeting/",
+      "humanUrl": "https://kuwaittimes.com/article/55591/kuwait/his-highness-the-prime-minister-receives-uk-defence-secretary-streeting/",
+      "refYear": 2026,
+      "retrievedAt": "2027-01-02",
+      "note": "Cette valeur remplace celle de Wikidata (propriété P6), qui donne Sabah Al-Khalid Al-Sabah, aujourd'hui prince héritier (CIA World Leaders : « Crown Prince »). Le Kuwait Times du 15 décembre 2026 présente le cheikh Ahmad Abdullah Al-Ahmad Al-Sabah comme Premier ministre, reçu au palais Bayan le ministre britannique de la Défense. La liste de la CIA (https://www.cia.gov/resources/world-leaders/foreign-governments/kuwait/, page mise à jour le 2024-07-10, donc ancienne) donne la même personne. Le libellé français vient de Wikidata (Q16151955). Saisie éditoriale, vérifiée le 2027-01-02."
+    },
+    "THA": {
+      "replaces": "Paethongtarn Shinawatra",
+      "value": "Anutin Charnvirakul",
+      "wikidataQid": "Q16139757",
+      "sourceId": "thailand-gov",
+      "queryUrl": "https://thailand.go.th/guide-book-detail/mr-anutin-charnvirakul-receives-royal-command-appointing-him-prime-minister-for-second-term",
+      "humanUrl": "https://thailand.go.th/guide-book-detail/mr-anutin-charnvirakul-receives-royal-command-appointing-him-prime-minister-for-second-term",
+      "refYear": 2026,
+      "retrievedAt": "2027-01-02",
+      "note": "Cette valeur remplace celle de Wikidata (propriété P6), qui donne encore Paethongtarn Shinawatra. Le portail officiel du gouvernement thaïlandais publie le commandement royal du 19 mars 2026 qui nomme M. Anutin Charnvirakul 32e Premier ministre pour un second mandat. La liste de la CIA (https://www.cia.gov/resources/world-leaders/foreign-governments/thailand/, mise à jour le 2026-04-07) donne « Prime Min. ANUTHIN Chanwirakun », et l'ambassade de Chine (https://id.china-embassy.gov.cn/eng/xwdt/202612/t20261228_12087557.htm) le cite comme Premier ministre thaïlandais le 28 décembre 2026. Saisie éditoriale, vérifiée le 2027-01-02."
+    },
+    "PER": {
+      "replaces": "",
+      "value": "Luis Galarreta",
+      "wikidataQid": "Q6700615",
+      "sourceId": "andina",
+      "queryUrl": "https://andina.pe/ingles/noticia-peru-president-keiko-fujimori-swears-in-new-cabinet-1085463.aspx",
+      "humanUrl": "https://andina.pe/ingles/noticia-peru-president-keiko-fujimori-swears-in-new-cabinet-1085463.aspx",
+      "refYear": 2026,
+      "retrievedAt": "2027-01-02",
+      "note": "Cette valeur remplace l'absence de valeur courante dans Wikidata (propriété P6 vide pour le Pérou). L'agence de presse d'État Andina rapporte que M. Luis Fernando Galarreta Velarde a prêté serment comme Premier ministre (président du Conseil des ministres) le 28 juillet 2026, dans le premier cabinet de la présidente Keiko Fujimori. La liste de la CIA (https://www.cia.gov/resources/world-leaders/foreign-governments/peru/, mise à jour le 2026-11-30) donne « Prime Min. Luis GALARRETA ». Saisie éditoriale, vérifiée le 2027-01-02."
     }
   }
 }

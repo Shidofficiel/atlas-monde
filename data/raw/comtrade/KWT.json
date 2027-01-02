@@ -1,0 +1,180 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "KWT",
+  "reporterCode": 414,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 69747487271.15,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=414&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=414&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 61215205507.1,
+          "sharePct": 87.77
+        },
+        {
+          "code": "29",
+          "labelFr": "Produits chimiques organiques",
+          "valueUsd": 2269426054.497,
+          "sharePct": 3.25
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 1917262880.48,
+          "sharePct": 2.75
+        },
+        {
+          "code": "39",
+          "labelFr": "Matières plastiques et ouvrages en ces matières",
+          "valueUsd": 737746644.245,
+          "sharePct": 1.06
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 675491377.215,
+          "sharePct": 0.97
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=414&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "ARE",
+          "valueUsd": 1903830027.683,
+          "sharePct": 2.73
+        },
+        {
+          "code": "IND",
+          "valueUsd": 1435253136.897,
+          "sharePct": 2.06
+        },
+        {
+          "code": "SAU",
+          "valueUsd": 1105918032.46,
+          "sharePct": 1.59
+        },
+        {
+          "code": "CHN",
+          "valueUsd": 781936306.107,
+          "sharePct": 1.12
+        },
+        {
+          "code": "IRQ",
+          "valueUsd": 753339491.466,
+          "sharePct": 1.08
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 61166303594.36
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 44975726.035
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 118262.351
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 42563172285.999,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=414&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=414&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 6417782575.804,
+          "sharePct": 15.08
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 3881791322.156,
+          "sharePct": 9.12
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 3740984256.28,
+          "sharePct": 8.79
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 3284538289.653,
+          "sharePct": 7.72
+        },
+        {
+          "code": "30",
+          "labelFr": "Produits pharmaceutiques",
+          "valueUsd": 2585634726.637,
+          "sharePct": 6.07
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=414&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 8774368800.849,
+          "sharePct": 20.61
+        },
+        {
+          "code": "ARE",
+          "valueUsd": 5066187026.981,
+          "sharePct": 11.9
+        },
+        {
+          "code": "USA",
+          "valueUsd": 3736944203.249,
+          "sharePct": 8.78
+        },
+        {
+          "code": "JPN",
+          "valueUsd": 2699506448.899,
+          "sharePct": 6.34
+        },
+        {
+          "code": "SAU",
+          "valueUsd": 2138717390.226,
+          "sharePct": 5.02
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 187365585.286
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 16182752.665
+        },
+        {
+          "code": 414,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 2013.539
+        }
+      ]
+    }
+  }
+}

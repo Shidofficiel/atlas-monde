@@ -170,6 +170,11 @@
           "valueUsd": 653522651.527
         },
         {
+          "code": 710,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 289750615.044
+        },
+        {
           "code": 899,
           "label": "Areas, nes",
           "valueUsd": 255277314.018

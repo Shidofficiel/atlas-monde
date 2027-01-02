@@ -2,6 +2,7 @@
   "sourceId": "comtrade",
   "iso3": "USA",
   "reporterCode": 842,
+  "reporterNote": "USA, Puerto Rico and US Virgin Islands",
   "refYear": 2025,
   "retrievedAt": "2027-01-02",
   "classification": "HS2022",

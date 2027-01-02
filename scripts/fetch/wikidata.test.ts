@@ -174,12 +174,14 @@ describe("parseWikidata (réponses enregistrées)", () => {
     );
   });
 
-  it("refuse une réponse où une propriété n'a aucune valeur courante", () => {
+  it("garde une propriété sans valeur courante vide (le build exige alors une surcharge citée)", () => {
     const body = fixture("wikidata-che.json");
     body.results.bindings = body.results.bindings.filter(
       (b) => b.prop.value !== "P6",
     );
-    expect(() => parseWikidata(body, "CHE", "2027-01-02")).toThrow(/P6/);
+    const parsed = parseWikidata(body, "CHE", "2027-01-02");
+    expect(parsed.headOfGovernment).toEqual([]);
+    expect(parsed.headOfState.length).toBeGreaterThan(0);
   });
 
   it("refuse une réponse vide (ISO3 inconnu) ou plusieurs pays", () => {

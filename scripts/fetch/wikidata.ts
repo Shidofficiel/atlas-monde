@@ -50,7 +50,8 @@ export type WikidataStatement = Omit<
   "rank"
 > & { rank: "preferred" | "normal" | "deprecated"; end?: string };
 
-const statements = z.array(wikidataStatement).min(1);
+/** May be empty: Wikidata sometimes has no current value. The build then demands a cited override. */
+const statements = z.array(wikidataStatement);
 
 export const wikidataSnapshot = z.strictObject({
   sourceId: z.literal("wikidata"),
@@ -116,9 +117,10 @@ const PROPS = {
 
 /**
  * Parses a SPARQL JSON response for one country into the current values of P122, P35 and
- * P6 (see `selectCurrent`). Throws if the country is unknown or ambiguous, if a property has
- * no current value, or if an item has neither a French nor a `mul` label: nothing is guessed
- * and English is never a fallback.
+ * P6 (see `selectCurrent`). A property without current value gives an empty list (the build
+ * refuses it unless a cited override supplies the value). Throws if the country is unknown or
+ * ambiguous, or if an item has neither a French nor a `mul` label: nothing is guessed and
+ * English is never a fallback.
  */
 export function parseWikidata(
   body: unknown,
@@ -169,10 +171,6 @@ export function parseWikidata(
     (typeof PROPS)[keyof typeof PROPS],
   ][]) {
     const current = selectCurrent(byProp[prop], retrievedAt);
-    if (current.length === 0)
-      throw new Error(
-        `Wikidata : ${iso3} n'a aucune valeur courante pour ${prop}`,
-      );
     for (const s of current) {
       if (s.label === "")
         throw new Error(

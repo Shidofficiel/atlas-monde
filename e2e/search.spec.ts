@@ -35,20 +35,20 @@ test.describe("recherche au clavier (bureau)", () => {
     page,
   }) => {
     await openMap(page);
-    await searchBox(page).fill("cote d'ivoire");
+    await searchBox(page).fill("autriche");
     await expect(
-      page.getByRole("option", { name: /^Côte d'Ivoire Pas de fiche$/ }),
+      page.getByRole("option", { name: /^Autriche Pas de fiche$/ }),
     ).toBeVisible();
   });
 
-  test("choisir l'Allemagne affiche le message et n'ouvre aucune fiche", async ({
+  test("choisir l'Autriche affiche le message et n'ouvre aucune fiche", async ({
     page,
   }) => {
     await openMap(page);
-    await searchBox(page).fill("allemagne");
+    await searchBox(page).fill("autriche");
     await page.keyboard.press("Enter");
     await expect(page.locator(".toast")).toHaveText(
-      "Allemagne : pas encore de fiche.",
+      "Autriche : pas encore de fiche.",
     );
     await expect(card(page)).toBeHidden();
     await expect(page).not.toHaveURL(/#/);

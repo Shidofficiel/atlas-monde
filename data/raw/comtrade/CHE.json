@@ -2,6 +2,7 @@
   "sourceId": "comtrade",
   "iso3": "CHE",
   "reporterCode": 757,
+  "reporterNote": "Switzerland, Liechtenstein",
   "refYear": 2025,
   "retrievedAt": "2027-01-02",
   "classification": "HS2022",

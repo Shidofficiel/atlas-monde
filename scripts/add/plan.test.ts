@@ -10,9 +10,9 @@ const registry = loadCountries(".");
 
 describe("planAdd", () => {
   it("adds eligible countries once, skips the ones that have a fiche", () => {
-    const plan = planAdd(["DEU", "FRA", "DEU", "GBR"], registry, file, names);
+    const plan = planAdd(["AUT", "FRA", "AUT", "ALB"], registry, file, names);
     expect(plan).toEqual({
-      toAdd: ["DEU", "GBR"],
+      toAdd: ["AUT", "ALB"],
       alreadyPublished: ["FRA"],
       problems: [],
     });
@@ -44,17 +44,17 @@ describe("planAdd", () => {
   it("lets an eligible country that the registry withheld become published", () => {
     const listed: Country[] = [
       ...registry,
-      { iso3: "DEU", status: "withheld", reason: "trade-too-old" },
+      { iso3: "AUT", status: "withheld", reason: "trade-too-old" },
     ];
-    expect(planAdd(["DEU"], listed, file, names).toAdd).toEqual(["DEU"]);
+    expect(planAdd(["AUT"], listed, file, names).toAdd).toEqual(["AUT"]);
   });
 
   it("refuses a country missing from the map or from the eligibility file", () => {
     const partial = {
       ...file,
-      eligible: file.eligible.filter((c) => c !== "DEU"),
+      eligible: file.eligible.filter((c) => c !== "AUT"),
     };
-    expect(planAdd(["DEU"], registry, partial, names).problems[0]).toContain(
+    expect(planAdd(["AUT"], registry, partial, names).problems[0]).toContain(
       "mise run eligibility",
     );
     expect(planAdd(["XXX"], registry, file, names).problems[0]).toContain(

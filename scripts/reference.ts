@@ -1,5 +1,5 @@
 // Hand-checked inputs of the build that sit next to the raw snapshots:
-// - data/editorial-overrides.json: cited corrections of a Wikidata value (never silent);
+// - data/editorial-overrides.json: cited corrections of a Wikidata value, or of a missing one (never silent);
 // - data/ref/vdem-report.json and data/raw/vdem/: V-Dem's own Regimes of the World classes
 //   (Democracy Report table 1, read from the pinned PDF), the primary value the OWID series is
 //   checked against.
@@ -16,10 +16,13 @@ import {
   vdemTable,
 } from "./fetch/vdem-schema.ts";
 
-export const headOfGovernmentOverride = z.strictObject({
-  /** Wikidata value being replaced, as the build computes it: if Wikidata changes, the build stops. */
-  replaces: z.string().trim().min(1),
-  /** French label of the replacing person, as published by Wikidata (`wikidataQid`). */
+export const politicsOverride = z.strictObject({
+  /**
+   * Wikidata value being replaced, as the build computes it: if Wikidata changes, the build
+   * stops. Empty when Wikidata has no current value.
+   */
+  replaces: z.string().trim(),
+  /** French label of the replacing person or form, as published by Wikidata (`wikidataQid`). */
   value: z.string().trim().min(1),
   wikidataQid: z.string().regex(/^Q\d+$/),
   sourceId: z.string().min(1),
@@ -36,10 +39,20 @@ export const headOfGovernmentOverride = z.strictObject({
       message: "la note doit dire que la valeur remplace celle de Wikidata",
     }),
 });
-export type HeadOfGovernmentOverride = z.infer<typeof headOfGovernmentOverride>;
+export type PoliticsOverride = z.infer<typeof politicsOverride>;
+
+/** The three political facts taken from Wikidata, each of which a cited override can replace. */
+export const OVERRIDABLE_FIELDS = [
+  "constitutionalForm",
+  "headOfState",
+  "headOfGovernment",
+] as const;
+export type OverridableField = (typeof OVERRIDABLE_FIELDS)[number];
 
 export const editorialOverrides = z.strictObject({
-  headOfGovernment: z.record(iso3, headOfGovernmentOverride),
+  constitutionalForm: z.record(iso3, politicsOverride).default({}),
+  headOfState: z.record(iso3, politicsOverride).default({}),
+  headOfGovernment: z.record(iso3, politicsOverride),
 });
 export type EditorialOverrides = z.infer<typeof editorialOverrides>;
 

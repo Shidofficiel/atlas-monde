@@ -1,0 +1,175 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "THA",
+  "reporterCode": 764,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 340173691661.631,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 63346180567.706,
+          "sharePct": 18.62
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 61335525350.614,
+          "sharePct": 18.03
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 34599830686.217,
+          "sharePct": 10.17
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 26802165833.347,
+          "sharePct": 7.88
+        },
+        {
+          "code": "40",
+          "labelFr": "Caoutchouc et ouvrages en caoutchouc",
+          "valueUsd": 20610483177.898,
+          "sharePct": 6.06
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "USA",
+          "valueUsd": 72598905923.002,
+          "sharePct": 21.34
+        },
+        {
+          "code": "CHN",
+          "valueUsd": 39834991865.206,
+          "sharePct": 11.71
+        },
+        {
+          "code": "JPN",
+          "valueUsd": 23551784146.893,
+          "sharePct": 6.92
+        },
+        {
+          "code": "IND",
+          "valueUsd": 15872163558.455,
+          "sharePct": 4.67
+        },
+        {
+          "code": "MYS",
+          "valueUsd": 13475260817.744,
+          "sharePct": 3.96
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 5331891917.131
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 340535200.409
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 342970561779.874,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 89510590019.012,
+          "sharePct": 26.1
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 42144250264.159,
+          "sharePct": 12.29
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 39961006040.609,
+          "sharePct": 11.65
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 28363757111.776,
+          "sharePct": 8.27
+        },
+        {
+          "code": "72",
+          "labelFr": "Fonte, fer et acier",
+          "valueUsd": 11864727813.003,
+          "sharePct": 3.46
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 107631993622.997,
+          "sharePct": 31.38
+        },
+        {
+          "code": "JPN",
+          "valueUsd": 29657487229.091,
+          "sharePct": 8.65
+        },
+        {
+          "code": "USA",
+          "valueUsd": 20971027202.655,
+          "sharePct": 6.11
+        },
+        {
+          "code": "ARE",
+          "valueUsd": 16755493538.966,
+          "sharePct": 4.89
+        },
+        {
+          "code": "MYS",
+          "valueUsd": 14767809962.029,
+          "sharePct": 4.31
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 25708904031.227
+        },
+        {
+          "code": 764,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 4837347494.958
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 2018678.703
+        }
+      ]
+    }
+  }
+}

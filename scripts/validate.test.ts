@@ -287,7 +287,19 @@ describe("registre", () => {
 
   it("contient les sources du plan", () => {
     expect([...registry.sourceIds].sort()).toEqual(
-      ["comtrade", "imf", "owid-vdem", "spa", "wikidata", "worldbank"].sort(),
+      [
+        "andina",
+        "cia-world-leaders",
+        "comtrade",
+        "constitute",
+        "imf",
+        "kuwait-times",
+        "owid-vdem",
+        "spa",
+        "thailand-gov",
+        "wikidata",
+        "worldbank",
+      ].sort(),
     );
   });
 });

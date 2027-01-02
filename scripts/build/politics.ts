@@ -1,9 +1,10 @@
 // The political facts of one profile: regime (V-Dem, checked against V-Dem's own table),
-// constitutional form and leaders (Wikidata, with a cited override for the head of government).
+// constitutional form and leaders (Wikidata, each with a cited override when Wikidata is wrong,
+// stale or empty).
 import type { CountryProfile } from "../../src/schema/profile.ts";
 import { ROW_CLASSES, rowFromLabel } from "../fetch/owid.ts";
 import type { WikidataSnapshot } from "../fetch/wikidata.ts";
-import { parseRowCell } from "../reference.ts";
+import { type OverridableField, parseRowCell } from "../reference.ts";
 import { BuildError, type RawCountry } from "./shared.ts";
 
 /** Same window as the validator: the regime may be at most 2 years old. */
@@ -87,18 +88,28 @@ function wikidataFact(
   };
 }
 
-/** Wikidata's head of government, unless a cited editorial override replaces it. */
-function buildHeadOfGovernment(raw: RawCountry): Politics["headOfGovernment"] {
+/**
+ * A Wikidata fact, unless a cited editorial override replaces it. The override states the value
+ * it replaces (empty when Wikidata has none), so a Wikidata change stops the build for review.
+ * Without an override, an empty Wikidata value is an error: nothing is guessed.
+ */
+function buildOverridable(
+  raw: RawCountry,
+  field: OverridableField,
+): Politics[OverridableField] {
   const iso3 = raw.owid.iso3;
-  const fromWikidata = wikidataFact(
-    raw.wikidata,
-    raw.wikidata.headOfGovernment,
-  );
-  const override = raw.overrides.headOfGovernment[iso3];
-  if (override === undefined) return fromWikidata;
+  const fromWikidata = wikidataFact(raw.wikidata, raw.wikidata[field]);
+  const override = raw.overrides[field][iso3];
+  if (override === undefined) {
+    if (fromWikidata.value === "")
+      throw new BuildError(
+        `${iso3} ${FIELD_NAMES[field]} : Wikidata n'a aucune valeur courante et aucune surcharge citée n'existe dans data/editorial-overrides.json`,
+      );
+    return fromWikidata;
+  }
   if (fromWikidata.value !== override.replaces)
     throw new BuildError(
-      `${iso3} chef du gouvernement : la surcharge remplaçait « ${override.replaces} » mais Wikidata donne « ${fromWikidata.value} » : relire data/editorial-overrides.json (la supprimer si Wikidata est corrigé)`,
+      `${iso3} ${FIELD_NAMES[field]} : la surcharge remplaçait « ${override.replaces} » mais Wikidata donne « ${fromWikidata.value} » : relire data/editorial-overrides.json (la supprimer si Wikidata est corrigé)`,
     );
   return {
     kind: "label",
@@ -113,6 +124,12 @@ function buildHeadOfGovernment(raw: RawCountry): Politics["headOfGovernment"] {
   };
 }
 
+const FIELD_NAMES: Record<OverridableField, string> = {
+  constitutionalForm: "forme constitutionnelle",
+  headOfState: "chef de l'État",
+  headOfGovernment: "chef du gouvernement",
+};
+
 /**
  * Regime, constitutional form and leaders. Nothing reconciles the regime and the form: a gap
  * between them stays visible.
@@ -120,11 +137,8 @@ function buildHeadOfGovernment(raw: RawCountry): Politics["headOfGovernment"] {
 export function buildPolitics(raw: RawCountry, year: number): Politics {
   return {
     regime: buildRegime(raw, year),
-    constitutionalForm: wikidataFact(
-      raw.wikidata,
-      raw.wikidata.constitutionalForm,
-    ),
-    headOfState: wikidataFact(raw.wikidata, raw.wikidata.headOfState),
-    headOfGovernment: buildHeadOfGovernment(raw),
+    constitutionalForm: buildOverridable(raw, "constitutionalForm"),
+    headOfState: buildOverridable(raw, "headOfState"),
+    headOfGovernment: buildOverridable(raw, "headOfGovernment"),
   };
 }

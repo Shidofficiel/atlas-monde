@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 2,
+  "iso3": "THA",
+  "nameFr": "Thaïlande",
+  "generatedAt": "2027-01-02",
+  "economy": {
+    "gdp": {
+      "sourceId": "worldbank",
+      "queryUrl": "https://api.worldbank.org/v2/country/THA/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "humanUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 576949980155.284,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "imf",
+        "queryUrl": "https://www.imf.org/external/datamapper/api/v1/NGDPD/THA",
+        "value": 577010000000,
+        "refYear": 2025,
+        "deltaPct": 0.01,
+        "tolerancePct": 5,
+        "status": "ok"
+      }
+    },
+    "population": {
+      "sourceId": "worldbank",
+      "queryUrl": "https://api.worldbank.org/v2/country/THA/indicator/SP.POP.TOTL?format=json&per_page=30",
+      "humanUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 71619863,
+      "unit": "personnes",
+      "crossCheck": {
+        "sourceId": "imf",
+        "queryUrl": "https://www.imf.org/external/datamapper/api/v1/LP/THA",
+        "value": 71620000,
+        "refYear": 2025,
+        "deltaPct": 0,
+        "tolerancePct": 3,
+        "status": "ok"
+      }
+    },
+    "exportsGoods": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=0&Reporters=764&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 340173691661.631,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/THA/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=30",
+        "value": 339635000000,
+        "refYear": 2025,
+        "deltaPct": 0.16,
+        "tolerancePct": 10,
+        "status": "ok"
+      }
+    },
+    "importsGoods": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=TOTAL&Partners=0&Reporters=764&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 342970561779.874,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/THA/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=30",
+        "value": 344943000000,
+        "refYear": 2025,
+        "deltaPct": 0.58,
+        "tolerancePct": 10,
+        "status": "ok"
+      }
+    },
+    "topExports": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=AG2&Partners=0&Reporters=764&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 63346180567.706,
+          "sharePct": 18.62
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 61335525350.614,
+          "sharePct": 18.03
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 34599830686.217,
+          "sharePct": 10.17
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 26802165833.347,
+          "sharePct": 7.88
+        },
+        {
+          "code": "40",
+          "labelFr": "Caoutchouc et ouvrages en caoutchouc",
+          "valueUsd": 20610483177.898,
+          "sharePct": 6.06
+        }
+      ]
+    },
+    "topImports": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=AG2&Partners=0&Reporters=764&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 89510590019.012,
+          "sharePct": 26.1
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 42144250264.159,
+          "sharePct": 12.29
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 39961006040.609,
+          "sharePct": 11.65
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 28363757111.776,
+          "sharePct": 8.27
+        },
+        {
+          "code": "72",
+          "labelFr": "Fonte, fer et acier",
+          "valueUsd": 11864727813.003,
+          "sharePct": 3.46
+        }
+      ]
+    },
+    "exportPartners": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=all&Reporters=764&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "USA",
+          "labelFr": "États-Unis",
+          "valueUsd": 72598905923.002,
+          "sharePct": 21.34
+        },
+        {
+          "code": "CHN",
+          "labelFr": "République populaire de Chine",
+          "valueUsd": 39834991865.206,
+          "sharePct": 11.71
+        },
+        {
+          "code": "JPN",
+          "labelFr": "Japon",
+          "valueUsd": 23551784146.893,
+          "sharePct": 6.92
+        },
+        {
+          "code": "IND",
+          "labelFr": "Inde",
+          "valueUsd": 15872163558.455,
+          "sharePct": 4.67
+        },
+        {
+          "code": "MYS",
+          "labelFr": "Malaisie",
+          "valueUsd": 13475260817.744,
+          "sharePct": 3.96
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 5331891917.131,
+          "sharePct": 1.57,
+          "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 340535200.409,
+          "sharePct": 0.1
+        }
+      ]
+    },
+    "importPartners": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=764&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=TOTAL&Partners=all&Reporters=764&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "CHN",
+          "labelFr": "République populaire de Chine",
+          "valueUsd": 107631993622.997,
+          "sharePct": 31.38
+        },
+        {
+          "code": "JPN",
+          "labelFr": "Japon",
+          "valueUsd": 29657487229.091,
+          "sharePct": 8.65
+        },
+        {
+          "code": "USA",
+          "labelFr": "États-Unis",
+          "valueUsd": 20971027202.655,
+          "sharePct": 6.11
+        },
+        {
+          "code": "ARE",
+          "labelFr": "Émirats arabes unis",
+          "valueUsd": 16755493538.966,
+          "sharePct": 4.89
+        },
+        {
+          "code": "MYS",
+          "labelFr": "Malaisie",
+          "valueUsd": 14767809962.029,
+          "sharePct": 4.31
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 25708904031.227,
+          "sharePct": 7.5,
+          "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
+        },
+        {
+          "code": 764,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 4837347494.958,
+          "sharePct": 1.41
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 2018678.703,
+          "sharePct": 0
+        }
+      ]
+    },
+    "sectorShares": {
+      "agri": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/THA/indicator/NV.AGR.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 8.7523039536287,
+        "unit": "%"
+      },
+      "industry": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/THA/indicator/NV.IND.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 31.0775355507793,
+        "unit": "%"
+      },
+      "services": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/THA/indicator/NV.SRV.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 60.170160495592,
+        "unit": "%"
+      }
+    }
+  },
+  "politics": {
+    "regime": {
+      "sourceId": "owid-vdem",
+      "queryUrl": "https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true",
+      "humanUrl": "https://ourworldindata.org/grapher/political-regime?tab=table&country=~THA",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "classification",
+      "scheme": "V-Dem RoW",
+      "code": 1,
+      "labelFr": "autocratie électorale",
+      "definitionUrl": "https://ourworldindata.org/grapher/political-regime",
+      "note": "Recoupé avec V-Dem lui-même : V-Dem Democracy Report 2026 (10th edition), table 1 « Regimes of the World, 2025 », page 15 (https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf) classe ce pays en « autocratie électorale » (EA) pour 2025, comme la série d'Our World in Data."
+    },
+    "constitutionalForm": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22THA%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q869",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "monarchie constitutionnelle ; monarchie parlementaire"
+    },
+    "headOfState": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22THA%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q869",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "Rama X"
+    },
+    "headOfGovernment": {
+      "sourceId": "thailand-gov",
+      "queryUrl": "https://thailand.go.th/guide-book-detail/mr-anutin-charnvirakul-receives-royal-command-appointing-him-prime-minister-for-second-term",
+      "humanUrl": "https://thailand.go.th/guide-book-detail/mr-anutin-charnvirakul-receives-royal-command-appointing-him-prime-minister-for-second-term",
+      "refYear": 2026,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "Anutin Charnvirakul",
+      "note": "Cette valeur remplace celle de Wikidata (propriété P6), qui donne encore Paethongtarn Shinawatra. Le portail officiel du gouvernement thaïlandais publie le commandement royal du 19 mars 2026 qui nomme M. Anutin Charnvirakul 32e Premier ministre pour un second mandat. La liste de la CIA (https://www.cia.gov/resources/world-leaders/foreign-governments/thailand/, mise à jour le 2026-04-07) donne « Prime Min. ANUTHIN Chanwirakun », et l'ambassade de Chine (https://id.china-embassy.gov.cn/eng/xwdt/202612/t20261228_12087557.htm) le cite comme Premier ministre thaïlandais le 28 décembre 2026. Saisie éditoriale, vérifiée le 2027-01-02."
+    }
+  }
+}
