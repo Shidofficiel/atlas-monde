@@ -1,6 +1,6 @@
 import { type Country, indexByIso3 } from "./geo/countries.ts";
 import { createMap } from "./map/map.ts";
-import { renderPanel } from "./map/panel.ts";
+import { createPanel, type PanelOptions } from "./panel/panel.ts";
 import "./style.css";
 
 export const BORDERS_WARNING =
@@ -9,6 +9,7 @@ export const BORDERS_WARNING =
 export function mountApp(
   root: HTMLElement,
   countries: readonly Country[] = [],
+  panelOptions: PanelOptions = {},
 ): void {
   root.replaceChildren();
   const title = document.createElement("h1");
@@ -30,9 +31,10 @@ export function mountApp(
   root.append(title, warning, main);
 
   const byIso3 = indexByIso3(countries);
-  renderPanel(panel, null);
+  const fiche = createPanel(panel, panelOptions);
+  void fiche.show(null);
   createMap(mapHost, countries, {
     onSelect: (iso3) =>
-      renderPanel(panel, iso3 === null ? null : (byIso3.get(iso3) ?? null)),
+      void fiche.show(iso3 === null ? null : (byIso3.get(iso3) ?? null)),
   });
 }
