@@ -24,7 +24,7 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 
 - `src/`: front (état, coque et lien direct `src/app/`, carte et ses couches `src/map/`, flèches `src/flows/`, fiche `src/card/`, textes simples `src/text/`, pages Méthodologie et Crédits, schémas Zod). `src/main.ts` est le point d'entrée ; `vite.config.ts` fixe `base: /atlas-monde/` (Pages) et les 3 pages HTML.
 - `e2e/`: test Playwright. `.github/workflows/pages.yml`: déploiement Pages au push sur `main`.
-- `scripts/`: pipeline de données (fetch, build, validate), exécutés avec `node scripts/x.ts`. `scripts/validate.ts` s'appuie sur `scripts/validate/`. `scripts/build-profiles.ts` orchestre, les étapes sont dans `scripts/build/`.
+- `scripts/`: pipeline de données (fetch, build, validate), exécutés avec `node scripts/x.ts`. `scripts/countries.ts` lit le registre `data/countries.json` (la seule liste des pays : une ligne de plus pour ajouter un pays). `scripts/validate.ts` s'appuie sur `scripts/validate/`. `scripts/build-profiles.ts` orchestre, les étapes sont dans `scripts/build/`.
 - `data/`: registre des sources, snapshots bruts. `public/`: géodonnées et fiches JSON générées.
 - `DESIGN.md`: langage visuel (palette, jetons, composants, budget), référence pour toute modification de l'interface.
 - `docs/plans/`: plans. `docs/decisions.md`: décisions non évidentes.

@@ -13,7 +13,7 @@ import { buildMeasures, buildSectorShares } from "./build/measures.ts";
 import { buildPolitics } from "./build/politics.ts";
 import { buildRankings } from "./build/rankings.ts";
 import { BuildError, type CrossKey, type RawCountry } from "./build/shared.ts";
-import { MVP_ISO3 } from "./fetch/common.ts";
+import { checkAgainstMap, loadCountries, publishedIso3 } from "./countries.ts";
 import { loadOverrides } from "./reference.ts";
 import { loadRegistry } from "./validate/registry.ts";
 import { validateProfile } from "./validate.ts";
@@ -126,16 +126,27 @@ function unusedEditorialInputs(
   return errors;
 }
 
+/** The countries that get a fiche, or the errors of a registry that is invalid or lists a country missing from the map. */
+function registeredIso3(root: string): { iso3s: string[]; errors: string[] } {
+  try {
+    const countries = loadCountries(root);
+    const errors = checkAgainstMap(countries, loadNames(root));
+    return { iso3s: publishedIso3(countries), errors };
+  } catch (e) {
+    return { iso3s: [], errors: [(e as Error).message] };
+  }
+}
+
 /**
  * Builds all profiles and the index, then writes them. Nothing is written if any country
  * fails or any profile fails `validate`: the caller gets the list of errors.
  * `asOf` is the latest retrieval date of the snapshots.
  */
-export function buildAll(
-  root: string,
-  iso3s: readonly string[] = MVP_ISO3,
-): string[] {
-  const { raws, errors: loadErrors } = loadAllRaw(root, iso3s);
+export function buildAll(root: string): string[] {
+  const registered = registeredIso3(root);
+  if (registered.errors.length > 0) return registered.errors;
+
+  const { raws, errors: loadErrors } = loadAllRaw(root, registered.iso3s);
   const asOf = latestRetrievalDate(raws);
   if (asOf === undefined) return [...loadErrors, "aucun snapshot"];
 

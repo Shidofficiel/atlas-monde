@@ -1,0 +1,923 @@
+{
+  "source": {
+    "name": "UN Comtrade reference data: reporter areas",
+    "publisher": "Division de statistique des Nations unies (UN Comtrade)",
+    "url": "https://comtradeapi.un.org/files/v1/app/reference/Reporters.json",
+    "retrievedAt": "2027-01-02"
+  },
+  "notes": [
+    "reporters : entrees de Reporters.json sans date d'expiration et qui ne sont pas des groupes, indexees par code alpha-3 (ISO 3166-1). Une seule entree en vigueur par pays : le code est celui de Comtrade (proche de M49 mais pas identique : France 251, Etats-Unis 842, Inde 699, pas 356).",
+    "code : reporterCode. name : reporterDesc (libelle court de Comtrade, en anglais). note : reporterNote, gardee telle quelle quand elle differe du nom ; elle dit ce que le declarant couvre en plus du pays (« France, Monaco », « Switzerland, Liechtenstein ») et doit rester visible pour qui lit un chiffre de commerce."
+  ],
+  "reporters": {
+    "ABW": {
+      "code": 533,
+      "name": "Aruba"
+    },
+    "AFG": {
+      "code": 4,
+      "name": "Afghanistan"
+    },
+    "AGO": {
+      "code": 24,
+      "name": "Angola"
+    },
+    "AIA": {
+      "code": 660,
+      "name": "Anguilla"
+    },
+    "ALB": {
+      "code": 8,
+      "name": "Albania"
+    },
+    "AND": {
+      "code": 20,
+      "name": "Andorra"
+    },
+    "ARE": {
+      "code": 784,
+      "name": "United Arab Emirates"
+    },
+    "ARG": {
+      "code": 32,
+      "name": "Argentina"
+    },
+    "ARM": {
+      "code": 51,
+      "name": "Armenia"
+    },
+    "ATG": {
+      "code": 28,
+      "name": "Antigua and Barbuda"
+    },
+    "AUS": {
+      "code": 36,
+      "name": "Australia"
+    },
+    "AUT": {
+      "code": 40,
+      "name": "Austria"
+    },
+    "AZE": {
+      "code": 31,
+      "name": "Azerbaijan"
+    },
+    "BDI": {
+      "code": 108,
+      "name": "Burundi"
+    },
+    "BEL": {
+      "code": 56,
+      "name": "Belgium"
+    },
+    "BEN": {
+      "code": 204,
+      "name": "Benin"
+    },
+    "BES": {
+      "code": 535,
+      "name": "Bonaire",
+      "note": "Bonaire, Saint Eustatius and Saba"
+    },
+    "BFA": {
+      "code": 854,
+      "name": "Burkina Faso"
+    },
+    "BGD": {
+      "code": 50,
+      "name": "Bangladesh"
+    },
+    "BGR": {
+      "code": 100,
+      "name": "Bulgaria"
+    },
+    "BHR": {
+      "code": 48,
+      "name": "Bahrain"
+    },
+    "BHS": {
+      "code": 44,
+      "name": "Bahamas"
+    },
+    "BIH": {
+      "code": 70,
+      "name": "Bosnia Herzegovina"
+    },
+    "BLM": {
+      "code": 652,
+      "name": "Saint Barthélemy"
+    },
+    "BLR": {
+      "code": 112,
+      "name": "Belarus"
+    },
+    "BLZ": {
+      "code": 84,
+      "name": "Belize"
+    },
+    "BMU": {
+      "code": 60,
+      "name": "Bermuda"
+    },
+    "BOL": {
+      "code": 68,
+      "name": "Bolivia (Plurinational State of)",
+      "note": "Plurinational State of Bolivia"
+    },
+    "BRA": {
+      "code": 76,
+      "name": "Brazil"
+    },
+    "BRB": {
+      "code": 52,
+      "name": "Barbados"
+    },
+    "BRN": {
+      "code": 96,
+      "name": "Brunei Darussalam"
+    },
+    "BTN": {
+      "code": 64,
+      "name": "Bhutan"
+    },
+    "BWA": {
+      "code": 72,
+      "name": "Botswana"
+    },
+    "CAF": {
+      "code": 140,
+      "name": "Central African Rep.",
+      "note": "Central African Republic"
+    },
+    "CAN": {
+      "code": 124,
+      "name": "Canada"
+    },
+    "CHE": {
+      "code": 757,
+      "name": "Switzerland",
+      "note": "Switzerland, Liechtenstein"
+    },
+    "CHL": {
+      "code": 152,
+      "name": "Chile"
+    },
+    "CHN": {
+      "code": 156,
+      "name": "China"
+    },
+    "CIV": {
+      "code": 384,
+      "name": "Côte d'Ivoire"
+    },
+    "CMR": {
+      "code": 120,
+      "name": "Cameroon"
+    },
+    "COD": {
+      "code": 180,
+      "name": "Dem. Rep. of the Congo",
+      "note": "Democratic Republic of the Congo"
+    },
+    "COG": {
+      "code": 178,
+      "name": "Congo"
+    },
+    "COK": {
+      "code": 184,
+      "name": "Cook Isds",
+      "note": "Cook Islands"
+    },
+    "COL": {
+      "code": 170,
+      "name": "Colombia"
+    },
+    "COM": {
+      "code": 174,
+      "name": "Comoros"
+    },
+    "CPV": {
+      "code": 132,
+      "name": "Cabo Verde"
+    },
+    "CRI": {
+      "code": 188,
+      "name": "Costa Rica"
+    },
+    "CUB": {
+      "code": 192,
+      "name": "Cuba"
+    },
+    "CUW": {
+      "code": 531,
+      "name": "Curaçao"
+    },
+    "CYM": {
+      "code": 136,
+      "name": "Cayman Isds",
+      "note": "Cayman Islands"
+    },
+    "CYP": {
+      "code": 196,
+      "name": "Cyprus"
+    },
+    "CZE": {
+      "code": 203,
+      "name": "Czechia"
+    },
+    "DEU": {
+      "code": 276,
+      "name": "Germany"
+    },
+    "DJI": {
+      "code": 262,
+      "name": "Djibouti"
+    },
+    "DMA": {
+      "code": 212,
+      "name": "Dominica"
+    },
+    "DNK": {
+      "code": 208,
+      "name": "Denmark"
+    },
+    "DOM": {
+      "code": 214,
+      "name": "Dominican Rep.",
+      "note": "Dominican Republic"
+    },
+    "DZA": {
+      "code": 12,
+      "name": "Algeria"
+    },
+    "ECU": {
+      "code": 218,
+      "name": "Ecuador"
+    },
+    "EGY": {
+      "code": 818,
+      "name": "Egypt"
+    },
+    "ERI": {
+      "code": 232,
+      "name": "Eritrea"
+    },
+    "ESP": {
+      "code": 724,
+      "name": "Spain"
+    },
+    "EST": {
+      "code": 233,
+      "name": "Estonia"
+    },
+    "ETH": {
+      "code": 231,
+      "name": "Ethiopia"
+    },
+    "FIN": {
+      "code": 246,
+      "name": "Finland"
+    },
+    "FJI": {
+      "code": 242,
+      "name": "Fiji"
+    },
+    "FLK": {
+      "code": 238,
+      "name": "Falkland Isds (Malvinas)",
+      "note": "Falkland Islands (Malvinas)"
+    },
+    "FRA": {
+      "code": 251,
+      "name": "France",
+      "note": "France, Monaco"
+    },
+    "FRO": {
+      "code": 234,
+      "name": "Faroe Isds",
+      "note": "Faroe Islands"
+    },
+    "FSM": {
+      "code": 583,
+      "name": "FS Micronesia",
+      "note": "Federated State of Micronesia"
+    },
+    "GAB": {
+      "code": 266,
+      "name": "Gabon"
+    },
+    "GBR": {
+      "code": 826,
+      "name": "United Kingdom"
+    },
+    "GEO": {
+      "code": 268,
+      "name": "Georgia"
+    },
+    "GHA": {
+      "code": 288,
+      "name": "Ghana"
+    },
+    "GIB": {
+      "code": 292,
+      "name": "Gibraltar"
+    },
+    "GIN": {
+      "code": 324,
+      "name": "Guinea"
+    },
+    "GMB": {
+      "code": 270,
+      "name": "Gambia"
+    },
+    "GNB": {
+      "code": 624,
+      "name": "Guinea-Bissau"
+    },
+    "GNQ": {
+      "code": 226,
+      "name": "Equatorial Guinea"
+    },
+    "GRC": {
+      "code": 300,
+      "name": "Greece"
+    },
+    "GRD": {
+      "code": 308,
+      "name": "Grenada"
+    },
+    "GRL": {
+      "code": 304,
+      "name": "Greenland"
+    },
+    "GTM": {
+      "code": 320,
+      "name": "Guatemala"
+    },
+    "GUY": {
+      "code": 328,
+      "name": "Guyana"
+    },
+    "HKG": {
+      "code": 344,
+      "name": "China, Hong Kong SAR",
+      "note": "China, Hong Kong Special Administrative Region"
+    },
+    "HND": {
+      "code": 340,
+      "name": "Honduras"
+    },
+    "HRV": {
+      "code": 191,
+      "name": "Croatia"
+    },
+    "HTI": {
+      "code": 332,
+      "name": "Haiti"
+    },
+    "HUN": {
+      "code": 348,
+      "name": "Hungary"
+    },
+    "IDN": {
+      "code": 360,
+      "name": "Indonesia"
+    },
+    "IND": {
+      "code": 699,
+      "name": "India"
+    },
+    "IRL": {
+      "code": 372,
+      "name": "Ireland"
+    },
+    "IRN": {
+      "code": 364,
+      "name": "Iran"
+    },
+    "IRQ": {
+      "code": 368,
+      "name": "Iraq"
+    },
+    "ISL": {
+      "code": 352,
+      "name": "Iceland"
+    },
+    "ISR": {
+      "code": 376,
+      "name": "Israel"
+    },
+    "ITA": {
+      "code": 380,
+      "name": "Italy"
+    },
+    "JAM": {
+      "code": 388,
+      "name": "Jamaica"
+    },
+    "JOR": {
+      "code": 400,
+      "name": "Jordan"
+    },
+    "JPN": {
+      "code": 392,
+      "name": "Japan"
+    },
+    "KAZ": {
+      "code": 398,
+      "name": "Kazakhstan"
+    },
+    "KEN": {
+      "code": 404,
+      "name": "Kenya"
+    },
+    "KGZ": {
+      "code": 417,
+      "name": "Kyrgyzstan"
+    },
+    "KHM": {
+      "code": 116,
+      "name": "Cambodia"
+    },
+    "KIR": {
+      "code": 296,
+      "name": "Kiribati"
+    },
+    "KNA": {
+      "code": 659,
+      "name": "Saint Kitts and Nevis"
+    },
+    "KOR": {
+      "code": 410,
+      "name": "Rep. of Korea",
+      "note": "Republic of Korea"
+    },
+    "KWT": {
+      "code": 414,
+      "name": "Kuwait"
+    },
+    "LAO": {
+      "code": 418,
+      "name": "Lao People's Dem. Rep."
+    },
+    "LBN": {
+      "code": 422,
+      "name": "Lebanon"
+    },
+    "LBR": {
+      "code": 430,
+      "name": "Liberia"
+    },
+    "LBY": {
+      "code": 434,
+      "name": "Libya"
+    },
+    "LCA": {
+      "code": 662,
+      "name": "Saint Lucia"
+    },
+    "LKA": {
+      "code": 144,
+      "name": "Sri Lanka"
+    },
+    "LSO": {
+      "code": 426,
+      "name": "Lesotho"
+    },
+    "LTU": {
+      "code": 440,
+      "name": "Lithuania"
+    },
+    "LUX": {
+      "code": 442,
+      "name": "Luxembourg"
+    },
+    "LVA": {
+      "code": 428,
+      "name": "Latvia"
+    },
+    "MAC": {
+      "code": 446,
+      "name": "China, Macao SAR",
+      "note": "China, Macao Special Administrative Region"
+    },
+    "MAR": {
+      "code": 504,
+      "name": "Morocco"
+    },
+    "MDA": {
+      "code": 498,
+      "name": "Rep. of Moldova",
+      "note": "Republic of Moldova"
+    },
+    "MDG": {
+      "code": 450,
+      "name": "Madagascar"
+    },
+    "MDV": {
+      "code": 462,
+      "name": "Maldives"
+    },
+    "MEX": {
+      "code": 484,
+      "name": "Mexico"
+    },
+    "MHL": {
+      "code": 584,
+      "name": "Marshall Isds",
+      "note": "Marshall Islands"
+    },
+    "MKD": {
+      "code": 807,
+      "name": "North Macedonia"
+    },
+    "MLI": {
+      "code": 466,
+      "name": "Mali"
+    },
+    "MLT": {
+      "code": 470,
+      "name": "Malta"
+    },
+    "MMR": {
+      "code": 104,
+      "name": "Myanmar"
+    },
+    "MNE": {
+      "code": 499,
+      "name": "Montenegro"
+    },
+    "MNG": {
+      "code": 496,
+      "name": "Mongolia"
+    },
+    "MNP": {
+      "code": 580,
+      "name": "N. Mariana Isds",
+      "note": "Northern Mariana Islands"
+    },
+    "MOZ": {
+      "code": 508,
+      "name": "Mozambique"
+    },
+    "MRT": {
+      "code": 478,
+      "name": "Mauritania"
+    },
+    "MSR": {
+      "code": 500,
+      "name": "Montserrat"
+    },
+    "MTQ": {
+      "code": 474,
+      "name": "Martinique (Overseas France)"
+    },
+    "MUS": {
+      "code": 480,
+      "name": "Mauritius"
+    },
+    "MWI": {
+      "code": 454,
+      "name": "Malawi"
+    },
+    "MYS": {
+      "code": 458,
+      "name": "Malaysia"
+    },
+    "NAM": {
+      "code": 516,
+      "name": "Namibia"
+    },
+    "NCL": {
+      "code": 540,
+      "name": "New Caledonia"
+    },
+    "NER": {
+      "code": 562,
+      "name": "Niger"
+    },
+    "NGA": {
+      "code": 566,
+      "name": "Nigeria"
+    },
+    "NIC": {
+      "code": 558,
+      "name": "Nicaragua"
+    },
+    "NIU": {
+      "code": 570,
+      "name": "Niue"
+    },
+    "NLD": {
+      "code": 528,
+      "name": "Netherlands"
+    },
+    "NOR": {
+      "code": 579,
+      "name": "Norway",
+      "note": "Norway, Svalbard and Jan Mayen"
+    },
+    "NPL": {
+      "code": 524,
+      "name": "Nepal"
+    },
+    "NRU": {
+      "code": 520,
+      "name": "Naoero",
+      "note": "the Republic of Naoero"
+    },
+    "NZL": {
+      "code": 554,
+      "name": "New Zealand"
+    },
+    "OMN": {
+      "code": 512,
+      "name": "Oman"
+    },
+    "PAK": {
+      "code": 586,
+      "name": "Pakistan"
+    },
+    "PAN": {
+      "code": 591,
+      "name": "Panama"
+    },
+    "PER": {
+      "code": 604,
+      "name": "Peru"
+    },
+    "PHL": {
+      "code": 608,
+      "name": "Philippines"
+    },
+    "PLW": {
+      "code": 585,
+      "name": "Palau"
+    },
+    "PNG": {
+      "code": 598,
+      "name": "Papua New Guinea"
+    },
+    "POL": {
+      "code": 616,
+      "name": "Poland"
+    },
+    "PRK": {
+      "code": 408,
+      "name": "Dem. People's Rep. of Korea",
+      "note": "Democratic People's Republic of Korea"
+    },
+    "PRT": {
+      "code": 620,
+      "name": "Portugal"
+    },
+    "PRY": {
+      "code": 600,
+      "name": "Paraguay"
+    },
+    "PSE": {
+      "code": 275,
+      "name": "State of Palestine"
+    },
+    "PYF": {
+      "code": 258,
+      "name": "French Polynesia"
+    },
+    "QAT": {
+      "code": 634,
+      "name": "Qatar"
+    },
+    "ROU": {
+      "code": 642,
+      "name": "Romania"
+    },
+    "RUS": {
+      "code": 643,
+      "name": "Russian Federation"
+    },
+    "RWA": {
+      "code": 646,
+      "name": "Rwanda"
+    },
+    "SAU": {
+      "code": 682,
+      "name": "Saudi Arabia"
+    },
+    "SDN": {
+      "code": 729,
+      "name": "Sudan"
+    },
+    "SEN": {
+      "code": 686,
+      "name": "Senegal"
+    },
+    "SGP": {
+      "code": 702,
+      "name": "Singapore"
+    },
+    "SHN": {
+      "code": 654,
+      "name": "Saint Helena"
+    },
+    "SLB": {
+      "code": 90,
+      "name": "Solomon Isds",
+      "note": "Solomon Islands"
+    },
+    "SLE": {
+      "code": 694,
+      "name": "Sierra Leone"
+    },
+    "SLV": {
+      "code": 222,
+      "name": "El Salvador"
+    },
+    "SMR": {
+      "code": 674,
+      "name": "San Marino"
+    },
+    "SOM": {
+      "code": 706,
+      "name": "Somalia"
+    },
+    "SPM": {
+      "code": 666,
+      "name": "Saint Pierre and Miquelon"
+    },
+    "SRB": {
+      "code": 688,
+      "name": "Serbia"
+    },
+    "SSD": {
+      "code": 728,
+      "name": "South Sudan"
+    },
+    "STP": {
+      "code": 678,
+      "name": "Sao Tome and Principe"
+    },
+    "SUR": {
+      "code": 740,
+      "name": "Suriname"
+    },
+    "SVK": {
+      "code": 703,
+      "name": "Slovakia"
+    },
+    "SVN": {
+      "code": 705,
+      "name": "Slovenia"
+    },
+    "SWE": {
+      "code": 752,
+      "name": "Sweden"
+    },
+    "SWZ": {
+      "code": 748,
+      "name": "Eswatini",
+      "note": "the Kingdom of Eswatini"
+    },
+    "SXM": {
+      "code": 534,
+      "name": "Saint Maarten",
+      "note": "Saint Maarten (Dutch part)"
+    },
+    "SYC": {
+      "code": 690,
+      "name": "Seychelles"
+    },
+    "SYR": {
+      "code": 760,
+      "name": "Syria"
+    },
+    "TCA": {
+      "code": 796,
+      "name": "Turks and Caicos Isds",
+      "note": "Turks and Caicos Islands"
+    },
+    "TCD": {
+      "code": 148,
+      "name": "Chad"
+    },
+    "TGO": {
+      "code": 768,
+      "name": "Togo"
+    },
+    "THA": {
+      "code": 764,
+      "name": "Thailand"
+    },
+    "TJK": {
+      "code": 762,
+      "name": "Tajikistan"
+    },
+    "TKL": {
+      "code": 772,
+      "name": "Tokelau"
+    },
+    "TKM": {
+      "code": 795,
+      "name": "Turkmenistan"
+    },
+    "TLS": {
+      "code": 626,
+      "name": "Timor-Leste"
+    },
+    "TON": {
+      "code": 776,
+      "name": "Tonga"
+    },
+    "TTO": {
+      "code": 780,
+      "name": "Trinidad and Tobago"
+    },
+    "TUN": {
+      "code": 788,
+      "name": "Tunisia"
+    },
+    "TUR": {
+      "code": 792,
+      "name": "Türkiye"
+    },
+    "TUV": {
+      "code": 798,
+      "name": "Tuvalu"
+    },
+    "TZA": {
+      "code": 834,
+      "name": "United Rep. of Tanzania",
+      "note": "United Republic of Tanzania"
+    },
+    "UGA": {
+      "code": 800,
+      "name": "Uganda"
+    },
+    "UKR": {
+      "code": 804,
+      "name": "Ukraine"
+    },
+    "URY": {
+      "code": 858,
+      "name": "Uruguay"
+    },
+    "USA": {
+      "code": 842,
+      "name": "USA",
+      "note": "USA, Puerto Rico and US Virgin Islands"
+    },
+    "UZB": {
+      "code": 860,
+      "name": "Uzbekistan"
+    },
+    "VAT": {
+      "code": 336,
+      "name": "Holy See (Vatican City State)"
+    },
+    "VCT": {
+      "code": 670,
+      "name": "Saint Vincent and the Grenadines"
+    },
+    "VEN": {
+      "code": 862,
+      "name": "Venezuela"
+    },
+    "VGB": {
+      "code": 92,
+      "name": "Br. Virgin Isds",
+      "note": "British Virgin Islands"
+    },
+    "VNM": {
+      "code": 704,
+      "name": "Viet Nam"
+    },
+    "VUT": {
+      "code": 548,
+      "name": "Vanuatu"
+    },
+    "WLF": {
+      "code": 876,
+      "name": "Wallis and Futuna Isds",
+      "note": "Wallis and Futuna Islands"
+    },
+    "WSM": {
+      "code": 882,
+      "name": "Samoa"
+    },
+    "YEM": {
+      "code": 887,
+      "name": "Yemen"
+    },
+    "ZAF": {
+      "code": 710,
+      "name": "South Africa"
+    },
+    "ZMB": {
+      "code": 894,
+      "name": "Zambia"
+    },
+    "ZWE": {
+      "code": 716,
+      "name": "Zimbabwe"
+    }
+  }
+}

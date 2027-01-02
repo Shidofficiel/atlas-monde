@@ -1,0 +1,14 @@
+{
+  "countries": [
+    { "iso3": "FRA", "wave": 1 },
+    { "iso3": "CHE", "wave": 1 },
+    { "iso3": "USA", "wave": 1 },
+    { "iso3": "BRA", "wave": 1 },
+    { "iso3": "CHN", "wave": 1 },
+    { "iso3": "IND", "wave": 1 },
+    { "iso3": "JPN", "wave": 1 },
+    { "iso3": "SAU", "wave": 1 },
+    { "iso3": "ZAF", "wave": 1 },
+    { "iso3": "MAR", "wave": 1 }
+  ]
+}

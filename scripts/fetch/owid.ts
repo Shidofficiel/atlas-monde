@@ -1,6 +1,6 @@
 // Fetches the V-Dem "Regimes of the World" classification as published by Our World in Data
 // (political-regime.csv) and snapshots each country to data/raw/owid/<iso3>.json.
-// Usage: node scripts/fetch/owid.ts [ISO3...]   (defaults to the 10 MVP countries)
+// Usage: node scripts/fetch/owid.ts [ISO3...]   (defaults to the countries of data/countries.json)
 import { z } from "zod";
 import {
   type FetchFn,

@@ -183,7 +183,7 @@ describe("fetchCountryTrade", () => {
     const { fetch } = await replay();
     await expect(
       fetchCountryTrade("XXX", { fetch, refs: await refs(), now: NOW }),
-    ).rejects.toThrow(/No Comtrade reporter code/);
+    ).rejects.toThrow(/XXX : pas de déclarant Comtrade/);
   });
 });
 
@@ -214,7 +214,7 @@ describe("refreshComtrade", () => {
     await writeFile(join(dir, "CHE.json"), "previous\n");
     await expect(
       refreshComtrade(["FRA", "XXX"], { ...opts, fetch }, dir),
-    ).rejects.toThrow(/No Comtrade reporter code/);
+    ).rejects.toThrow(/XXX : pas de déclarant Comtrade/);
     expect(await readFile(join(dir, "CHE.json"), "utf8")).toBe("previous\n");
   });
 });
