@@ -143,7 +143,7 @@ Voies, 2 implémenteurs au plus. Voie A (`scripts/fetch`) : N1, N4, N12, N13. Vo
   Tests : message exact pour RUS, avec lien vers la source ; code inconnu : message générique ; la légende affiche 40 avec un index de 40. deps : N7. parallel-safe : yes.
 - [ ] **N9 Carte à 100 pays.** `src/map/layers/countries.ts`, tuiles et flèches des partenaires.
   Tests : 100 pays couverts donnent au plus 2 nœuds de halo ; Tab suit l'ordre alphabétique français ; un partenaire avec fiche ouvre sa fiche, un partenaire sans fiche n'est pas un lien ; e2e et budget verts. deps : N8, correctif de fluidité. parallel-safe : no (`src/map`).
-- [ ] **N10 Liens à l'échelle.** `scripts/check-links.ts` (`--changed-since`), `ci.yml`, `audit.yml` (30 min).
+- [x] **N10 Liens à l'échelle.** `scripts/check-links.ts` (`--changed-since`), `ci.yml`, `audit.yml` (30 min).
   Tests : 1 fiche ajoutée : seules ses nouvelles URL sont testées ; le mode complet teste tout ; au plus 2 requêtes à la fois par hôte (fausse horloge). deps : aucune. parallel-safe : yes (vs N4, N5).
 - [ ] **N11 Veille des dirigeants** (complète D5). `scripts/fetch/cia-leaders.ts`, `scripts/audit.ts`, `scripts/fetch/wikidata.ts` (P580, libellé et alias anglais).
   Tests : FRA : accord ; JPN (CIA 2025-05 avec Ishiba, Wikidata avec début 2025-10) : indéterminé, rien signalé ; CIA plus récente et différente : signalé ; réseau en panne : avertissement, pas d'issue. deps : N1. parallel-safe : no (`audit.ts`, vs N10 et D5).

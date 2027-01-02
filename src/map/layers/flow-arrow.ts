@@ -166,12 +166,24 @@ function listenToArrow(
     const { left, top, width } = hit.getBoundingClientRect();
     showAt(left + width / 2, top);
   };
-  hit.addEventListener("focus", showFromFocus);
-  hit.addEventListener("blur", hide);
-  hit.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") tooltip.hide();
+  // Échap ferme l'infobulle jusqu'au prochain focus : la fin d'un zoom ne la rouvre pas.
+  let dismissed = false;
+  hit.addEventListener("focus", () => {
+    dismissed = false;
+    showFromFocus();
   });
-  return showFromFocus;
+  hit.addEventListener("blur", () => {
+    dismissed = false;
+    hide();
+  });
+  hit.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    dismissed = true;
+    tooltip.hide();
+  });
+  return () => {
+    if (!dismissed) showFromFocus();
+  };
 }
 
 /** Au toucher il n'y a pas de « sortie » : l'infobulle reste jusqu'au prochain appui ailleurs. */

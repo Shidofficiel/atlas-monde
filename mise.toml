@@ -29,6 +29,10 @@ run = "node scripts/validate.ts"
 description = "Check every user-facing link of the registry and the fiches (network: 404/410/DNS fail, known bot-blocked 403 and 429 warn)"
 run = "node scripts/check-links.ts"
 
+[tasks."check-links:changed"]
+description = "Check only the user-facing links added or modified against origin/main (network; what `ci` runs, the full check stays in the weekly audit)"
+run = "node scripts/check-links.ts --changed-since origin/main"
+
 [tasks.audit]
 description = "Weekly audit (network): fiches older than 180 days and dead links; writes audit-report.md, empty when nothing to report"
 run = "node scripts/audit.ts audit-report.md"
@@ -77,7 +81,7 @@ run = "gitleaks git --redact --no-banner ."
 
 [tasks.ci]
 description = "Everything CI runs"
-depends = ["check", "build", "budget", "e2e", "secrets", "check-links"]
+depends = ["check", "build", "budget", "e2e", "secrets", "check-links:changed"]
 
 [tasks.screenshots]
 description = "Regenerate the README screenshots in docs/img (needs chromium, see e2e)"
