@@ -147,7 +147,7 @@ Voies, 2 implémenteurs au plus. Voie A (`scripts/fetch`) : N1, N4, N12, N13. Vo
   Tests : 1 fiche ajoutée : seules ses nouvelles URL sont testées ; le mode complet teste tout ; au plus 2 requêtes à la fois par hôte (fausse horloge). deps : aucune. parallel-safe : yes (vs N4, N5).
 - [ ] **N11 Veille des dirigeants** (complète D5). `scripts/fetch/cia-leaders.ts`, `scripts/audit.ts`, `scripts/fetch/wikidata.ts` (P580, libellé et alias anglais).
   Tests : FRA : accord ; JPN (CIA 2025-05 avec Ishiba, Wikidata avec début 2025-10) : indéterminé, rien signalé ; CIA plus récente et différente : signalé ; réseau en panne : avertissement, pas d'issue. deps : N1. parallel-safe : no (`audit.ts`, vs N10 et D5).
-- [ ] **N12 `mise run data:add -- ISO3`.** `scripts/add-country.ts`, `mise.toml`.
+- [x] **N12 `mise run data:add -- ISO3`.** `scripts/add-country.ts`, `mise.toml`.
   Tests : DEU avec des snapshots frais : seuls les fichiers de DEU sont écrits, puis le build ; snapshots de plus de 25 jours : « lancer data:refresh », rien n'est écrit ; pays non éligible : rien n'est écrit, et la ligne `withheld` est proposée. deps : N4, N7. parallel-safe : no (`mise.toml`).
 - [ ] **N13 FMI et Banque mondiale en lots.** `scripts/fetch/imf.ts` (2 appels au total), `worldbank.ts` (lot `A;B;C`).
   Tests : snapshots identiques hors `queryUrl` ; nombre d'appels indépendant du nombre de pays (FMI). deps : N1. parallel-safe : yes (vs N4).
