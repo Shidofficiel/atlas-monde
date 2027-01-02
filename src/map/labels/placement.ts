@@ -37,7 +37,7 @@ export type PlacedLabel = {
 const PROFILE_FONT_PX = 13;
 const OTHER_FONT_PX = 11;
 /** Largeur moyenne d'un caractère, en parts du corps : une estimation prudente, sans mesurer le DOM. */
-const CHARACTER_WIDTH = 0.6;
+const CHARACTER_WIDTH = 0.64;
 const LINE_HEIGHT = 1.3;
 /** Vide à garder autour de chaque texte, en pixels. */
 const MARGIN_PX = 2;
