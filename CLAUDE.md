@@ -24,6 +24,7 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 - `e2e/`: test Playwright. `.github/workflows/pages.yml`: déploiement Pages au push sur `main`.
 - `scripts/`: pipeline de données (fetch, build, validate), exécutés avec `node scripts/x.ts`.
 - `data/`: registre des sources, snapshots bruts. `public/`: géodonnées et fiches JSON générées.
+- `DESIGN.md`: langage visuel (palette, jetons, composants, budget), référence pour toute modification de l'interface.
 - `docs/plans/`: plans. `docs/decisions.md`: décisions non évidentes.
 
 ## Gotchas
