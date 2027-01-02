@@ -19,7 +19,8 @@ function scaled(value: number): string {
   for (const [factor, singular, plural] of SCALES) {
     if (value >= factor) {
       const n = value / factor;
-      return `${number(2).format(n)}${NBSP}${n >= 2 ? plural : singular}`;
+      const rounded = Math.round(n * 100) / 100;
+      return `${number(2).format(n)}${NBSP}${rounded >= 2 ? plural : singular}`;
     }
   }
   return number(0).format(value);
