@@ -76,6 +76,13 @@ describe("decide", () => {
     expect(entry.sentence).toContain("2024");
   });
 
+  it("dernier commerce en 2022 : deux ans avant la fenêtre, donc trade-not-reported", () => {
+    const e = evidence({ tradeLastYear: new Map([["RUS", 2022]]) });
+    const entry = withheld("RUS", e);
+    expect(entry.reason).toBe("trade-not-reported");
+    expect(entry.sentence).toContain("après 2022");
+  });
+
   it("aucun chiffre sur toute la recherche : dit les années cherchées", () => {
     const e = evidence({ tradeLastYear: new Map() });
     expect(withheld("RUS", e).sentence).toContain("de 2019 à 2026");
