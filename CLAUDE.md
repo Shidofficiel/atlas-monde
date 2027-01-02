@@ -10,12 +10,13 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 ## Commands (always through mise)
 
 - `mise run setup`: install deps
-- `mise run check`: lint, types and unit tests (before every commit)
+- `mise run check`: lint, types, dead code (knip) and unit tests (before every commit)
 - `mise run ci`: the full gate (before every PR)
 - `mise run test -- <pattern>`: run a single test
 - `mise run data:build`: rebuild `public/data/countries` from `data/raw` (offline). `mise run data:refresh`: download fresh snapshots (network, ~15 min) then rebuild
 - `mise run check-links`: dead-link check (network, part of `ci` only). `mise run audit`: weekly audit locally (stale fiches, dead links)
-- `mise run e2e`: Playwright smoke test on the production build (part of `ci`, not `check`); needs `npx playwright install --with-deps chromium` once
+- `mise run budget`: gzip size of the production build against the budget of `DESIGN.md` section 11 (part of `ci`)
+- `mise run e2e`: Playwright tests (smoke, axe accessibility) on the production build (part of `ci`, not `check`); needs `npx playwright install --with-deps chromium` once. `E2E_PORT=<port>` changes the preview port (default 4173) so parallel worktrees do not collide
 - `npm run dev`: Vite dev server (port 5173)
 
 ## Layout

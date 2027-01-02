@@ -156,13 +156,13 @@ Seules `transform`, `opacity`, `stroke-dashoffset` et `fill`/`stroke` (au repos)
 
 Vérifié en CI par `scripts/size-budget.ts` (tâche V13) ; toute valeur plus haute exige une entrée dans `docs/decisions.md`.
 
-| Mesure                  | Budget                                                        | Aujourd'hui     |
-| ----------------------- | ------------------------------------------------------------- | --------------- |
-| JS de la page carte     | ≤ 80 Ko gzip                                                  | 55 Ko           |
-| CSS (toutes feuilles)   | ≤ 15 Ko gzip                                                  | à mesurer en V3 |
-| Géodonnées              | inchangées, 145 Ko gzip                                       | 145 Ko          |
-| Police auto-hébergée    | ≤ 30 Ko, ou pile système                                      | pile système    |
-| Recalcul des étiquettes | ≤ 8 ms, une fois à la fin d'un zoom                           | n/a             |
-| Nœuds SVG               | un `<path>` par pays (240), au plus 240 étiquettes, 5 flèches | n/a             |
+| Mesure                  | Budget                                                        | Aujourd'hui  |
+| ----------------------- | ------------------------------------------------------------- | ------------ |
+| JS de la page carte     | ≤ 80 Ko gzip (script et modules préchargés de `index.html`)   | 67 Ko        |
+| CSS (toutes feuilles)   | ≤ 15 Ko gzip                                                  | 6 Ko         |
+| Géodonnées              | inchangées, 145 Ko gzip                                       | 145 Ko       |
+| Police auto-hébergée    | ≤ 30 Ko, ou pile système                                      | pile système |
+| Recalcul des étiquettes | ≤ 8 ms, une fois à la fin d'un zoom                           | n/a          |
+| Nœuds SVG               | un `<path>` par pays (240), au plus 240 étiquettes, 5 flèches | n/a          |
 
 Règles : pas de `filter` SVG ni `blur` animé sur la carte ; `backdrop-filter` limité aux 3 panneaux fixes ; pas d'animation de `fill` pendant un zoom ; `will-change: transform` seulement sur le groupe de la carte, pendant le zoom.

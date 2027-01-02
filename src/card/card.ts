@@ -8,7 +8,7 @@ import { createFlowsPanel, type FlowsPanel } from "./flows.ts";
 import { renderHeadline } from "./headline.ts";
 import { loadProfile } from "./load-profile.ts";
 
-export const STALE_BANNER_DAYS = 180;
+const STALE_BANNER_DAYS = 180;
 export const STALE_BANNER_TEXT = "Données potentiellement obsolètes";
 
 export type CardOptions = {

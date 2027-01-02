@@ -37,7 +37,9 @@ for (const { name, width, height } of VIEWPORTS) {
             document.documentElement.clientWidth,
       );
       expect(scrolls).toBe(false);
-      await expect(page.getByRole("note")).toBeInViewport();
+      await expect(
+        page.getByRole("complementary", { name: "Frontières de la carte" }),
+      ).toBeInViewport();
     });
 
     test("choisir un pays ouvre la fiche, Fermer la ferme et rend le focus au pays", async ({
@@ -63,7 +65,9 @@ for (const { name, width, height } of VIEWPORTS) {
 
 test("la ligne des frontières ouvre le texte complet", async ({ page }) => {
   await openMap(page);
-  const note = page.getByRole("note");
+  const note = page.getByRole("complementary", {
+    name: "Frontières de la carte",
+  });
   await note.getByRole("button", { name: "En savoir plus" }).click();
   await expect(note).toContainText("Cachemire");
   await page.keyboard.press("Escape");

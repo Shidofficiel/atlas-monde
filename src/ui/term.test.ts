@@ -9,7 +9,7 @@ let bubble: HTMLElement;
 function mount(element: HTMLElement): void {
   document.body.replaceChildren(element);
   const trigger = element.querySelector("button");
-  const text = element.querySelector<HTMLElement>("[role=status]");
+  const text = element.querySelector<HTMLElement>(".term-bubble");
   if (!trigger || !text) throw new Error("terme mal formé");
   button = trigger;
   bubble = text;
@@ -37,9 +37,14 @@ describe("createTerm", () => {
     expect(bubble.textContent).toBe(GLOSSARY.pib.definition);
   });
 
+  it("ne double pas l'annonce : la bulle n'est pas une zone live en plus d'être la description", () => {
+    expect(bubble.getAttribute("role")).toBeNull();
+    expect(bubble.closest("[aria-live]")).toBeNull();
+  });
+
   it("donne à chaque terme une bulle d'identifiant unique", () => {
     const other = createTerm("pib");
-    expect(other.querySelector("[role=status]")?.id).not.toBe(bubble.id);
+    expect(other.querySelector(".term-bubble")?.id).not.toBe(bubble.id);
   });
 
   it("un clic (ou un toucher, ou Entrée) ouvre puis referme la bulle", () => {

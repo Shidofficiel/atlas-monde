@@ -105,7 +105,7 @@ V1 passe en premier et seul sur le code, car il pose les frontières de modules 
   Tests : chaque terme du lexique apparaît sur la page Méthodologie ; chaque source du registre est toujours dans Crédits (test existant) ; axe sans violation sur les 2 pages. deps : V5, V3. parallel-safe : yes (vs V13).
 - [x] **V12 Scripts lisibles.** `scripts/build-profiles.ts` (641 lignes) découpé en `scripts/build/{measures,rankings,politics,io}.ts`, `scripts/fetch/comtrade.ts` en parse et fetch ; noms et petites fonctions, sans changement de sortie.
   Tests : `data:build` produit des octets identiques à main (test de déterminisme existant, plus une comparaison avec les fiches versionnées) ; tous les tests de scripts passent ; aucun fichier de plus de 250 lignes. deps : aucune. parallel-safe : yes (vs tout le front).
-- [ ] **V13 Garde-fous qualité.** `scripts/size-budget.ts` (dans `ci`), `e2e/a11y.spec.ts` (axe : carte, fiche ouverte, terme ouvert), `knip` dans `check`.
+- [x] **V13 Garde-fous qualité.** `scripts/size-budget.ts` (dans `ci`), `e2e/a11y.spec.ts` (axe : carte, fiche ouverte, terme ouvert), `knip` dans `check`.
   Tests : le budget échoue sur un bundle gonflé (fixture) ; axe sans violation « serious » ou « critical » ; knip ne trouve aucun export inutilisé. deps : V9. parallel-safe : yes (vs V11).
 - [ ] **V14 Relecture et décisions.** Passe finale de nommage et de code mort sur `src/`, entrées dans `docs/decisions.md` (thème, flèches, tabulation), README (captures).
   Tests : `mise run ci` vert ; knip vert. deps : V8 à V13. parallel-safe : no.

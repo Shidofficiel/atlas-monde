@@ -56,7 +56,7 @@ export function createSearch({
     class: "search-list",
   });
   listbox.hidden = true;
-  // Annonce le nombre de résultats. Pas de `role="status"` : celui de la fiche doit rester le premier de la page.
+  // Annonce le nombre de résultats. Pas de `role="status"` : la fiche a déjà le sien.
   const status = el("p", undefined, {
     "aria-live": "polite",
     class: "visually-hidden",

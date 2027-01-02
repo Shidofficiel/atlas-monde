@@ -6,7 +6,7 @@ export const httpsUrl = z
     message: "URL https requise",
   });
 
-export const isDate = (v: string): boolean => {
+const isDate = (v: string): boolean => {
   const d = new Date(`${v}T00:00:00Z`);
   return (
     /^\d{4}-\d{2}-\d{2}$/.test(v) &&

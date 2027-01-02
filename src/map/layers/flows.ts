@@ -8,7 +8,7 @@ import { describeArrow } from "../../flows/text.ts";
 import type { FlowTooltip } from "../flow-tooltip.ts";
 import { type ArrowSize, arrowShape, type Point } from "./arc.ts";
 
-export type FlowsState = {
+type FlowsState = {
   /** Les flèches à dessiner ; `null` quand aucun pays n'est choisi ou que sa fiche manque. */
   model: FlowModel | null;
   /** Partenaire à mettre en avant (survol d'une ligne de la fiche ou d'une flèche). */

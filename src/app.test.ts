@@ -49,7 +49,7 @@ describe("mountApp", () => {
   });
 
   it("affiche une ligne courte sur les frontières contestées, texte complet à la demande", () => {
-    const note = mount().querySelector<HTMLElement>('[role="note"]');
+    const note = mount().querySelector<HTMLElement>(".borders-line");
     expect(note?.textContent).toContain("Natural Earth");
     expect(note?.textContent).toContain("contest");
     const button = note?.querySelector("button");

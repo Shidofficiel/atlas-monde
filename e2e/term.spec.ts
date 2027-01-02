@@ -14,7 +14,7 @@ for (const { name, width, height } of viewports) {
     }) => {
       await page.goto("./");
       const button = page.getByRole("button", { name: "En savoir plus" });
-      const bubble = page.locator(".borders-line [role=status]");
+      const bubble = page.locator(".borders-line .term-bubble");
       await expect(bubble).toBeHidden();
 
       await button.focus();
@@ -33,7 +33,7 @@ for (const { name, width, height } of viewports) {
     test("un appui ailleurs referme la bulle", async ({ page }) => {
       await page.goto("./");
       await page.getByRole("button", { name: "En savoir plus" }).click();
-      const bubble = page.locator(".borders-line [role=status]");
+      const bubble = page.locator(".borders-line .term-bubble");
       await expect(bubble).toBeVisible();
       await page.mouse.click(width / 2, height / 3);
       await expect(bubble).toBeHidden();

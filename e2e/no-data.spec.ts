@@ -45,7 +45,7 @@ test("un clic sur un pays sans fiche affiche un message et n'ouvre pas la fiche"
 });
 
 test("la légende montre les deux états", async ({ page }) => {
-  const legend = page.getByRole("group", { name: "Légende" });
+  const legend = page.getByRole("complementary", { name: "Légende" });
   await expect(legend).toContainText("Fiche disponible");
   await expect(legend).toContainText("Pas de fiche");
 });
