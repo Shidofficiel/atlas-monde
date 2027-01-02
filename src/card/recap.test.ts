@@ -48,7 +48,7 @@ describe("résumé des échanges", () => {
     expect(recap.element.hidden).toBe(false);
     expect(recap.element.getAttribute("data-flow")).toBe("sells");
     expect(line(recap, "amount")).toBe(
-      "En 2025, ce pays a vendu à l'étranger pour environ 689 milliards de dollars US de produits (les services, comme le tourisme, ne sont pas comptés).",
+      "En 2025, ce pays a vendu à l'étranger pour environ 689 milliards de dollars US de produits (les services, comme le tourisme, ne sont pas comptés). Ce total est celui du groupe « France, Monaco », tel que l'ONU le déclare : il peut compter d'autres territoires que ce pays.",
     );
     expect(line(recap, "partners")).toBe(
       "Ses trois premiers clients : Allemagne (13,4 %), États-Unis (8,1 %), Italie (7,9 %).",
@@ -63,7 +63,7 @@ describe("résumé des échanges", () => {
     recap.update(fra, model(fra, "buys"));
     expect(recap.element.getAttribute("data-flow")).toBe("buys");
     expect(line(recap, "amount")).toBe(
-      "En 2025, ce pays a acheté à l'étranger pour environ 799 milliards de dollars US de produits (les services, comme le tourisme, ne sont pas comptés).",
+      "En 2025, ce pays a acheté à l'étranger pour environ 799 milliards de dollars US de produits (les services, comme le tourisme, ne sont pas comptés). Ce total est celui du groupe « France, Monaco », tel que l'ONU le déclare : il peut compter d'autres territoires que ce pays.",
     );
     expect(line(recap, "partners")).toBe(
       "Ses trois premiers fournisseurs : Allemagne (12,4 %), République populaire de Chine (10,6 %), États-Unis (7,9 %).",

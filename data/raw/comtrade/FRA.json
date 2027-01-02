@@ -2,6 +2,7 @@
   "sourceId": "comtrade",
   "iso3": "FRA",
   "reporterCode": 251,
+  "reporterNote": "France, Monaco",
   "refYear": 2025,
   "retrievedAt": "2027-01-02",
   "classification": "HS2022",
@@ -163,6 +164,11 @@
           "code": 899,
           "label": "Areas, nes",
           "valueUsd": 15987948536.76
+        },
+        {
+          "code": 251,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 8842870959.688
         },
         {
           "code": 490,

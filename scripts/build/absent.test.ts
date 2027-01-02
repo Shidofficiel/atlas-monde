@@ -187,7 +187,7 @@ describe("note du déclarant Comtrade", () => {
   });
 
   it("n'apparaît pas sans note dans le snapshot", () => {
-    const { exportsGoods } = buildProfile(raw("FRA"), ASOF).economy;
+    const { exportsGoods } = buildProfile(raw("JPN"), ASOF).economy;
     expect(exportsGoods).not.toHaveProperty("reporterNote");
   });
 });

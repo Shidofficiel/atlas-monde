@@ -62,7 +62,8 @@
         "deltaPct": 0.61,
         "tolerancePct": 10,
         "status": "ok"
-      }
+      },
+      "reporterNote": "France, Monaco"
     },
     "importsGoods": {
       "sourceId": "comtrade",
@@ -82,7 +83,8 @@
         "deltaPct": 1.08,
         "tolerancePct": 10,
         "status": "ok"
-      }
+      },
+      "reporterNote": "France, Monaco"
     },
     "topExports": {
       "sourceId": "comtrade",
@@ -274,6 +276,12 @@
           "label": "Areas, nes",
           "valueUsd": 15987948536.76,
           "sharePct": 2
+        },
+        {
+          "code": 251,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 8842870959.688,
+          "sharePct": 1.11
         },
         {
           "code": 490,

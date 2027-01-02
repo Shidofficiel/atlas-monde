@@ -58,9 +58,8 @@ describe("fetchTrade", () => {
       now: NOW,
     });
     for (const s of snapshots) {
-      const { reporterNote, ...rest } = s;
-      expect(rest).toEqual(await committed(s.iso3));
-      expect(reporterNote).toBeTypeOf("string");
+      expect(s).toEqual(await committed(s.iso3));
+      expect(s.reporterNote).toBeTypeOf("string");
     }
   });
 
