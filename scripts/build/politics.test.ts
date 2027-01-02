@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildProfile } from "../build-profiles.ts";
-import { MVP_ISO3 } from "../fetch/common.ts";
+import { loadCountries, publishedIso3 } from "../countries.ts";
 import { owidSnapshot } from "../fetch/owid.ts";
 import { BuildError } from "./shared.ts";
 import { ASOF, clone, raw } from "./test-support.ts";
+
+const PUBLISHED = publishedIso3(loadCountries());
 
 describe("buildProfile : politique", () => {
   it("régime : classification V-Dem de l'année la plus récente, code et libellé français", () => {
@@ -61,7 +63,7 @@ describe("buildProfile : politique", () => {
   });
 
   it("régime : recoupé avec le tableau 1 du Democracy Report 2026 de V-Dem (page 15)", () => {
-    for (const iso3 of MVP_ISO3) {
+    for (const iso3 of PUBLISHED) {
       const { regime } = buildProfile(raw(iso3), ASOF).politics;
       expect(regime.refYear).toBe(2025);
       expect(regime.note).toContain("Democracy Report 2026");
@@ -150,7 +152,7 @@ describe("buildProfile : politique", () => {
   });
 
   it("sans surcharge, aucun autre pays ne porte de note sur ses dirigeants", () => {
-    for (const iso3 of MVP_ISO3.filter((c) => c !== "SAU")) {
+    for (const iso3 of PUBLISHED.filter((c) => c !== "SAU")) {
       const p = buildProfile(raw(iso3), ASOF).politics;
       expect(p.headOfGovernment).not.toHaveProperty("note");
       expect(p.headOfState).not.toHaveProperty("note");

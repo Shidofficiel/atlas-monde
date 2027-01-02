@@ -125,7 +125,7 @@ Quand évoluer : plus de 100 pays, ou des 429 répétés depuis GitHub Actions :
 Voies, 2 implémenteurs au plus. Voie A (`scripts/fetch`) : N1, N4, N12, N13. Voie B (build, validation, front) : N2, N5, N7, N8, N3, N6, N9. N10 et N11 se placent là où une voie est libre.
 
 ## 6. Tasks
-- [ ] **N1 Registre des pays.** `data/countries.json`, `data/ref/comtrade-reporters.json`, `scripts/fetch/common.ts` (`MVP_ISO3` devient `loadCountries`), `comtrade.ts` (`REPORTER_CODES` vient de la référence), `build-profiles.ts`.
+- [x] **N1 Registre des pays.** `data/countries.json`, `data/ref/comtrade-reporters.json`, `scripts/fetch/common.ts` (`MVP_ISO3` devient `loadCountries`), `comtrade.ts` (`REPORTER_CODES` vient de la référence), `build-profiles.ts`.
   Tests : `data:build` donne les 10 fiches identiques à l'octet ; un ISO3 sans nom Natural Earth est refusé, un doublon aussi ; un `withheld` sans code connu est refusé ; IND donne 699 et FRA 251 ; la `reporterNote` est gardée. deps : aucune. parallel-safe : no (`comtrade.ts`).
 - [ ] **N2 Tableau V-Dem extrait.** `scripts/fetch/vdem-report.ts` (+ test, fixture des éléments de texte positionnés), `data/ref/vdem-report.json`, `data/ref/vdem-names.json`, `data/raw/vdem/`, `scripts/build/politics.ts`, `scripts/reference.ts`, `package.json`. `vdem-row.json` est retiré.
   Tests : 179 lignes ; les 10 anciennes cellules retrouvées ; SHA différent : échec ; classe dans la mauvaise colonne : échec ; nom inconnu : échec qui le nomme ; ISO3 en double : échec ; concordance < 95 % : échec ; désaccord : échec comme aujourd'hui. deps : aucune. parallel-safe : yes (vs N1).

@@ -2,14 +2,13 @@
 // the totals, the top 5 HS2 products and the top 5 partners of each flow, written to
 // data/raw/comtrade/<iso3>.json. `fetch` is injected and the parsers (comtrade-parse.ts)
 // are pure, so tests never touch the network.
-// Usage: node scripts/fetch/comtrade.ts [ISO3...]   (defaults to the 10 MVP countries)
+// Usage: node scripts/fetch/comtrade.ts [ISO3...]   (defaults to the countries of data/countries.json)
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { z } from "zod";
 import {
   type FetchFn,
   fetchJson,
-  type MVP_ISO3,
   parseIso3Args,
   writeSnapshots,
 } from "./common.ts";
@@ -22,6 +21,7 @@ import {
   parseTotal,
   type References,
 } from "./comtrade-parse.ts";
+import { parseReporters, reporterOf } from "./comtrade-reporters.ts";
 import {
   type ComtradeSnapshot,
   comtradeSnapshot,
@@ -32,20 +32,6 @@ export const COMTRADE_BASE =
 /** Oldest year accepted is the current year minus 3 (the validator's window). */
 const MAX_LAG_YEARS = 3;
 const MAX_RETRIES_429 = 3;
-
-/** Comtrade reporter codes (close to M49 but not equal: France is 251, USA 842). */
-export const REPORTER_CODES: Record<(typeof MVP_ISO3)[number], number> = {
-  FRA: 251,
-  CHE: 757,
-  USA: 842,
-  BRA: 76,
-  CHN: 156,
-  IND: 699,
-  JPN: 392,
-  SAU: 682,
-  ZAF: 710,
-  MAR: 504,
-};
 
 type QueryKind = "total" | "products" | "partners";
 type Query = {
@@ -168,11 +154,7 @@ export async function fetchCountryTrade(
   iso3: string,
   o: FetchOptions,
 ): Promise<ComtradeSnapshot> {
-  const reporterCode = (REPORTER_CODES as Record<string, number | undefined>)[
-    iso3
-  ];
-  if (reporterCode === undefined)
-    throw new Error(`No Comtrade reporter code for ${iso3}`);
+  const { code: reporterCode } = reporterOf(o.refs.reporters, iso3);
   const getRows = rowsFetcher(o);
   const thisYear = o.now.getUTCFullYear();
 
@@ -209,7 +191,10 @@ export async function loadReferences(root = "."): Promise<References> {
   const hs2 = z
     .object({ chapters: z.record(z.string(), z.string()) })
     .parse(await read("data/ref/hs2-fr.json"));
-  return { ...m49, chapters: hs2.chapters };
+  const reporters = parseReporters(
+    await read("data/ref/comtrade-reporters.json"),
+  );
+  return { ...m49, chapters: hs2.chapters, reporters };
 }
 
 /** Fetches every country, then writes all snapshots: one failure leaves them untouched. */

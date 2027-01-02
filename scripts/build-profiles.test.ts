@@ -14,9 +14,10 @@ import { join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { ASOF } from "./build/test-support.ts";
 import { buildAll } from "./build-profiles.ts";
-import { MVP_ISO3 } from "./fetch/common.ts";
+import { loadCountries, publishedIso3 } from "./countries.ts";
 import { validateAll } from "./validate.ts";
 
+const PUBLISHED = publishedIso3(loadCountries());
 const roots: string[] = [];
 /** Copie jetable des entrées du build (snapshots, géodonnées, registre, notes). */
 function sandbox(): string {
@@ -58,7 +59,7 @@ describe("buildAll", () => {
     expect(buildAll(root)).toEqual([]);
     const fresh = readAll(root);
     expect(Object.keys(fresh)).toEqual(
-      [...MVP_ISO3.map((c) => `${c}.json`), "index.json"].sort(),
+      [...PUBLISHED.map((c) => `${c}.json`), "index.json"].sort(),
     );
     expect(readAll(".")).toEqual(fresh);
   });
@@ -87,6 +88,47 @@ describe("buildAll", () => {
     expect(buildAll(root).join("\n")).toMatch(
       /XXX : surcharge inutilisée dans data\/editorial-overrides.json/,
     );
+  });
+
+  describe("registre des pays (data/countries.json)", () => {
+    const withCountries = (countries: unknown[]): string => {
+      const root = sandbox();
+      writeFileSync(
+        join(root, "data/countries.json"),
+        JSON.stringify({ countries }),
+      );
+      return root;
+    };
+    const published = PUBLISHED.map((iso3) => ({ iso3, wave: 1 }));
+
+    it("un ISO3 sans nom Natural Earth fait échouer le build sans rien écrire", () => {
+      const root = withCountries([...published, { iso3: "XXX", wave: 1 }]);
+      expect(buildAll(root).join("\n")).toMatch(/XXX.*Natural Earth/);
+      expect(existsSync(join(root, "public/data/countries"))).toBe(false);
+    });
+
+    it("un ISO3 en double fait échouer le build en le nommant", () => {
+      const root = withCountries([...published, { iso3: "FRA", wave: 2 }]);
+      expect(buildAll(root).join("\n")).toMatch(/FRA en double/);
+      expect(existsSync(join(root, "public/data/countries"))).toBe(false);
+    });
+
+    it("un pays retenu sans code de raison connu fait échouer le build", () => {
+      const root = withCountries([
+        ...published,
+        { iso3: "RUS", status: "withheld", reason: "sanctions" },
+      ]);
+      expect(buildAll(root).join("\n")).toMatch(/reason/);
+    });
+
+    it("un pays retenu n'a pas de fiche et n'entre pas dans l'index", () => {
+      const root = withCountries([
+        ...published,
+        { iso3: "RUS", status: "withheld", reason: "trade-not-reported" },
+      ]);
+      expect(buildAll(root)).toEqual([]);
+      expect(Object.keys(readAll(root))).not.toContain("RUS.json");
+    });
   });
 
   it("l'index liste les 10 pays avec leur nom français", () => {

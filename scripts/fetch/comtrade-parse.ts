@@ -1,5 +1,6 @@
 // Pure parsers of the UN Comtrade preview API: rows in, ranked facts out. No network here.
 import { z } from "zod";
+import type { Reporters } from "./comtrade-reporters.ts";
 import { TOP_N } from "./comtrade-snapshot.ts";
 
 export const SUM_TOLERANCE_PCT = 1;
@@ -17,6 +18,8 @@ export type References = {
   aggregates: Record<string, string>;
   /** HS2 chapter ("01".."97") -> official French title (data/ref/hs2-fr.json). */
   chapters: Record<string, string>;
+  /** ISO3 -> reporter code Comtrade asks for, and its note (data/ref/comtrade-reporters.json). */
+  reporters: Reporters;
 };
 
 const row = z.object({

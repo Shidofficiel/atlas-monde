@@ -2,25 +2,28 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { crossCheck } from "../../src/crosscheck.ts";
-import { latestNonNull, MVP_ISO3 } from "./common.ts";
+import { loadCountries, publishedIso3 } from "../countries.ts";
+import { latestNonNull } from "./common.ts";
 import { alignImf, imfSnapshot } from "./imf.ts";
 import { OWID_CSV_URL, owidSnapshot } from "./owid.ts";
 import { wikidataQueryUrl, wikidataSnapshot } from "./wikidata.ts";
 import { WB_INDICATORS, wbSnapshot } from "./worldbank.ts";
+
+const PUBLISHED = publishedIso3(loadCountries());
 
 const read = (dir: string, iso3: string): unknown =>
   JSON.parse(readFileSync(join("data/raw", dir, `${iso3}.json`), "utf8"));
 
 describe("snapshots versionnés (hors ligne)", () => {
   it.each(["worldbank", "imf", "owid", "wikidata"])(
-    "%s : un fichier par pays du MVP",
+    "%s : un fichier par pays publié",
     (dir) => {
       const files = readdirSync(join("data/raw", dir)).sort();
-      expect(files).toEqual(MVP_ISO3.map((c) => `${c}.json`).sort());
+      expect(files).toEqual(PUBLISHED.map((c) => `${c}.json`).sort());
     },
   );
 
-  it.each(MVP_ISO3)(
+  it.each(PUBLISHED)(
     "%s : snapshots valides, requête et date enregistrées",
     (iso3) => {
       const wb = wbSnapshot.parse(read("worldbank", iso3));
@@ -42,7 +45,7 @@ describe("snapshots versionnés (hors ligne)", () => {
     },
   );
 
-  it.each(MVP_ISO3)(
+  it.each(PUBLISHED)(
     "%s : PIB et population recoupés sur la même année",
     (iso3) => {
       const wb = wbSnapshot.parse(read("worldbank", iso3));
@@ -65,7 +68,7 @@ describe("snapshots versionnés (hors ligne)", () => {
     },
   );
 
-  it.each(MVP_ISO3)(
+  it.each(PUBLISHED)(
     "%s : politique, requête exacte et date enregistrées",
     (iso3) => {
       const owid = owidSnapshot.parse(read("owid", iso3));

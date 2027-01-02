@@ -1,6 +1,7 @@
 import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
+import { loadCountries, publishedIso3 } from "../countries.ts";
 
 export type FetchFn = (input: string) => Promise<Response>;
 
@@ -11,20 +12,6 @@ export const USER_AGENT =
 /** `fetch` that sends the generic User-Agent. */
 export const genericFetch: FetchFn = (input) =>
   fetch(input, { headers: { "User-Agent": USER_AGENT } });
-
-/** Les 10 pays du MVP (voir le plan). */
-export const MVP_ISO3 = [
-  "FRA",
-  "CHE",
-  "USA",
-  "BRA",
-  "CHN",
-  "IND",
-  "JPN",
-  "SAU",
-  "ZAF",
-  "MAR",
-] as const;
 
 export const observation = z.strictObject({
   year: z.number().int(),
@@ -85,8 +72,9 @@ export async function writeSnapshots(
 
 export const today = (): string => new Date().toISOString().slice(0, 10);
 
+/** The ISO3 given on the command line, or else every country that gets a fiche (data/countries.json). */
 export function parseIso3Args(args: string[]): string[] {
-  const list = args.length > 0 ? args : [...MVP_ISO3];
+  const list = args.length > 0 ? args : publishedIso3(loadCountries());
   for (const c of list) {
     if (!/^[A-Z]{3}$/.test(c)) throw new Error(`ISO3 invalide : ${c}`);
   }

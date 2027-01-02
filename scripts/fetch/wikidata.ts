@@ -1,6 +1,6 @@
 // Fetches the constitutional form (P122), head of state (P35) and head of government (P6)
 // from the Wikidata SPARQL endpoint and snapshots them to data/raw/wikidata/<iso3>.json.
-// Usage: node scripts/fetch/wikidata.ts [ISO3...]   (defaults to the 10 MVP countries)
+// Usage: node scripts/fetch/wikidata.ts [ISO3...]   (defaults to the countries of data/countries.json)
 import { z } from "zod";
 import {
   type FetchFn,

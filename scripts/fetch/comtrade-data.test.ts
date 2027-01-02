@@ -1,9 +1,10 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MVP_ISO3 } from "./common.ts";
-import { comtradeUrl, REPORTER_CODES } from "./comtrade.ts";
+import { loadCountries, publishedIso3 } from "../countries.ts";
+import { comtradeUrl } from "./comtrade.ts";
 import { refs } from "./comtrade-fixtures.ts";
+import { reporterOf } from "./comtrade-reporters.ts";
 import { comtradeSnapshot } from "./comtrade-snapshot.ts";
 
 describe("reference data", () => {
@@ -20,7 +21,7 @@ describe("reference data", () => {
   });
 
   it("cites its sources", async () => {
-    for (const file of ["hs2-fr", "m49-iso3"]) {
+    for (const file of ["hs2-fr", "m49-iso3", "comtrade-reporters"]) {
       const json = JSON.parse(
         await readFile(`data/ref/${file}.json`, "utf8"),
       ) as { source: { url: string; retrievedAt: string } };
@@ -29,10 +30,10 @@ describe("reference data", () => {
     }
   });
 
-  it("maps the reporter codes of the 10 MVP countries to their ISO3", async () => {
-    const { countries } = await refs();
-    expect(Object.keys(REPORTER_CODES).sort()).toEqual([...MVP_ISO3].sort());
-    for (const [iso3, code] of Object.entries(REPORTER_CODES)) {
+  it("has a reporter for every published country, and the area table agrees on its ISO3", async () => {
+    const { countries, reporters } = await refs();
+    for (const iso3 of publishedIso3(loadCountries())) {
+      const { code } = reporterOf(reporters, iso3);
       expect(countries[String(code)]).toBe(iso3);
     }
   });
