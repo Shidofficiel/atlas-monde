@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "id": "worldbank",
+      "name": "World Development Indicators",
+      "publisher": "Banque mondiale",
+      "license": "CC BY 4.0",
+      "methodologyUrl": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889386-developer-information-overview"
+    },
+    {
+      "id": "imf",
+      "name": "DataMapper (World Economic Outlook)",
+      "publisher": "Fonds monétaire international",
+      "license": "Conditions d'utilisation du FMI (réutilisation avec attribution)",
+      "methodologyUrl": "https://www.imf.org/external/datamapper/api/help"
+    },
+    {
+      "id": "comtrade",
+      "name": "UN Comtrade (API publique preview)",
+      "publisher": "Division de statistique des Nations unies",
+      "license": "Conditions d'utilisation UN Comtrade (attribution, pas de revente)",
+      "methodologyUrl": "https://comtradeplus.un.org/"
+    },
+    {
+      "id": "owid-vdem",
+      "name": "Regimes of the World (V-Dem), via Our World in Data",
+      "publisher": "V-Dem Institute, Our World in Data",
+      "license": "CC BY-SA 4.0",
+      "methodologyUrl": "https://ourworldindata.org/grapher/political-regime"
+    },
+    {
+      "id": "wikidata",
+      "name": "Wikidata (SPARQL)",
+      "publisher": "Wikimedia Foundation",
+      "license": "CC0 1.0",
+      "methodologyUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    }
+  ]
+}

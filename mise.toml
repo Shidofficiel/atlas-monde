@@ -17,9 +17,13 @@ run = "npx tsc --noEmit"
 [tasks.test]
 run = "npx vitest run"
 
+[tasks.validate]
+description = "Validate data/ registry and public/data fiches (offline, blocking)"
+run = "node scripts/validate.ts"
+
 [tasks.check]
 description = "Fast gate: run before every commit"
-depends = ["lint", "typecheck", "test"]
+depends = ["lint", "typecheck", "test", "validate"]
 
 [tasks.build]
 run = "npm run build --if-present"
