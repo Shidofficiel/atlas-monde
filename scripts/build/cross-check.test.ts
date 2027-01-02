@@ -99,7 +99,7 @@ describe("écart au-delà de 50 %", () => {
         "XXX.gdp": { refYear: 2025, deltaPct: 80, reviewedAt: "2027-01-02" },
       },
     };
-    expect(() => compareWith(209, notes)).toThrow(/relire/);
+    expect(() => compareWith(209, notes)).toThrow(/relire l'écart/);
   });
 
   it("une note humaine suffit à publier, quel que soit l'écart", () => {
@@ -120,5 +120,18 @@ describe("écart au-delà de 50 %", () => {
       },
     };
     expect(() => compareWith(140, notes)).toThrow(/inutile|supprimer/);
+  });
+
+  it("une relecture en plus d'une note humaine est refusée", () => {
+    const notes: EditorialNotes = {
+      ...noNotes,
+      crosscheck: {
+        "XXX.gdp": { refYear: 2025, deltaPct: 109, note: "Note écrite." },
+      },
+      acknowledged: {
+        "XXX.gdp": { refYear: 2025, deltaPct: 80, reviewedAt: "2027-01-02" },
+      },
+    };
+    expect(() => compareWith(209, notes)).toThrow(/relecture inutile/);
   });
 });

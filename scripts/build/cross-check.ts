@@ -73,7 +73,13 @@ function noteFor(
       );
     return undefined;
   }
-  if (editorial) return humanNote(noteKey, editorial, gap);
+  if (editorial) {
+    if (signedOff)
+      throw new BuildError(
+        `${noteKey} : relecture inutile, une note humaine existe déjà : la supprimer`,
+      );
+    return humanNote(noteKey, editorial, gap);
+  }
   if (gap.deltaPct > TEMPLATE_MAX_GAP_PCT) checkSignOff(noteKey, gap, notes);
   else if (signedOff)
     throw new BuildError(
