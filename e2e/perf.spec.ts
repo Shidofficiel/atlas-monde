@@ -18,6 +18,11 @@ async function openWithArrows(page: Page): Promise<void> {
     .waitFor();
   await page.locator('path[data-iso3="FRA"]').dispatchEvent("click");
   await expect(page.locator(".flow-hit")).toHaveCount(5);
+  // Le zoom qui cadre les flèches démarre à l'image suivante : sans cette attente, un test qui
+  // vérifie « la carte est au repos » le ferait avant que ce geste n'ait commencé.
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(resolve)),
+  );
 }
 
 /** Un cran de molette sur la carte, puis le dessin relevé dans la même tâche (le geste dure 150 ms de plus). */

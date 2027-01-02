@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type AppOptions, mountApp } from "./app.ts";
 import { parseCountries } from "./geo/countries.ts";
-import { trackHashListeners } from "./testing.ts";
+import { fakeProfile, trackHashListeners } from "./testing.ts";
 
 const countries = parseCountries(
   JSON.parse(readFileSync(resolve("public/geo/world-50m.topo.json"), "utf8")),
@@ -161,6 +161,28 @@ describe("lien direct", () => {
     expect(load).toHaveBeenLastCalledWith("JPN");
     goTo("");
     expect(cardIsOpen(root)).toBe(false);
+  });
+
+  it("une fiche qui finit de charger entre le retour arrière et son hashchange ne remet pas l'ancien pays dans l'adresse", async () => {
+    let finishJapan: (profile: ReturnType<typeof fakeProfile>) => void =
+      () => {};
+    const load = vi.fn<Load>(
+      (iso3) =>
+        new Promise((resolve) => {
+          if (iso3 === "JPN") finishJapan = resolve;
+        }),
+    );
+    mount(load);
+    goTo("#FRA");
+    goTo("#JPN");
+    const entries = history.length;
+    // Le navigateur a déjà reculé ; son `hashchange` n'est pas encore arrivé.
+    history.replaceState(null, "", "/#FRA");
+    finishJapan(fakeProfile());
+    await vi.waitFor(() => expect(load).toHaveBeenCalledTimes(2));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(location.hash).toBe("#FRA");
+    expect(history.length).toBe(entries);
   });
 
   it("un hash invalide reçu en cours de route ne ferme pas la fiche ouverte", () => {

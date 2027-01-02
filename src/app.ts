@@ -147,7 +147,14 @@ export function mountApp(
   };
   render(store.get());
   store.subscribe(render);
-  store.subscribe(({ selected }) => writeHash(selected));
+  // Seul un changement de pays écrit l'adresse. Sinon, une fiche qui finit de charger juste après
+  // un retour arrière (adresse déjà reculée, `hashchange` pas encore reçu) remettrait l'ancien pays.
+  let hashedCountry = store.get().selected;
+  store.subscribe(({ selected }) => {
+    if (selected === hashedCountry) return;
+    hashedCountry = selected;
+    writeHash(selected);
+  });
   /** Un lien (collé, retour arrière) : on ouvre ce pays, ou on ferme la fiche si le lien est vide. */
   const followLink = (iso3: string | null): void => {
     if (iso3 === store.get().selected) return;
