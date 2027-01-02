@@ -1,0 +1,51 @@
+/* Termes : un mot souligné en pointillé qui ouvre sa définition dans une bulle. */
+.term {
+  position: relative;
+  display: inline-block;
+}
+.term-button {
+  min-height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  color: var(--c-cyan);
+  font: inherit;
+  cursor: help;
+}
+.term-bubble {
+  position: absolute;
+  left: 0;
+  z-index: var(--z-popover);
+  width: max-content;
+  max-width: min(17.5rem, calc(100vw - 2 * var(--sp-2)));
+  padding: var(--sp-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-sm);
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: var(--lh);
+  text-align: left;
+  white-space: normal;
+}
+.term-bubble-below {
+  top: calc(100% + var(--sp-1));
+}
+.term-bubble-above {
+  bottom: calc(100% + var(--sp-1));
+}
+.term-bubble a {
+  color: var(--c-cyan);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .term-bubble:not([hidden]) {
+    animation: term-in var(--dur-fast) var(--ease-out);
+  }
+}
+@keyframes term-in {
+  from {
+    opacity: 0;
+  }
+}
