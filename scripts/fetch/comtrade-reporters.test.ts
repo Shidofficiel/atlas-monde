@@ -19,6 +19,12 @@ describe("reporters de référence (data/ref/comtrade-reporters.json)", () => {
     expect(reporterOf(reporters, "BRA").note).toBeUndefined();
   });
 
+  it("ignore une note qui n'est que le nom long du pays (aucun territoire de plus)", async () => {
+    const { reporters } = await refs();
+    expect(reporterOf(reporters, "KOR").note).toBeUndefined();
+    expect(reporterOf(reporters, "USA").note).toMatch(/Puerto Rico/);
+  });
+
   it("un code Comtrade ne désigne qu'un seul pays", async () => {
     const { reporters } = await refs();
     const codes = Object.values(reporters).map((r) => r.code);

@@ -62,8 +62,7 @@
         "deltaPct": 0.05,
         "tolerancePct": 10,
         "status": "ok"
-      },
-      "reporterNote": "Republic of Korea"
+      }
     },
     "importsGoods": {
       "sourceId": "comtrade",
@@ -83,8 +82,7 @@
         "deltaPct": 0.05,
         "tolerancePct": 10,
         "status": "ok"
-      },
-      "reporterNote": "Republic of Korea"
+      }
     },
     "topExports": {
       "sourceId": "comtrade",

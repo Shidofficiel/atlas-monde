@@ -38,7 +38,7 @@ const PROFILE_FONT_PX = 13;
 const OTHER_FONT_PX = 11;
 /** Largeur moyenne d'un caractère, en parts du corps : une estimation prudente, sans mesurer le DOM. */
 const CHARACTER_WIDTH = 0.6;
-const LINE_HEIGHT = 1.2;
+const LINE_HEIGHT = 1.4;
 /** Vide à garder autour de chaque texte, en pixels. */
 const MARGIN_PX = 2;
 /** Au-dessous de la largeur de cet écran, la carte est celle d'un téléphone. */

@@ -11,21 +11,11 @@ test("seuls les pays avec fiche sont dans l'ordre de tabulation", async ({
   const tabbable = await page
     .locator('path.country:not([tabindex="-1"])')
     .evaluateAll((paths) => paths.map((p) => p.getAttribute("data-iso3")));
-  expect(tabbable.sort()).toEqual(
-    [
-      "BRA",
-      "CHE",
-      "CHN",
-      "FRA",
-      "IND",
-      "JPN",
-      "MAR",
-      "SAU",
-      "USA",
-      "ZAF",
-    ].sort(),
+  expect(tabbable).toHaveLength(40);
+  expect(tabbable).toEqual(
+    expect.arrayContaining(["FRA", "DEU", "SAU", "PER"]),
   );
-  await expect(page.locator('path[data-iso3="DEU"]')).toHaveAttribute(
+  await expect(page.locator('path[data-iso3="AUT"]')).toHaveAttribute(
     "aria-disabled",
     "true",
   );
@@ -34,9 +24,9 @@ test("seuls les pays avec fiche sont dans l'ordre de tabulation", async ({
 test("un clic sur un pays sans fiche affiche un message et n'ouvre pas la fiche", async ({
   page,
 }) => {
-  await page.locator('path[data-iso3="DEU"]').click({ force: true });
+  await page.locator('path[data-iso3="AUT"]').click({ force: true });
   await expect(page.locator(".toast")).toHaveText(
-    "Allemagne : pas encore de fiche.",
+    "Autriche : pas encore de fiche.",
   );
   await expect(
     page.getByRole("complementary", { name: "Fiche du pays" }),
@@ -66,6 +56,6 @@ test("un pays vérifié dit pourquoi, avec la source", async ({ page }) => {
 
 test("la légende montre les deux états", async ({ page }) => {
   const legend = page.getByRole("complementary", { name: "Légende" });
-  await expect(legend).toContainText("Fiche disponible (10 pays)");
+  await expect(legend).toContainText("Fiche disponible (40 pays)");
   await expect(legend).toContainText("Pas de fiche");
 });
