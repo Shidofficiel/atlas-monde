@@ -1,10 +1,12 @@
 import { parseHash, watchHash, writeHash } from "./app/hash.ts";
 import { createStore } from "./app/store.ts";
 import { type CardOptions, createCard } from "./card/card.ts";
+import { createFlowToggle } from "./card/flow-toggle.ts";
 import { el } from "./dom.ts";
 import { createFlowModelSelector, type Flow } from "./flows/model.ts";
 import { type Country, indexByIso3 } from "./geo/countries.ts";
 import { createMap } from "./map/map.ts";
+import { restoreMinimalMotion } from "./motion.ts";
 import "./styles/base.css";
 import "./styles/card.css";
 import "./styles/flows.css";
@@ -18,6 +20,7 @@ import { createBordersLine } from "./ui/borders-line.ts";
 import { createCardFrame } from "./ui/card-frame.ts";
 import { createFlowsLegend } from "./ui/flows-legend.ts";
 import { createLegend } from "./ui/legend.ts";
+import { createMotionToggle } from "./ui/motion-toggle.ts";
 import { createSearch } from "./ui/search.ts";
 import { createToast } from "./ui/toast.ts";
 import { createTopbar } from "./ui/topbar.ts";
@@ -51,32 +54,38 @@ export function mountApp(
     flow: "sells",
     highlight: null,
   });
+  restoreMinimalMotion();
   const mapHost = el("main", undefined, { class: "map-host" });
   const card = createCardFrame({ onClose: closeCard });
+  const flowToggle = createFlowToggle((flow) =>
+    store.set({ flow, highlight: null }),
+  );
+  card.toolbar.append(flowToggle.element);
   const toast = createToast();
   const legend = createLegend();
   const flowsLegend = createFlowsLegend();
   legend.append(flowsLegend.element);
+  const topbar = createTopbar(
+    createSearch({
+      countries,
+      coverage: () => store.get().coverage,
+      onChoose: openCountry,
+    }),
+  );
+  const bordersLine = createBordersLine();
   root.replaceChildren(
-    createTopbar(
-      createSearch({
-        countries,
-        coverage: () => store.get().coverage,
-        onChoose: openCountry,
-      }),
-    ),
+    topbar,
     mapHost,
     card.element,
     card.status,
     legend,
-    createBordersLine(),
+    bordersLine,
     toast.element,
   );
 
   const cardContent = createCard(card.body, {
     ...cardOptions,
     onProfile: (profile) => store.set({ profile }),
-    onFlowChange: (flow) => store.set({ flow, highlight: null }),
     onFlowHighlight: (highlight) => store.set({ highlight }),
   });
   const byIso3 = indexByIso3(countries);
@@ -108,6 +117,12 @@ export function mountApp(
     onSelect: selectCountry,
     onFlowHighlight: (highlight) => store.set({ highlight }),
     onUnavailable: notifyUnavailable,
+    // Le zoom vers un pays garde ses flèches hors de ces zones.
+    obstacles: () =>
+      [topbar, card.element, bordersLine]
+        .filter((element) => !element.hidden)
+        .map((element) => element.getBoundingClientRect()),
+    extraControls: [createMotionToggle()],
   });
 
   const flowModel = createFlowModelSelector(map.hasShape);
@@ -142,6 +157,7 @@ export function mountApp(
     }
     map.setFlows(flows, highlight);
     cardContent.setFlows(flows);
+    flowToggle.update(flows?.flow ?? null);
     flowsLegend.update(flows);
   };
   render(store.get());

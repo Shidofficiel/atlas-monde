@@ -21,19 +21,14 @@ const text = (node: Element | null) =>
     .replace(/\u00a0/g, " ")
     .trim();
 
-const onFlowChange = vi.fn();
 const onHighlight = vi.fn();
 let panel: FlowsPanel;
 
 beforeEach(() => {
-  onFlowChange.mockClear();
   onHighlight.mockClear();
-  panel = createFlowsPanel({ onFlowChange, onHighlight });
+  panel = createFlowsPanel({ onHighlight });
   document.body.replaceChildren(panel.element);
 });
-
-const toggle = (flow: Flow) =>
-  panel.element.querySelector<HTMLButtonElement>(`button[data-flow="${flow}"]`);
 
 describe("panneau des échanges", () => {
   it("est masqué sans modèle", () => {
@@ -41,30 +36,15 @@ describe("panneau des échanges", () => {
     expect(panel.element.hidden).toBe(true);
   });
 
-  it("propose Ventes et Achats, avec l'actif marqué", () => {
+  it("dit dans quel sens partent les flèches", () => {
     panel.update(model("FRA"));
-    expect(panel.element.hidden).toBe(false);
-    expect(toggle("sells")?.textContent).toContain("Ventes");
-    expect(toggle("buys")?.textContent).toContain("Achats");
-    expect(toggle("sells")?.getAttribute("aria-pressed")).toBe("true");
-    expect(toggle("buys")?.getAttribute("aria-pressed")).toBe("false");
+    expect(text(panel.element.querySelector(".flow-caption"))).toContain(
+      "partent de ce pays",
+    );
     panel.update(model("FRA", "buys"));
-    expect(toggle("buys")?.getAttribute("aria-pressed")).toBe("true");
-  });
-
-  it("cliquer sur l'autre sens prévient l'application, cliquer sur l'actif ne fait rien", () => {
-    panel.update(model("FRA"));
-    toggle("sells")?.click();
-    expect(onFlowChange).not.toHaveBeenCalled();
-    toggle("buys")?.click();
-    expect(onFlowChange).toHaveBeenCalledExactlyOnceWith("buys");
-  });
-
-  it("le bouton actif garde le focus quand le modèle change", () => {
-    panel.update(model("FRA"));
-    toggle("buys")?.focus();
-    panel.update(model("FRA", "buys"));
-    expect(document.activeElement).toBe(toggle("buys"));
+    expect(text(panel.element.querySelector(".flow-caption"))).toContain(
+      "arrivent à ce pays",
+    );
   });
 
   it("liste les 5 partenaires dans l'ordre, avec leur part", () => {

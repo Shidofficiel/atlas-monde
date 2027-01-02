@@ -3,8 +3,11 @@ import type { MapZoom } from "./zoom.ts";
 
 const ZOOM_STEP = 2;
 
-/** Boutons de zoom, utilisables au clavier. */
-export function createZoomControls(zoom: MapZoom): HTMLElement {
+/** Boutons de zoom, utilisables au clavier, suivis des boutons `extra` (réglages de l'utilisateur). */
+export function createZoomControls(
+  zoom: MapZoom,
+  extra: readonly HTMLElement[] = [],
+): HTMLElement {
   const toolbar = el("div", undefined, { class: "map-controls" });
   const buttons: [symbol: string, label: string, action: () => void][] = [
     ["+", "Zoom avant", () => zoom.zoomBy(ZOOM_STEP)],
@@ -19,5 +22,6 @@ export function createZoomControls(zoom: MapZoom): HTMLElement {
     button.addEventListener("click", action);
     toolbar.append(button);
   }
+  toolbar.append(...extra);
   return toolbar;
 }

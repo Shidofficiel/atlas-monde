@@ -9,6 +9,8 @@ export type CardFrame = {
    */
   status: HTMLElement;
   announce: (message: string) => void;
+  /** En-tête de la fiche, à gauche du bouton Fermer : de la place pour des commandes. */
+  toolbar: HTMLElement;
   /** Là où se rend le contenu de la fiche. */
   body: HTMLElement;
   setOpen: (open: boolean) => void;
@@ -28,8 +30,11 @@ export function createCardFrame(options: { onClose: () => void }): CardFrame {
   });
   const close = el("button", "Fermer", { type: "button", class: "card-close" });
   close.addEventListener("click", options.onClose);
+  const toolbar = el("div", undefined, { class: "card-toolbar" });
+  const header = el("div", undefined, { class: "card-header" });
+  header.append(toolbar, close);
   const body = el("div", undefined, { class: "card-body" });
-  element.append(close, body);
+  element.append(header, body);
   element.addEventListener("keydown", (event) => {
     if (event.key === "Escape") options.onClose();
   });
@@ -40,6 +45,7 @@ export function createCardFrame(options: { onClose: () => void }): CardFrame {
     announce: (message) => {
       status.textContent = message;
     },
+    toolbar,
     body,
     setOpen: (open) => {
       element.hidden = !open;

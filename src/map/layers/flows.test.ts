@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildFlowModel, type FlowModel } from "../../flows/model.ts";
 import { parseCountries } from "../../geo/countries.ts";
 import { countryProfile } from "../../schema/profile.ts";
@@ -253,4 +253,83 @@ describe("les 10 vraies fiches", () => {
       }
     },
   );
+});
+
+describe("infobulle pendant un zoom", () => {
+  it("la flèche qui a le focus retrouve son infobulle quand le zoom s'arrête", () => {
+    layer.update({ model: model("FRA"), highlight: null });
+    const [first] = hits();
+    first?.focus();
+    expect(tooltip.element.hidden).toBe(false);
+    layer.setPixelSize(0.9); // le zoom bouge : l'infobulle se masque
+    expect(tooltip.element.hidden).toBe(true);
+    layer.showFocusedTooltip();
+    expect(tooltip.element.hidden).toBe(false);
+  });
+
+  it("ne montre rien quand aucune flèche n'a le focus", () => {
+    layer.update({ model: model("FRA"), highlight: null });
+    layer.setPixelSize(0.9);
+    layer.showFocusedTooltip();
+    expect(tooltip.element.hidden).toBe(true);
+  });
+});
+
+describe("apparition des flèches", () => {
+  const allowDrawing = (): void => {
+    document.documentElement.style.setProperty("--dur-draw", "600ms");
+  };
+  afterEach(() => document.documentElement.removeAttribute("style"));
+
+  const bodies = () => [...group.querySelectorAll<SVGGElement>(".flow-body")];
+
+  it("sans mouvement, les flèches sont là d'un coup : ni masque ni tracé", () => {
+    layer.update({ model: model("FRA"), highlight: null });
+    expect(group.querySelectorAll("mask")).toHaveLength(0);
+    expect(bodies().every((body) => !body.hasAttribute("mask"))).toBe(true);
+  });
+
+  it("avec mouvement, chaque flèche est masquée et se dévoile à son tour", () => {
+    allowDrawing();
+    layer.update({ model: model("FRA"), highlight: null });
+    expect(group.querySelectorAll("mask")).toHaveLength(5);
+    const orders = [...group.querySelectorAll<SVGGElement>(".flow")].map((f) =>
+      f.style.getPropertyValue("--order"),
+    );
+    expect(orders).toEqual(["0", "1", "2", "3", "4"]);
+    for (const body of bodies()) {
+      const id = body.getAttribute("mask")?.replace(/^url\(#|\)$/g, "");
+      expect(group.querySelector(`mask#${id}`)).not.toBeNull();
+    }
+  });
+
+  it("le masque dessine le même tracé que la flèche, pour la dévoiler de bout en bout", () => {
+    allowDrawing();
+    layer.update({ model: model("FRA"), highlight: null });
+    const reveal = group.querySelector(".flow-reveal");
+    expect(reveal?.getAttribute("pathLength")).toBe("1");
+    expect(reveal?.getAttribute("d")).toBe(
+      group.querySelector(".flow-line")?.getAttribute("d"),
+    );
+  });
+
+  it("une fois dessinée, la flèche n'a plus de masque", () => {
+    allowDrawing();
+    layer.update({ model: model("FRA"), highlight: null });
+    const [first] = group.querySelectorAll(".flow-reveal");
+    first?.dispatchEvent(new Event("animationend"));
+    expect(bodies()[0]?.hasAttribute("mask")).toBe(false);
+    expect(group.querySelectorAll("mask")).toHaveLength(4);
+  });
+
+  it("le masque suit le zoom : son trait garde la même épaisseur à l'écran", () => {
+    allowDrawing();
+    layer.update({ model: model("FRA"), highlight: null });
+    const width = () =>
+      Number(group.querySelector(".flow-reveal")?.getAttribute("stroke-width"));
+    layer.setPixelSize(1);
+    const wide = width();
+    layer.setPixelSize(0.25);
+    expect(width()).toBeCloseTo(wide / 4, 6);
+  });
 });

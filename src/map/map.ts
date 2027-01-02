@@ -1,9 +1,16 @@
 import { geoPath } from "d3-geo";
+import type { ZoomTransform } from "d3-zoom";
 import { svgEl } from "../dom.ts";
 import type { FlowModel } from "../flows/model.ts";
 import type { Country } from "../geo/countries.ts";
 import { createZoomControls } from "./controls.ts";
 import { createFlowTooltip } from "./flow-tooltip.ts";
+import {
+  fitTransform,
+  flowFramePoints,
+  insetsFromObstacles,
+  type Rect,
+} from "./frame.ts";
 import { createHatch } from "./hatch.ts";
 import { labelView } from "./labels/placement.ts";
 import { labelSite } from "./labels/site.ts";
@@ -29,6 +36,14 @@ export type MapOptions = {
   onUnavailable?: (iso3: string) => void;
   /** Appelé quand le survol ou le focus d'une flèche change : l'ISO3 du partenaire, ou `null`. */
   onFlowHighlight?: (iso3: string | null) => void;
+  /**
+   * Ce qui flotte au-dessus de la carte (barre du haut, fiche, ligne des frontières ;
+   * les boutons de zoom, eux, sont connus de la carte) : le zoom vers un pays garde
+   * ses flèches hors de ces zones.
+   */
+  obstacles?: () => readonly Rect[];
+  /** Boutons de l'utilisateur à ranger avec les boutons de zoom. */
+  extraControls?: readonly HTMLElement[];
 };
 
 export type MapController = {
@@ -83,13 +98,20 @@ export function createMap(
     },
     onEnd: () => {
       // Un simple clic termine aussi un « zoom » : rien à replacer s'il n'a rien bougé.
-      if (hasMoved) relayoutLabels();
+      if (hasMoved) {
+        relayoutLabels();
+        flowsLayer.showFocusedTooltip();
+      }
       hasMoved = false;
       labelsLayer.setMoving(false);
     },
   });
 
   let selected: string | null = null;
+  /** Les flèches sur lesquelles la vue est cadrée ; `null` tant que la vue est celle de départ. */
+  let framedModel: FlowModel | null = null;
+  /** La vue choisie par le cadrage : tant qu'elle est intacte, l'utilisateur n'a pas touché à la carte. */
+  let framedView: ZoomTransform | null = null;
   let coverage: ReadonlySet<string> | null = null;
 
   const countriesLayer = createCountriesLayer(countries, toPath, {
@@ -111,6 +133,10 @@ export function createMap(
   function select(iso3: string | null): void {
     selected = iso3 !== null && byIso3.has(iso3) ? iso3 : null;
     updateLayers();
+    if (selected === null && framedModel !== null) {
+      framedModel = null;
+      zoom.reset();
+    }
   }
 
   function setCoverage(next: ReadonlySet<string> | null): void {
@@ -126,6 +152,32 @@ export function createMap(
 
   function setFlows(model: FlowModel | null, highlight: string | null): void {
     flowsLayer.update({ model, highlight });
+    if (model !== null && model !== framedModel) frame(model);
+  }
+
+  /** Zoome sur le pays et ses flèches, dans la part de l'écran que rien ne recouvre. */
+  function frame(model: FlowModel): void {
+    framedModel = model;
+    const viewport = zoom.viewport();
+    const insets = insetsFromObstacles(viewport, [
+      ...(options.obstacles?.() ?? []),
+      controls.getBoundingClientRect(),
+    ]);
+    framedView = fitTransform(
+      flowFramePoints(model, anchors),
+      viewport,
+      insets,
+    );
+    zoom.moveTo(framedView);
+  }
+
+  /** Un changement de taille recadre la vue, sauf si l'utilisateur l'a déplacée depuis. */
+  function reframeAfterResize(): void {
+    if (framedModel === null || framedView === null) return;
+    const { k, x, y } = zoom.transform();
+    if (k === framedView.k && x === framedView.x && y === framedView.y) {
+      frame(framedModel);
+    }
   }
 
   /** Les pointes de flèche gardent leur taille à l'écran, quel que soit le zoom. */
@@ -144,7 +196,7 @@ export function createMap(
     options.onSelect?.(selected);
   }
 
-  const controls = createZoomControls(zoom);
+  const controls = createZoomControls(zoom, options.extraControls);
   host.append(controls, svg);
   // Hors de `host`, qui forme son propre empilement : l'infobulle passerait sous la fiche.
   (host.parentElement ?? host).append(flowTooltip.element);
@@ -155,6 +207,7 @@ export function createMap(
   const relayoutOnResize = debounced(() => {
     relayoutLabels();
     syncFlowSize();
+    reframeAfterResize();
   }, RESIZE_DELAY_MS);
   window.addEventListener("resize", relayoutOnResize);
 

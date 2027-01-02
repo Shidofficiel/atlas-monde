@@ -1,6 +1,13 @@
 /* Flèches du commerce. Ventes : ambre, trait plein. Achats : cyan, pointillés. */
 .flow {
   --flow-color: var(--c-amber);
+  /* Quand la flèche commence à se dessiner (voir « Apparition » plus bas). */
+  --draw-delay: calc(
+    var(--dur-zoom) *
+    0.5 +
+    var(--order, 0) *
+    var(--dur-stagger)
+  );
   opacity: 0.9;
   transition: opacity var(--dur-fast) var(--ease-out);
 }
@@ -58,6 +65,39 @@
 @media (prefers-reduced-motion: reduce) {
   .flow-pulse {
     display: none;
+  }
+}
+:root[data-motion="reduced"] .flow-pulse {
+  display: none;
+}
+
+/*
+ * Apparition : le zoom a fait la moitié de son chemin, la flèche se dessine de son
+ * départ à son arrivée (le masque `.flow-reveal` se remplit), puis la pointe apparaît.
+ * Les flèches se suivent à 60 ms d'écart.
+ */
+.flow-reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1 1;
+  animation: flow-draw var(--dur-draw) var(--ease-out) var(--draw-delay)
+    backwards;
+}
+@keyframes flow-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.flow-head {
+  animation: flow-head-in var(--dur-fast) var(--ease-out)
+    calc(var(--draw-delay) + var(--dur-draw)) backwards;
+}
+@keyframes flow-head-in {
+  from {
+    opacity: 0;
   }
 }
 
@@ -167,17 +207,23 @@
 .flows-panel[hidden] {
   display: none;
 }
+/* Bascule Ventes / Achats, compacte : elle tient dans l'en-tête de la fiche. */
 .flow-toggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: inline-grid;
+  grid-template-columns: auto auto;
   gap: var(--sp-1);
   padding: var(--sp-1);
   background: var(--c-surface);
   border: 1px solid var(--c-edge);
   border-radius: var(--r-sm);
 }
+.flow-toggle[hidden] {
+  display: none;
+}
 .flow-toggle-button {
-  min-height: 44px;
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 var(--sp-3);
   background: transparent;
   border: 0;
   border-radius: var(--r-sm);
@@ -195,6 +241,11 @@
 .flow-toggle-button[data-flow="buys"][aria-pressed="true"] {
   color: var(--c-on-accent);
   background: var(--c-cyan);
+}
+@media (max-width: 719px) {
+  .flow-toggle-button {
+    min-height: 44px;
+  }
 }
 .flow-caption {
   margin: var(--sp-2) 0;

@@ -74,6 +74,7 @@
   --dur-draw: 600ms;
   --dur-zoom: 750ms;
   --dur-flow: 2400ms;
+  --dur-stagger: 60ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -83,6 +84,7 @@
   }
 }
 
+/* Mouvement réduit : demandé par l'appareil, ou choisi dans la page (voir src/motion.ts). */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --dur-fast: 0ms;
@@ -90,5 +92,14 @@
     --dur-draw: 0ms;
     --dur-zoom: 0ms;
     --dur-flow: 0ms;
+    --dur-stagger: 0ms;
   }
+}
+:root[data-motion="reduced"] {
+  --dur-fast: 0ms;
+  --dur-base: 0ms;
+  --dur-draw: 0ms;
+  --dur-zoom: 0ms;
+  --dur-flow: 0ms;
+  --dur-stagger: 0ms;
 }
