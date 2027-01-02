@@ -173,9 +173,9 @@
           "sharePct": 4.97
         },
         {
-          "code": "CHN",
-          "valueUsd": 126348316352,
-          "sharePct": 4.9
+          "code": "RUS",
+          "valueUsd": 124005929237,
+          "sharePct": 4.81
         }
       ],
       "excluded": [
@@ -183,6 +183,11 @@
           "code": 490,
           "label": "Other Asia, nes",
           "valueUsd": 230798497385
+        },
+        {
+          "code": 156,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 126348316352
         },
         {
           "code": 899,

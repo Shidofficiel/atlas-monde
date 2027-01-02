@@ -16,6 +16,7 @@ import {
   REPORTER_CODES,
   type References,
   refreshComtrade,
+  SELF_PARTNER_LABEL,
 } from "./comtrade.ts";
 
 type Fixture = { queryUrl: string; retrievedAt: string; response: unknown };
@@ -226,6 +227,7 @@ describe("parsers", () => {
       total ?? 0,
       r,
       "X",
+      "FRA",
     );
     expect(items).toHaveLength(5);
     for (const p of items) expect(p.code).toMatch(/^[A-Z]{3}$/);
@@ -233,24 +235,21 @@ describe("parsers", () => {
       items.map((p) => p.valueUsd).sort((a, b) => b - a),
     );
     // Aggregates never reach the ranking; the fixture keeps the non-zero ones.
-    expect(excluded.length).toBeGreaterThan(0);
-    for (const e of excluded) {
+    expect(excluded.map((e) => e.code)).toEqual([490, 899, 577]);
+    for (const e of excluded)
       expect(r.aggregates[String(e.code)]).toBe(e.label);
-      expect(e.code).not.toBe(0);
-      expect(items.map((p) => p.code)).not.toContain(e.label);
-    }
+  });
+
+  const row = (partnerCode: number, primaryValue: number): ComtradeRow => ({
+    period: "2025",
+    reporterCode: 156,
+    flowCode: "M",
+    partnerCode,
+    cmdCode: "TOTAL",
+    primaryValue,
   });
 
   it("excludes World, Areas nes, bunkers and free zones", async () => {
-    const r = await refs();
-    const row = (partnerCode: number, primaryValue: number): ComtradeRow => ({
-      period: "2025",
-      reporterCode: 251,
-      flowCode: "X",
-      partnerCode,
-      cmdCode: "TOTAL",
-      primaryValue,
-    });
     const { items, excluded } = parsePartners(
       [
         row(0, 100),
@@ -261,26 +260,54 @@ describe("parsers", () => {
         row(842, 20),
       ],
       100,
-      r,
-      "X",
+      await refs(),
+      "M",
+      "CHN",
     );
     expect(items.map((p) => p.code)).toEqual(["DEU", "USA"]);
     expect(excluded.map((e) => e.code)).toEqual([899, 837, 838]);
   });
 
+  it("never ranks the reporter as its own partner", async () => {
+    const { items, excluded } = parsePartners(
+      [row(156, 25), row(410, 30), row(392, 20)],
+      100,
+      await refs(),
+      "M",
+      "CHN",
+    );
+    expect(items.map((p) => p.code)).toEqual(["KOR", "JPN"]);
+    expect(excluded).toEqual([
+      { code: 156, label: SELF_PARTNER_LABEL, valueUsd: 25 },
+    ]);
+  });
+
   it("rejects partners adding up to more than the total", async () => {
     const r = await refs();
-    const row = (partnerCode: number, primaryValue: number): ComtradeRow => ({
-      period: "2025",
-      reporterCode: 251,
-      flowCode: "X",
-      partnerCode,
-      cmdCode: "TOTAL",
+    expect(() =>
+      parsePartners([row(276, 80), row(842, 40)], 100, r, "M", "CHN"),
+    ).toThrow(/above the total/);
+  });
+
+  it("rejects a partner counted twice and an unknown partner code", async () => {
+    const r = await refs();
+    // 250 and 251 are both France in Comtrade.
+    expect(() =>
+      parsePartners([row(250, 5), row(251, 5)], 100, r, "M", "CHN"),
+    ).toThrow(/appears twice/);
+    expect(() => parsePartners([row(99999, 5)], 100, r, "M", "CHN")).toThrow(
+      /Unknown Comtrade partner code/,
+    );
+  });
+
+  it("treats a null or zero total as no data", () => {
+    const totalRow = (primaryValue: number | null): ComtradeRow => ({
+      ...row(0, 0),
       primaryValue,
     });
-    expect(() =>
-      parsePartners([row(276, 80), row(842, 40)], 100, r, "X"),
-    ).toThrow(/above the total/);
+    const t = { reporterCode: 156, year: 2025, flow: "M" } as const;
+    expect(parseTotal([totalRow(null)], t)).toBeNull();
+    expect(parseTotal([totalRow(0)], t)).toBeNull();
   });
 });
 

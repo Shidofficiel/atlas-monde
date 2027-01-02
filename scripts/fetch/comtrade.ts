@@ -157,18 +157,22 @@ export function parseProducts(
     .map((p) => ({ ...p, sharePct: sharePct(p.valueUsd, totalUsd) }));
 }
 
+export const SELF_PARTNER_LABEL = "Reporter itself (re-exports, own zones)";
+
 export type PartnerItem = { code: string; valueUsd: number; sharePct: number };
 export type ExcludedPartner = { code: number; label: string; valueUsd: number };
 
 /**
  * Top partner countries. World, "Areas nes", bunkers, free zones and any other non-country
  * area are kept out of the ranking but listed (with their value) so the omission is visible.
+ * So is the reporter itself (re-exports, bonded zones): a country is not its own partner.
  */
 export function parsePartners(
   rows: ComtradeRow[],
   totalUsd: number,
   refs: Pick<References, "countries" | "aggregates">,
   flow: Flow,
+  reporterIso3: string,
 ): { items: PartnerItem[]; excluded: ExcludedPartner[] } {
   const items = new Map<string, number>();
   const excluded: ExcludedPartner[] = [];
@@ -178,6 +182,15 @@ export function parsePartners(
     const value = r.primaryValue ?? 0;
     sum += value;
     const code = refs.countries[String(r.partnerCode)];
+    if (code === reporterIso3) {
+      if (value > 0)
+        excluded.push({
+          code: r.partnerCode,
+          label: SELF_PARTNER_LABEL,
+          valueUsd: value,
+        });
+      continue;
+    }
     if (code !== undefined) {
       if (items.has(code))
         throw new Error(
@@ -350,6 +363,7 @@ export async function fetchCountryTrade(
         totalUsd,
         o.refs,
         flow,
+        code,
       );
       return {
         totalUsd,
