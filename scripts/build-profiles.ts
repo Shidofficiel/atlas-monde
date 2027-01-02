@@ -117,6 +117,14 @@ function unusedEditorialInputs(
     if (profile?.economy[indicator].crossCheck?.status !== "divergent")
       errors.push(`${key} : note inutilisée dans data/editorial-notes.json`);
   }
+  for (const key of Object.keys(loadEditorialNotes(root).acknowledged)) {
+    const [iso3, indicator] = key.split(".") as [string, CrossKey];
+    const profile = profiles.find((p) => p.iso3 === iso3);
+    if (profile?.economy[indicator].crossCheck?.status !== "divergent")
+      errors.push(
+        `${key} : relecture inutilisée dans data/editorial-notes.json`,
+      );
+  }
   for (const iso3 of Object.keys(loadOverrides(root).headOfGovernment)) {
     if (!profiles.some((p) => p.iso3 === iso3))
       errors.push(

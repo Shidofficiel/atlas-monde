@@ -89,7 +89,14 @@ function worldBankMeasure(
   };
   return withConfidence(
     base,
-    compareSources(wb.iso3, key, latest.value, secondary, latest.year, notes),
+    compareSources(
+      wb.iso3,
+      key,
+      { sourceId: base.sourceId, queryUrl: base.queryUrl, value: latest.value },
+      secondary,
+      latest.year,
+      notes,
+    ),
   );
 }
 
@@ -132,7 +139,11 @@ function tradeMeasure(
     compareSources(
       iso3,
       key,
-      total.totalUsd,
+      {
+        sourceId: base.sourceId,
+        queryUrl: base.queryUrl,
+        value: total.totalUsd,
+      },
       secondary,
       comtrade.refYear,
       notes,
