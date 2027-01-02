@@ -5,7 +5,6 @@ import { reliabilityText } from "../text/plain.ts";
 import { sourceAreaLabel, withTerms } from "./inline-terms.ts";
 
 export type FlowsHandlers = {
-  onFlowChange: (flow: Flow) => void;
   /** Le pointeur est sur la ligne d'un partenaire (`iso3`), ou la quitte (`null`). */
   onHighlight: (iso3: string | null) => void;
 };
@@ -16,21 +15,15 @@ export type FlowsPanel = {
   update: (model: FlowModel | null) => void;
 };
 
-const FLOWS: readonly { flow: Flow; icon: string; label: string }[] = [
-  { flow: "sells", icon: "↗", label: "Ventes" },
-  { flow: "buys", icon: "↙", label: "Achats" },
-];
-
 const CAPTIONS: Record<Flow, string> = {
   sells: "Les flèches partent de ce pays vers ses 5 premiers clients.",
   buys: "Les flèches arrivent à ce pays depuis ses 5 premiers fournisseurs.",
 };
 
 /**
- * Le panneau des échanges de la fiche : la bascule Ventes / Achats, la liste des
- * partenaires dessinés (le survol d'une ligne allume sa flèche) et, à part, ce qui
- * n'a pas de flèche. Le panneau est créé une fois, puis mis à jour : la bascule
- * n'est pas reconstruite, donc le focus y reste.
+ * Le panneau des échanges de la fiche : la liste des partenaires dessinés (le
+ * survol d'une ligne allume sa flèche) et, à part, ce qui n'a pas de flèche.
+ * La bascule Ventes / Achats est dans l'en-tête de la fiche (`createFlowToggle`).
  */
 export function createFlowsPanel(handlers: FlowsHandlers): FlowsPanel {
   const element = el("section", undefined, {
@@ -38,28 +31,6 @@ export function createFlowsPanel(handlers: FlowsHandlers): FlowsPanel {
     "data-flows": "",
   });
   element.hidden = true;
-
-  const buttons = new Map<Flow, HTMLButtonElement>();
-  const toggle = el("div", undefined, {
-    role: "group",
-    "aria-label": "Sens des échanges",
-    class: "flow-toggle",
-  });
-  for (const { flow, icon, label } of FLOWS) {
-    const button = el("button", undefined, {
-      type: "button",
-      class: "flow-toggle-button",
-      "data-flow": flow,
-    });
-    button.append(el("span", icon, { "aria-hidden": "true" }), ` ${label}`);
-    button.addEventListener("click", () => {
-      if (button.getAttribute("aria-pressed") !== "true") {
-        handlers.onFlowChange(flow);
-      }
-    });
-    buttons.set(flow, button);
-    toggle.append(button);
-  }
 
   const caption = el("p", undefined, { class: "flow-caption" });
   const list = el("ol", undefined, { class: "flow-list" });
@@ -70,7 +41,6 @@ export function createFlowsPanel(handlers: FlowsHandlers): FlowsPanel {
   });
   element.append(
     el("h3", "Échanges sur la carte"),
-    toggle,
     caption,
     list,
     offMap,
@@ -80,9 +50,6 @@ export function createFlowsPanel(handlers: FlowsHandlers): FlowsPanel {
   function update(model: FlowModel | null): void {
     element.hidden = model === null;
     if (model === null) return;
-    for (const [flow, button] of buttons) {
-      button.setAttribute("aria-pressed", String(flow === model.flow));
-    }
     caption.textContent = CAPTIONS[model.flow];
     list.replaceChildren(...model.arrows.map((a) => partnerRow(a, handlers)));
     offMap.replaceChildren(...offMapContent(model));

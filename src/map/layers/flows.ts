@@ -5,7 +5,9 @@ import {
   type TradeArrow,
 } from "../../flows/model.ts";
 import { describeArrow } from "../../flows/text.ts";
+import { durationMs } from "../../motion.ts";
 import type { FlowTooltip } from "../flow-tooltip.ts";
+import { MAP_HEIGHT, MAP_WIDTH } from "../projection.ts";
 import { type ArrowSize, arrowShape, type Point } from "./arc.ts";
 
 type FlowsState = {
@@ -34,6 +36,8 @@ export type FlowsLayer = {
 /** Un trait transparent autour de la flèche : de quoi la survoler ou la toucher sans viser juste. */
 const MIN_HIT_WIDTH_PX = 16;
 const GLOW_EXTRA_WIDTH_PX = 4;
+/** Le tracé qui révèle la flèche est plus large qu'elle : rien n'est rogné sur les bords. */
+const REVEAL_EXTRA_WIDTH_PX = 12;
 
 const headSizeFor = (widthPx: number, pixel: number): ArrowSize => ({
   headLength: (8 + widthPx) * pixel,
@@ -46,6 +50,8 @@ type DrawnArrow = {
   to: Point;
   widthPx: number;
   paths: { body: SVGPathElement[]; head: SVGPathElement };
+  /** Le tracé qui dévoile le corps de la flèche, le temps de son apparition. */
+  reveal: SVGPathElement | null;
 };
 
 /**
@@ -69,23 +75,32 @@ export function createFlowsLayer(
     if (next === null) return;
     const country = anchors.get(next.country.iso3);
     if (country === undefined) return;
+    const animate = durationMs("draw") > 0;
     for (const arrow of next.arrows) {
       const partner = anchors.get(arrow.iso3);
       if (partner === undefined) continue;
       const [from, to] =
         next.flow === "sells" ? [country, partner] : [partner, country];
-      const flow = drawArrow(next, arrow, from, to);
+      const flow = drawArrow(
+        next,
+        arrow,
+        from,
+        to,
+        animate ? drawn.size : null,
+      );
       drawn.set(arrow.iso3, flow);
       group.append(flow.element);
     }
     layout();
   }
 
+  /** `order` : rang d'apparition de la flèche, ou `null` pour l'afficher d'un coup. */
   function drawArrow(
     next: FlowModel,
     arrow: TradeArrow,
     from: Point,
     to: Point,
+    order: number | null,
   ): DrawnArrow {
     const widthPx = arrowWidthPx(arrow.sharePct);
     const description = describeArrow(next, arrow);
@@ -110,14 +125,49 @@ export function createFlowsLayer(
       "data-partner": arrow.iso3,
       "data-flow": next.flow,
     });
-    element.append(glow, line, pulse, head, hit);
+    const body = svgEl("g", { class: "flow-body" });
+    body.append(glow, line, pulse);
+    element.append(body, head, hit);
+    const reveal = order === null ? null : revealOnDraw(element, body, order);
     return {
       element,
       from,
       to,
       widthPx,
       paths: { body: [glow, line, pulse, hit], head },
+      reveal,
     };
+  }
+
+  /**
+   * Un masque qui dévoile le corps de la flèche de son départ à son arrivée
+   * (voir `.flow-reveal`). Une fois la flèche dessinée, le masque disparaît : une
+   * flèche au repos n'a rien de plus à calculer.
+   */
+  function revealOnDraw(
+    element: SVGGElement,
+    body: SVGGElement,
+    order: number,
+  ): SVGPathElement {
+    const id = `flow-reveal-${element.getAttribute("data-partner")}`;
+    const path = svgEl("path", { class: "flow-reveal", pathLength: "1" });
+    const mask = svgEl("mask", {
+      id,
+      maskUnits: "userSpaceOnUse",
+      x: "0",
+      y: "0",
+      width: String(MAP_WIDTH),
+      height: String(MAP_HEIGHT),
+    });
+    mask.append(path);
+    element.append(mask);
+    element.style.setProperty("--order", String(order));
+    body.setAttribute("mask", `url(#${id})`);
+    path.addEventListener("animationend", () => {
+      body.removeAttribute("mask");
+      mask.remove();
+    });
+    return path;
   }
 
   function listenToArrow(
@@ -174,10 +224,15 @@ export function createFlowsLayer(
 
   /** Tracé des courbes et des pointes, à la taille d'un pixel courante. */
   function layout(): void {
-    for (const { from, to, widthPx, paths } of drawn.values()) {
+    for (const { from, to, widthPx, paths, reveal } of drawn.values()) {
       const { body, head } = arrowShape(from, to, headSizeFor(widthPx, pixel));
       for (const path of paths.body) path.setAttribute("d", body);
       paths.head.setAttribute("d", head);
+      reveal?.setAttribute("d", body);
+      reveal?.setAttribute(
+        "stroke-width",
+        String((widthPx + REVEAL_EXTRA_WIDTH_PX) * pixel),
+      );
     }
   }
 

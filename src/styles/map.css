@@ -140,6 +140,14 @@
 .map-controls button:hover {
   background: var(--c-land-hover);
 }
+.map-controls button[aria-pressed="true"] {
+  color: var(--c-on-accent);
+  background: var(--c-cyan);
+}
+.map-controls button:disabled {
+  color: var(--c-nodata-text);
+  cursor: not-allowed;
+}
 
 /* Légende et message : au-dessus de la carte, comme la barre du haut. */
 .legend {

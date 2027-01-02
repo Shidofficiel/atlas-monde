@@ -94,27 +94,33 @@ La **légende** (toujours visible, bas gauche sur écran large) montre les deux 
 
 ## 6. Mouvement (jetons et `prefers-reduced-motion`)
 
-| Variable     | Valeur                           | Usage                                                            |
-| ------------ | -------------------------------- | ---------------------------------------------------------------- |
-| `--dur-fast` | `150ms`                          | survol, apparition d'une bulle                                   |
-| `--dur-base` | `250ms`                          | ouverture de la fiche, bascule Ventes/Achats                     |
-| `--dur-draw` | `600ms`                          | tracé d'une flèche (`stroke-dashoffset`)                         |
-| `--dur-zoom` | `750ms`                          | zoom vers un pays (d3-transition)                                |
-| `--dur-flow` | `2400ms`                         | un cycle de défilement le long d'une flèche, linéaire, en boucle |
-| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | tout sauf le défilement                                          |
+| Variable        | Valeur                           | Usage                                                            |
+| --------------- | -------------------------------- | ---------------------------------------------------------------- |
+| `--dur-fast`    | `150ms`                          | survol, apparition d'une bulle                                   |
+| `--dur-base`    | `250ms`                          | ouverture de la fiche, bascule Ventes/Achats                     |
+| `--dur-draw`    | `600ms`                          | tracé d'une flèche (`stroke-dashoffset`)                         |
+| `--dur-zoom`    | `750ms`                          | zoom vers un pays (d3-transition)                                |
+| `--dur-flow`    | `2400ms`                         | un cycle de défilement le long d'une flèche, linéaire, en boucle |
+| `--dur-stagger` | `60ms`                           | décalage entre deux flèches qui apparaissent                     |
+| `--ease-out`    | `cubic-bezier(0.22, 1, 0.36, 1)` | tout sauf le défilement                                          |
 
-Seules `transform`, `opacity`, `stroke-dashoffset` et `fill`/`stroke` (au repos) s'animent. Les flèches apparaissent avec un léger décalage (60 ms par flèche, 5 au plus).
+Seules `transform`, `opacity`, `stroke-dashoffset` et `fill`/`stroke` (au repos) s'animent. Les flèches apparaissent avec un léger décalage (`--dur-stagger` par flèche, 5 au plus).
 
-**`@media (prefers-reduced-motion: reduce)`** : tous les `--dur-*` valent `0ms` (redéfinis dans cette requête), pas de défilement (flèches statiques, pointe visible), zoom immédiat (`d3.zoom` sans transition), pas d'apparition décalée. L'information est identique. Vérifié par test (`document.getAnimations().length === 0`).
+**Cadrage du zoom.** Quand la fiche d'un pays s'ouvre, la carte glisse (`--dur-zoom`) vers la zone qui contient le pays **et** ses 5 destinations (points relevés sur chaque courbe), centrée dans la part de l'écran que rien ne recouvre : barre du haut, fiche (à droite sur bureau, en bas sur téléphone), ligne des frontières et boutons de zoom. Marge de 40 px, zoom entre 1 (la carte entière) et 4. Un changement Ventes/Achats recadre ; fermer la fiche ramène la carte entière. Le survol d'une flèche ne bouge jamais la vue.
+
+**Apparition des flèches.** La moitié du zoom faite, chaque flèche se dessine de son départ à son arrivée en `--dur-draw` (un masque dont le `stroke-dashoffset` va de 1 à 0, retiré ensuite : une flèche au repos n'a pas de masque), puis sa pointe apparaît (`--dur-fast`). Un masque sert parce que `pathLength` n'est pas respecté avec `vector-effect: non-scaling-stroke` et que le trait des achats est déjà en pointillés.
+
+**Mouvement réduit** (demandé par l'appareil avec `@media (prefers-reduced-motion: reduce)`, ou choisi par le lecteur avec le bouton « Animations réduites » des boutons de la carte, qui pose `data-motion="reduced"` sur `<html>` et est mémorisé) : tous les `--dur-*` valent `0ms` (redéfinis dans les deux cas), pas de défilement (flèches statiques, pointe visible), zoom immédiat (le code lit `--dur-zoom` : 0 veut dire sans transition), pas de tracé ni d'apparition décalée. L'information est identique. Quand c'est l'appareil qui le demande, le bouton est enfoncé et grisé. Vérifié par test (`document.getAnimations().length === 0`).
 
 ## 7. Composants
 
 - **Barre du haut** : flottante, `--c-surface` en verre, hauteur 48 px, `--r-md`, titre à gauche, liens Méthodologie et Crédits à droite, champ « Chercher un pays » au centre (combobox). Elle ne couvre jamais plus de 56 px de la carte.
 - **Ligne des frontières** : une ligne, `--fs-xs`, `--c-text-muted` sur `--c-surface` (8,60), centrée en bas, toujours visible, avec un terme qui ouvre le texte complet.
-- **Fiche (carte)** : 360 px de large, ancrée à droite (`--sp-4` du bord), `--r-md`, hauteur au plus `calc(100dvh - 7rem)` avec défilement interne. Contenu : nom (`--fs-lg`), 3 ou 4 chiffres clés (`--fs-xl`, libellé `--fs-xs`), 2 phrases simples (`--fs-sm`), bascule Ventes/Achats, puis « Sources et détails » (`<details>`, replié, présent dans le DOM). Bouton Fermer 44 x 44 px. `aria-live="polite"`.
+- **Fiche (carte)** : 360 px de large, ancrée à droite (`--sp-4` du bord), `--r-md`, hauteur au plus `calc(100dvh - 7rem)` avec défilement interne. En-tête fixe (hors de la partie qui défile) : la bascule Ventes/Achats à gauche, Fermer à droite, donc visibles sans faire défiler. Contenu : nom (`--fs-lg`), 3 ou 4 chiffres clés (`--fs-xl`, libellé `--fs-xs`), 2 phrases simples (`--fs-sm`), liste des partenaires, puis « Sources et détails » (`<details>`, replié, présent dans le DOM). Bouton Fermer 44 x 44 px. `aria-live="polite"`.
 - **Chiffre clé** : valeur, libellé, année entre parenthèses, terme si un mot difficile reste, point de fiabilité (forme **et** libellé, pas seulement la couleur : « bonne / moyenne / faible »).
 - **Bouton** : 40 px de haut (44 px sur mobile), `--r-sm`. Plein : fond `--c-cyan`, texte `--c-on-accent`. Secondaire : fond `--c-surface-2`, bord `--c-edge`, texte `--c-text`. Désactivé : `--c-nodata-text` sur `--c-surface` (6,67), pas d'ombre. Survol : éclaircit le fond de 8 % (`--dur-fast`).
-- **Bascule Ventes / Achats** : 2 segments, l'actif est plein ; chaque segment porte une icône-flèche (vers l'extérieur / vers l'intérieur) et son mot.
+- **Bascule Ventes / Achats** : 2 segments, l'actif est plein ; chaque segment porte une icône-flèche (vers l'extérieur / vers l'intérieur) et son mot. Une seule bascule, dans l'en-tête de la fiche (40 px de haut, 44 px sur mobile).
+- **Bouton « Animations réduites »** : dernier des boutons de zoom de la carte, icône ⏸, `aria-pressed`, 44 x 44 px ; voir « Mouvement ».
 - **Terme** (`ui/term`) : bouton souligné en pointillé (`border-bottom: 1px dotted currentColor`), `aria-expanded`, bulle en popover (`--c-surface-2`, `--r-sm`, 280 px au plus, `--fs-sm`, `role="status"`). Échap ferme et rend le focus.
 - **Message « Pas de fiche »** (toast) : en bas au centre, `--c-surface-2`, disparaît après 4 s, `role="status"`.
 - **Infobulle de flèche** : mêmes styles que la bulle du terme ; contient valeur, part, source, année, fiabilité.

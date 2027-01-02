@@ -1,5 +1,5 @@
 import { el } from "../dom.ts";
-import type { Flow, FlowModel } from "../flows/model.ts";
+import type { FlowModel } from "../flows/model.ts";
 import type { Country } from "../geo/countries.ts";
 import type { CountryProfile } from "../schema/profile.ts";
 import { daysSince } from "../text/format.ts";
@@ -16,8 +16,6 @@ export type CardOptions = {
   today?: () => Date;
   /** Appelé avec la fiche une fois chargée (jamais si elle est indisponible). */
   onProfile?: (profile: CountryProfile) => void;
-  /** Le lecteur a choisi l'autre sens d'échanges (Ventes ou Achats). */
-  onFlowChange?: (flow: Flow) => void;
   /** Le pointeur est sur la ligne d'un partenaire (`iso3`), ou la quitte (`null`). */
   onFlowHighlight?: (iso3: string | null) => void;
 };
@@ -56,7 +54,6 @@ export function createCard(host: HTMLElement, options: CardOptions = {}): Card {
   const load = options.load ?? ((iso3: string) => loadProfile(iso3));
   const today = options.today ?? (() => new Date());
   const flows = createFlowsPanel({
-    onFlowChange: (flow) => options.onFlowChange?.(flow),
     onHighlight: (iso3) => options.onFlowHighlight?.(iso3),
   });
   let latestRequest = 0;

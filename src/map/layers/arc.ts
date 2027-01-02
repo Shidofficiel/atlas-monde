@@ -44,6 +44,20 @@ export function arcControl(a: Point, b: Point): Point {
   ];
 }
 
+/** Points régulièrement répartis sur la courbe de `a` à `b` (extrémités comprises). */
+export function curvePoints(a: Point, b: Point, count: number): Point[] {
+  const control = arcControl(a, b);
+  const along = (from: number, via: number, to: number, t: number): number =>
+    (1 - t) ** 2 * from + 2 * (1 - t) * t * via + t ** 2 * to;
+  return Array.from({ length: count }, (_, i) => {
+    const t = i / (count - 1);
+    return [
+      along(a[0], control[0], b[0], t),
+      along(a[1], control[1], b[1], t),
+    ] as const;
+  });
+}
+
 /**
  * Le corps et la pointe d'une flèche de `from` vers `to`. Le corps s'arrête à la
  * base de la pointe pour que le trait, épais, ne dépasse pas de la pointe.

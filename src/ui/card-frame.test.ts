@@ -24,7 +24,7 @@ describe("createCardFrame", () => {
   it("le bouton Fermer et la touche Échap appellent onClose", () => {
     const onClose = vi.fn();
     const frame = createCardFrame({ onClose });
-    frame.element.querySelector("button")?.click();
+    frame.element.querySelector<HTMLElement>(".card-close")?.click();
     frame.element.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
     );
@@ -35,6 +35,18 @@ describe("createCardFrame", () => {
     const frame = createCardFrame({ onClose: vi.fn() });
     frame.body.append("Contenu");
     expect(frame.element.contains(frame.body)).toBe(true);
-    expect(frame.element.querySelector("button")?.textContent).toBe("Fermer");
+    expect(frame.element.querySelector(".card-close")?.textContent).toBe(
+      "Fermer",
+    );
+  });
+
+  it("la barre d'outils est dans l'en-tête, avant le bouton Fermer, hors de la partie qui défile", () => {
+    const frame = createCardFrame({ onClose: vi.fn() });
+    const header = frame.element.querySelector(".card-header");
+    expect(header?.firstElementChild).toBe(frame.toolbar);
+    expect(header?.lastElementChild?.classList.contains("card-close")).toBe(
+      true,
+    );
+    expect(frame.body.contains(frame.toolbar)).toBe(false);
   });
 });
