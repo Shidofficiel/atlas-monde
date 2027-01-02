@@ -1,0 +1,170 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "MAR",
+  "reporterCode": 504,
+  "refYear": 2024,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 80568883408.529,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=504&period=2024&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=504&period=2024&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 16394883767.087,
+          "sharePct": 20.35
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 16079186439.35,
+          "sharePct": 19.96
+        },
+        {
+          "code": "31",
+          "labelFr": "Engrais",
+          "valueUsd": 12635359457.481,
+          "sharePct": 15.68
+        },
+        {
+          "code": "62",
+          "labelFr": "Vêtements et accessoires du vêtement, autres qu'en bonneterie",
+          "valueUsd": 5923120124.168,
+          "sharePct": 7.35
+        },
+        {
+          "code": "88",
+          "labelFr": "Navigation aérienne ou spatiale",
+          "valueUsd": 3236142171.828,
+          "sharePct": 4.02
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=504&period=2024&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "ESP",
+          "valueUsd": 18209308135.391,
+          "sharePct": 22.6
+        },
+        {
+          "code": "FRA",
+          "valueUsd": 15837620636.135,
+          "sharePct": 19.66
+        },
+        {
+          "code": "DEU",
+          "valueUsd": 4401896993.813,
+          "sharePct": 5.46
+        },
+        {
+          "code": "ITA",
+          "valueUsd": 4229035197.886,
+          "sharePct": 5.25
+        },
+        {
+          "code": "GBR",
+          "valueUsd": 3533492111.803,
+          "sharePct": 4.39
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 1040032720.299
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 24719483.798
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 97953428557.317,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=504&period=2024&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=504&period=2024&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 11884187162.889,
+          "sharePct": 12.13
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 11584720213.404,
+          "sharePct": 11.83
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 10523482969.606,
+          "sharePct": 10.74
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 9421284283.023,
+          "sharePct": 9.62
+        },
+        {
+          "code": "39",
+          "labelFr": "Matières plastiques et ouvrages en ces matières",
+          "valueUsd": 4378970304.316,
+          "sharePct": 4.47
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=504&period=2024&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "ESP",
+          "valueUsd": 16406725631.965,
+          "sharePct": 16.75
+        },
+        {
+          "code": "CHN",
+          "valueUsd": 10449898793.735,
+          "sharePct": 10.67
+        },
+        {
+          "code": "FRA",
+          "valueUsd": 10324085328.21,
+          "sharePct": 10.54
+        },
+        {
+          "code": "USA",
+          "valueUsd": 8759419561.784,
+          "sharePct": 8.94
+        },
+        {
+          "code": "DEU",
+          "valueUsd": 5266146246.227,
+          "sharePct": 5.38
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 253943704.547
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 178587806.355
+        }
+      ]
+    }
+  }
+}

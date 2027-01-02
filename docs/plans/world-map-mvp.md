@@ -136,7 +136,7 @@ Ordre conseillé (2 implémenteurs au plus) : T1 → (T2 ‖ T3) → (T4 ‖ T6)
   - un écart de 4 % avec 5 % de tolérance donne `ok` ; un écart de 6 % donne `divergent` ;
   - une erreur HTTP lève une exception sans écraser le snapshot.
   deps : T3. parallel-safe : yes.
-- [ ] **T7 Comtrade.** `scripts/fetch/comtrade.ts`, `data/ref/{hs2-fr,m49-iso3}.json` (source citée), snapshots `data/raw/comtrade/`.
+- [x] **T7 Comtrade.** `scripts/fetch/comtrade.ts`, `data/ref/{hs2-fr,m49-iso3}.json` (source citée), snapshots `data/raw/comtrade/`.
   Tests sur fixtures :
   - top 5 produits HS2 et top 5 partenaires ;
   - exclusion des agrégats (World, « Areas nes », soutes, zones franches) ;
