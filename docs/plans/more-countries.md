@@ -127,7 +127,7 @@ Voies, 2 implémenteurs au plus. Voie A (`scripts/fetch`) : N1, N4, N12, N13. Vo
 ## 6. Tasks
 - [x] **N1 Registre des pays.** `data/countries.json`, `data/ref/comtrade-reporters.json`, `scripts/fetch/common.ts` (`MVP_ISO3` devient `loadCountries`), `comtrade.ts` (`REPORTER_CODES` vient de la référence), `build-profiles.ts`.
   Tests : `data:build` donne les 10 fiches identiques à l'octet ; un ISO3 sans nom Natural Earth est refusé, un doublon aussi ; un `withheld` sans code connu est refusé ; IND donne 699 et FRA 251 ; la `reporterNote` est gardée. deps : aucune. parallel-safe : no (`comtrade.ts`).
-- [ ] **N2 Tableau V-Dem extrait.** `scripts/fetch/vdem-report.ts` (+ test, fixture des éléments de texte positionnés), `data/ref/vdem-report.json`, `data/ref/vdem-names.json`, `data/raw/vdem/`, `scripts/build/politics.ts`, `scripts/reference.ts`, `package.json`. `vdem-row.json` est retiré.
+- [x] **N2 Tableau V-Dem extrait.** `scripts/fetch/vdem-report.ts` (+ test, fixture des éléments de texte positionnés), `data/ref/vdem-report.json`, `data/ref/vdem-names.json`, `data/raw/vdem/`, `scripts/build/politics.ts`, `scripts/reference.ts`, `package.json`. `vdem-row.json` est retiré.
   Tests : 179 lignes ; les 10 anciennes cellules retrouvées ; SHA différent : échec ; classe dans la mauvaise colonne : échec ; nom inconnu : échec qui le nomme ; ISO3 en double : échec ; concordance < 95 % : échec ; désaccord : échec comme aujourd'hui. deps : aucune. parallel-safe : yes (vs N1).
 - [ ] **N3 Désaccord V-Dem/OWID** (décision n°2). `politics.ts`, `scripts/validate/facts.ts`.
   Tests : fixture UZB : classe V-Dem, fiabilité faible, note par gabarit citant les 2 classes ; une fiche `faible` sans note est refusée. deps : N2. parallel-safe : no (`politics.ts`).

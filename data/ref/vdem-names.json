@@ -1,0 +1,15 @@
+{
+  "note": "Noms imprimés par V-Dem (tableau 1 du Democracy Report) qui ne sont pas le nom d'Our World in Data, avec le code ISO3 qu'OWID leur donne. Tous les autres noms sont reconnus tels quels.",
+  "aliases": {
+    "Bosnia Herzegovina": "BIH",
+    "CAR": "CAF",
+    "DRC": "COD",
+    "Ivory Coast": "CIV",
+    "Nicaraqua": "NIC",
+    "S.Tomé & P.": "STP",
+    "Timor-Leste": "TLS",
+    "Türkiye": "TUR",
+    "UAE": "ARE",
+    "USA": "USA"
+  }
+}

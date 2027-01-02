@@ -30,7 +30,7 @@ function buildRegime(raw: RawCountry, year: number): Politics["regime"] {
   const cell = vdemRow.countries[iso3];
   if (cell === undefined)
     throw new BuildError(
-      `${iso3} régime : aucune référence V-Dem dans data/ref/vdem-row.json`,
+      `${iso3} régime : aucune référence V-Dem dans data/raw/vdem/table1-2025.json`,
     );
   const minYear = year - MAX_POLITICS_AGE_YEARS;
   if (ref.year < minYear || ref.year > year)
@@ -47,7 +47,7 @@ function buildRegime(raw: RawCountry, year: number): Politics["regime"] {
   const primaryRow = rowClassByCode[primary.code];
   if (primary.code !== row.code || primaryRow === undefined)
     throw new BuildError(
-      `${iso3} régime : OWID classe ${ref.year} en « ${row.labelFr} » mais V-Dem (${ref.name}, page ${ref.page}) en « ${primaryRow?.labelFr} » : valeur refusée, relire data/ref/vdem-row.json et la série OWID`,
+      `${iso3} régime : OWID classe ${ref.year} en « ${row.labelFr} » mais V-Dem (${ref.name}, page ${ref.page}) en « ${primaryRow?.labelFr} » : valeur refusée, relire data/raw/vdem/table1-2025.json et la série OWID`,
     );
   const grey = rowClassByCode[primary.code + primary.grey];
   const greyZoneSentence =

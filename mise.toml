@@ -44,6 +44,13 @@ run = [
   "node scripts/build-profiles.ts",
 ]
 
+[tasks."data:vdem"]
+description = "Read V-Dem's regime table from the pinned PDF of data/ref/vdem-report.json (network, needs pdftotext), then rebuild the fiches"
+run = [
+  "node scripts/fetch/vdem-report.ts",
+  "node scripts/build-profiles.ts",
+]
+
 [tasks."data:build"]
 description = "Rebuild public/data/countries from the committed data/raw snapshots (offline, deterministic)"
 run = "node scripts/build-profiles.ts"

@@ -1,0 +1,83 @@
+                                                                                                                                                             DEMOCRACY IN THE WORLD                15
+
+
+
+TABLE 1. REGIMES OF THE WORLD, 2025
+
+                                                                                                                     LD      Liberal Democracy
+Table 1 presents the classification of countries according to the Regimes of the World measure.
+Countries are sorted by regime type in 2025, and within regime type – in alphabetical order.                         ED      Electoral Democracy
+                                                                                                                     EA      Electoral Autocracy
+We use the plus/minus sign to indicate the possible uncertainty of the classification, and to underline              CA      Closed Autocracy
+that some countries are placed in the "grey zone" between regime types. This is based on the V-Dem's                   –     indicates that the country could also belong to the lower category
+confidence intervals and accounts for potential measurement errors that may arise due to the nature                    +     indicates that the country could also belong to the higher category
+of the data.                                                                                                           indicates a country moving from one category to another
+The typology is published in Lührmann et al. 2018. Regimes of the World (RoW), Politics and Govern-                         In an episode of autocratization, as of 2025
+ance 6(1). While based on the V-Dem’s data, this measure is not officially endorsed by the Steering                         In an episode of democratization, as of 2025
+Committee of V-Dem (only the main V-Dem democracy indices have such an endorsement).                                 Grey zone democracies/autocracies are marked
+
+
+LIBERAL DEMOCRACIES                            ELECTORAL DEMOCRACIES                         ELECTORAL AUTOCRACIES                               CLOSED AUTOCRACIES
+
+                                       ERT                                           ERT                                             ERT                                                ERT
+                              1 YEAR EPISODE                                1 YEAR EPISODE                                  1 YEAR EPISODE                                     1 YEAR EPISODE
+COUNTRY               2025   CHANGE BY 2025    COUNTRY              2025   CHANGE BY 2025    COUNTRY               2025    CHANGE BY 2025          COUNTRY             2025   CHANGE BY 2025
+
+Australia             LD                       Brazil               ED+                     Albania               EA+                            Guinea-Bissau        CA+             
+Belgium               LD                       Canada               ED+                      Benin                 EA+                            Turkmenistan         CA+
+Costa Rica            LD                       Gambia               ED+                     Bosnia Herzegovina    EA+                            Uzbekistan           CA+
+Czechia               LD                       Israel               ED+                      Indonesia             EA+                            Afghanistan          CA               
+Denmark               LD                       Malta                ED+                      Mexico                EA+                            Bahrain              CA
+Estonia               LD                       Mauritius            ED+                    Sierra Leone          EA+                             Bangladesh           CA      
+Finland               LD                       Montenegro           ED+                     Somaliland            EA+                             Belarus              CA               
+Germany               LD                       USA                  ED+                    Zambia                EA+                           Burkina Faso         CA               
+Iceland               LD                       United Kingdom       ED+                     Algeria               EA                              China                CA
+Ireland               LD                       Vanuatu              ED+                      Angola                EA                              Cuba                 CA
+Japan                 LD                       Argentina            ED                      Azerbaijan            EA                              Eritrea              CA
+Latvia                LD                       Armenia              ED                      Burundi               EA                              Eswatini             CA
+Luxembourg            LD                       Bolivia              ED                      CAR                   EA                             Guinea               CA               
+Netherlands           LD                       Botswana             ED                      Cambodia              EA                             Haiti                CA               
+New Zealand           LD                       Bulgaria             ED                       Cameroon              EA                              Hong Kong            CA               
+Norway                LD                       Cape Verde           ED                       Chad                  EA                              Jordan               CA
+Seychelles            LD                      Colombia             ED                       Comoros               EA                              Kuwait               CA               
+South Korea           LD                      Croatia              ED                      Congo                 EA                              Laos                 CA
+Spain                 LD                       Dominican Republic   ED                      DRC                   EA                              Libya                CA               
+Sweden                LD                       Ecuador              ED                       Djibouti              EA                              Mali                 CA               
+Switzerland           LD                       Ghana                ED                       Egypt                 EA                              Morocco              CA
+Taiwan                LD                       Greece               ED                      El Salvador           EA                             Myanmar              CA               
+Austria               LD-                      Guatemala            ED                      Equatorial Guinea     EA                              Niger                CA               
+Barbados              LD-                      Jamaica              ED                       Ethiopia              EA                              North Korea          CA
+Chile                 LD-                      Kosovo               ED                       Gabon                 EA                             Oman                 CA
+Cyprus                LD-                      Lesotho              ED                      Georgia               EA                             Palestine/Gaza       CA
+France                LD-                      Liberia              ED                       Hungary               EA                             Qatar                CA
+Italy                 LD-                     Nepal                ED                       India                 EA                             Saudi Arabia         CA
+Lithuania             LD-                     Panama               ED                       Iraq                  EA                              Somalia              CA
+Trinidad and Tobago   LD-                      Paraguay             ED                       Ivory Coast           EA                             South Sudan          CA
+Uruguay               LD-                      Peru                 ED                      Kazakhstan            EA                              Sudan                CA
+                                               Poland               ED                      Kyrgyzstan            EA                             Syria                CA
+                                               Portugal             ED                       Lebanon               EA                              UAE                  CA
+                                               Romania              ED                      Madagascar            EA                             Vietnam              CA
+                                               S.Tomé & P.          ED                       Mauritania            EA                             Yemen                CA
+                                               Senegal              ED                      Mozambique            EA                
+                                               Slovakia             ED                      Nicaraqua             EA                
+                                               Slovenia             ED                      Pakistan              EA                
+                                               Solomon Islands      ED                      Palestine/West Bank   EA
+                                               South Africa         ED                       Papua New Guinea      EA
+                                               Sri Lanka            ED                      Philippines           EA                
+                                               Suriname             ED                       Russia                EA
+                                               Timor-Leste          ED                      Rwanda                EA
+                                               Bhutan               ED-                      Serbia                EA                
+                                               Fiji                 ED-                     Singapore             EA
+                                               Guyana               ED-                     Tajikistan            EA
+                                               Honduras             ED-                      Tanzania              EA
+                                               Kenya                ED-                      Thailand              EA                
+                                               Malawi               ED-                      Togo                  EA                
+                                               Malaysia             ED-                      Tunisia               EA
+                                               Maldives             ED-                      Türkiye               EA
+                                               Moldova              ED-                     Uganda                EA
+                                               Mongolia             ED-                     Ukraine               EA                
+                                               Namibia              ED-                      Venezuela             EA
+                                               Nigeria              ED-                     Zanzibar              EA
+                                               North Macedonia      ED-                      Zimbabwe              EA
+                                                                                             Iran                  EA-
+

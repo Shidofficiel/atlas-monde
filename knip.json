@@ -1,5 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["scripts/*.ts", "scripts/{fetch,geo}/*.ts", "e2e/*.spec.ts"],
-  "project": ["src/**/*.ts", "scripts/**/*.ts", "e2e/**/*.ts", "*.ts"]
+  "project": ["src/**/*.ts", "scripts/**/*.ts", "e2e/**/*.ts", "*.ts"],
+  "ignoreBinaries": ["pdftotext"]
 }
