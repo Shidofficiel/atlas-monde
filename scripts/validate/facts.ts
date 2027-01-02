@@ -1,3 +1,4 @@
+import { daysBetween } from "../../src/dates.ts";
 import type { CountryProfile, CrossCheck } from "../../src/schema/profile.ts";
 import type { MeasureAt } from "./cross-check.ts";
 import type { Registry } from "./registry.ts";
@@ -6,9 +7,6 @@ import type { Registry } from "./registry.ts";
 const MAX_AGE_YEARS = { economy: 3, politics: 2 } as const;
 /** Âge maximal (jours) de retrievedAt par rapport à generatedAt. */
 const MAX_RETRIEVAL_AGE_DAYS = 30;
-
-const DAY_MS = 86_400_000;
-const toMs = (isoDate: string) => Date.parse(`${isoDate}T00:00:00Z`);
 
 /** Un fait sourcé de la fiche, avec le chemin où le trouver. */
 type Fact = {
@@ -105,13 +103,13 @@ function checkRefYear(fact: Fact, generatedAt: string): string[] {
 }
 
 function checkRetrieval(fact: Fact, generatedAt: string): string[] {
-  const ageDays = (toMs(generatedAt) - toMs(fact.retrievedAt)) / DAY_MS;
+  const ageDays = daysBetween(fact.retrievedAt, generatedAt);
   if (ageDays < 0) {
     return [`${fact.path}.retrievedAt postérieur à generatedAt`];
   }
   if (ageDays > MAX_RETRIEVAL_AGE_DAYS) {
     return [
-      `${fact.path}.retrievedAt de plus de ${MAX_RETRIEVAL_AGE_DAYS} j avant generatedAt (${Math.floor(ageDays)} j)`,
+      `${fact.path}.retrievedAt de plus de ${MAX_RETRIEVAL_AGE_DAYS} j avant generatedAt (${ageDays} j)`,
     ];
   }
   return [];

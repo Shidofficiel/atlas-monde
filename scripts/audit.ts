@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { daysBetween } from "../src/dates.ts";
 import { checkLinks, collectUrls, type LinkResult } from "./check-links.ts";
 
 /** Même seuil que le bandeau d'obsolescence du panneau (`STALE_BANNER_DAYS`). */
@@ -10,8 +11,6 @@ export type StaleProfile = {
   generatedAt: string;
   ageDays: number;
 };
-
-const dayMs = 86_400_000;
 
 /** Fiches dont `generatedAt` a plus de 180 jours par rapport à `today` (AAAA-MM-JJ). */
 export function findStaleProfiles(root: string, today: string): StaleProfile[] {
@@ -28,11 +27,7 @@ export function findStaleProfiles(root: string, today: string): StaleProfile[] {
         }
       ).generatedAt,
     );
-    const ageDays = Math.floor(
-      (Date.parse(`${today}T00:00:00Z`) -
-        Date.parse(`${generatedAt}T00:00:00Z`)) /
-        dayMs,
-    );
+    const ageDays = daysBetween(generatedAt, today);
     // Date illisible (NaN) : signalée aussi, une fiche sans date n'est pas fraîche.
     if (!(ageDays <= MAX_PROFILE_AGE_DAYS))
       stale.push({ iso3, generatedAt, ageDays });
