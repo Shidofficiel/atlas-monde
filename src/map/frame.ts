@@ -25,12 +25,15 @@ const POINTS_PER_CURVE = 9;
 /** Un objet au moins aussi large que cette part de l'écran est collé en haut ou en bas, pas sur un côté. */
 const FULL_WIDTH_SHARE = 0.6;
 
+/** Une bande à gauche ou à droite coûte plus cher qu'une bande en haut ou en bas : la carte est large. */
+const LATERAL_WEIGHT = 2;
+
 const NO_INSETS: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
 
 /**
  * La part de l'écran que cachent les objets posés sur la carte. Chacun est rangé
- * du côté où il cache le moins de carte : la barre du haut en haut, la fiche sur son côté,
- * une légende de coin sur la plus petite de ses deux bandes. Les objets larges (barre du haut,
+ * du côté où il cache la plus petite part de l'écran : la barre du haut en haut, la fiche sur
+ * son côté, une légende de coin sur la plus petite de ses deux bandes. Les objets larges (barre du haut,
  * panneau du téléphone) n'occupent que le haut ou le bas.
  */
 export function insetsFromObstacles(
@@ -49,8 +52,14 @@ export function insetsFromObstacles(
     const sides: (keyof Insets)[] = isWide
       ? ["top", "bottom"]
       : ["left", "right", "top", "bottom"];
+    // Le côté où il cache la plus petite part de l'écran. Une bande sur un côté pèse double :
+    // la carte est deux fois plus large que haute, la largeur est ce qui manque en premier.
+    const share = (side: keyof Insets): number =>
+      side === "left" || side === "right"
+        ? (LATERAL_WEIGHT * covered[side]) / viewport.width
+        : covered[side] / viewport.height;
     const side = sides.reduce((best, next) =>
-      covered[next] < covered[best] ? next : best,
+      share(next) < share(best) ? next : best,
     );
     insets[side] = Math.max(insets[side], covered[side]);
   }
