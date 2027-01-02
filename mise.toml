@@ -51,9 +51,14 @@ depends = ["lint", "typecheck", "test", "validate"]
 [tasks.build]
 run = "npm run build --if-present"
 
+[tasks.e2e]
+description = "Playwright smoke test on the production build (needs chromium: npx playwright install --with-deps chromium)"
+depends = ["build"]
+run = "npx playwright test"
+
 [tasks.secrets]
 run = "gitleaks git --redact --no-banner ."
 
 [tasks.ci]
 description = "Everything CI runs"
-depends = ["check", "build", "secrets", "check-links"]
+depends = ["check", "build", "e2e", "secrets", "check-links"]

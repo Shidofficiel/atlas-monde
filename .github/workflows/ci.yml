@@ -21,4 +21,6 @@ jobs:
           fetch-depth: 0 # gitleaks scans the full history
       - uses: jdx/mise-action@v5
       - run: mise run setup
+      - name: Install Chromium for the e2e smoke test
+        run: npx playwright install --with-deps chromium
       - run: mise run ci
