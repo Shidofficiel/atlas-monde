@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import registry from "../data/sources.json" with { type: "json" };
 
 test("Tab jusqu'à la France, Entrée : le PIB s'affiche avec sa source", async ({
   page,
@@ -37,7 +38,9 @@ test("les pages Méthodologie et Crédits sont liées à la carte", async ({
   ).toBeVisible();
   await page.getByRole("link", { name: "Crédits" }).first().click();
   await expect(page).toHaveURL(/\/atlas-monde\/credits\.html$/);
-  await expect(page.locator("[data-source-id]")).toHaveCount(5);
+  await expect(page.locator("[data-source-id]")).toHaveCount(
+    registry.sources.length,
+  );
   await page.getByRole("link", { name: "Carte" }).click();
   await expect(page).toHaveURL(/\/atlas-monde\/$/);
   await expect(page.locator("path.country").first()).toBeAttached();
