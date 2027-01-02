@@ -26,10 +26,69 @@ describe("mountApp", () => {
     expect(mount().querySelector("h1")?.textContent).toBe("Atlas Monde");
   });
 
-  it("affiche un avertissement visible sur les frontières contestées", () => {
-    const note = mount().querySelector('[role="note"]');
+  it("monte la carte dans la zone principale, à côté de la barre du haut", () => {
+    const root = mount(true);
+    expect(root.querySelector("header.topbar h1")?.textContent).toBe(
+      "Atlas Monde",
+    );
+    expect(root.querySelector("main svg.map")).not.toBeNull();
+    const links = [...root.querySelectorAll("header.topbar nav a")];
+    expect(links.map((a) => a.textContent)).toEqual([
+      "Méthodologie",
+      "Crédits",
+    ]);
+  });
+
+  it("affiche une ligne courte sur les frontières contestées, texte complet à la demande", () => {
+    const note = mount().querySelector<HTMLElement>('[role="note"]');
     expect(note?.textContent).toContain("Natural Earth");
     expect(note?.textContent).toContain("contest");
+    const button = note?.querySelector("button");
+    const full = note?.querySelector<HTMLElement>(
+      `#${button?.getAttribute("aria-controls")}`,
+    );
+    expect(full?.hidden).toBe(true);
+    button?.click();
+    expect(button?.getAttribute("aria-expanded")).toBe("true");
+    expect(full?.hidden).toBe(false);
+    expect(full?.textContent).toContain("Cachemire");
+  });
+
+  it("la fiche est une zone annoncée (aria-live), fermée tant que rien n'est choisi", () => {
+    const card = mount(true).querySelector<HTMLElement>("aside.card");
+    expect(card?.getAttribute("aria-live")).toBe("polite");
+    expect(card?.hidden).toBe(true);
+  });
+
+  it("le bouton Fermer remet la sélection à null et rend le focus au pays", async () => {
+    const root = mount(true, () => Promise.resolve(fakeProfile()));
+    const fra = root.querySelector<SVGPathElement>('path[data-iso3="FRA"]');
+    fra?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    const card = root.querySelector<HTMLElement>("aside.card");
+    expect(card?.hidden).toBe(false);
+    await vi.waitFor(() =>
+      expect(card?.querySelector("h2")?.textContent).toContain("Pays Fictif"),
+    );
+    const close = [...(card?.querySelectorAll("button") ?? [])].find(
+      (b) => b.textContent === "Fermer",
+    );
+    close?.click();
+    expect(card?.hidden).toBe(true);
+    expect(card?.querySelector("h2")).toBeNull();
+    expect(fra?.getAttribute("aria-pressed")).toBe("false");
+    expect(document.activeElement).toBe(fra);
+  });
+
+  it("Échap dans la fiche la ferme", async () => {
+    const root = mount(true, () => Promise.resolve(fakeProfile()));
+    root
+      .querySelector('path[data-iso3="FRA"]')
+      ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    const card = root.querySelector<HTMLElement>("aside.card");
+    card?.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    expect(card?.hidden).toBe(true);
   });
 
   it("affiche « Fiche indisponible » au clic sur un pays sans fiche, et Échap désélectionne", async () => {
@@ -38,17 +97,19 @@ describe("mountApp", () => {
       .querySelector('path[data-iso3="FRA"]')
       ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     await vi.waitFor(() =>
-      expect(root.querySelector("aside")?.textContent).toContain(
+      expect(root.querySelector("aside.card")?.textContent).toContain(
         "Fiche indisponible",
       ),
     );
-    expect(root.querySelector("aside")?.textContent).toContain("France");
+    expect(root.querySelector("aside.card")?.textContent).toContain("France");
     root
       .querySelector('path[data-iso3="FRA"]')
       ?.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
       );
-    expect(root.querySelector("aside")?.textContent).not.toContain("France");
+    expect(root.querySelector("aside.card")?.textContent).not.toContain(
+      "France",
+    );
   });
 
   it("affiche la fiche chargée avec ses sources au clic sur un pays", async () => {
@@ -58,10 +119,10 @@ describe("mountApp", () => {
       ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     await vi.waitFor(() =>
       expect(
-        root.querySelectorAll("aside [data-fact] a[data-source]").length,
+        root.querySelectorAll("aside.card [data-fact] a[data-source]").length,
       ).toBeGreaterThan(10),
     );
-    expect(root.querySelector("aside h2")?.textContent).toContain(
+    expect(root.querySelector("aside.card h2")?.textContent).toContain(
       "Pays Fictif",
     );
   });
@@ -78,13 +139,13 @@ describe("mountApp", () => {
         ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     click();
     await vi.waitFor(() =>
-      expect(root.querySelector("aside")?.textContent).toContain(
+      expect(root.querySelector("aside.card")?.textContent).toContain(
         "Fiche indisponible",
       ),
     );
     click();
     await vi.waitFor(() =>
-      expect(root.querySelector("aside h2")?.textContent).toContain(
+      expect(root.querySelector("aside.card h2")?.textContent).toContain(
         "Pays Fictif",
       ),
     );

@@ -2,6 +2,7 @@ import { el } from "../dom.ts";
 import type { SourcesRegistry } from "../schema/registry.ts";
 import "../styles/base.css";
 import "../styles/pages.css";
+import "../styles/tokens.css";
 
 type Source = SourcesRegistry["sources"][number];
 

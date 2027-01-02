@@ -2,14 +2,15 @@ import { createStore } from "./app/store.ts";
 import { el } from "./dom.ts";
 import { type Country, indexByIso3 } from "./geo/countries.ts";
 import { createMap } from "./map/map.ts";
-import { nav } from "./pages/layout.ts";
 import { createPanel, type PanelOptions } from "./panel/panel.ts";
 import "./styles/base.css";
 import "./styles/card.css";
 import "./styles/map.css";
-
-export const BORDERS_WARNING =
-  "Frontières : la carte suit la vue par défaut de Natural Earth. Certaines frontières sont contestées (Cachemire, Crimée, Sahara occidental, Taïwan, etc.) et leur tracé ne reflète aucune position officielle.";
+import "./styles/shell.css";
+import "./styles/tokens.css";
+import { createBordersLine } from "./ui/borders-line.ts";
+import { createCardFrame } from "./ui/card-frame.ts";
+import { createTopbar } from "./ui/topbar.ts";
 
 type State = { selected: string | null };
 
@@ -18,22 +19,17 @@ export function mountApp(
   countries: readonly Country[] = [],
   panelOptions: PanelOptions = {},
 ): void {
-  const mapHost = el("div", undefined, { class: "map-host" });
-  const panelHost = el("aside", undefined, {
-    "aria-live": "polite",
-    "aria-label": "Fiche du pays",
-  });
-  const main = el("main");
-  main.append(mapHost, panelHost);
+  const store = createStore<State>({ selected: null });
+  const mapHost = el("main", undefined, { class: "map-host" });
+  const card = createCardFrame({ onClose: closeCard });
   root.replaceChildren(
-    nav(),
-    el("h1", "Atlas Monde"),
-    el("p", BORDERS_WARNING, { role: "note", class: "borders-warning" }),
-    main,
+    createTopbar(),
+    mapHost,
+    card.element,
+    createBordersLine(),
   );
 
-  const store = createStore<State>({ selected: null });
-  const panel = createPanel(panelHost, panelOptions);
+  const panel = createPanel(card.body, panelOptions);
   const byIso3 = indexByIso3(countries);
   const showCard = (selected: string | null): void => {
     const country = selected === null ? null : (byIso3.get(selected) ?? null);
@@ -47,8 +43,15 @@ export function mountApp(
     },
   });
 
+  function closeCard(): void {
+    const { selected } = store.get();
+    store.set({ selected: null });
+    if (selected !== null) map.focusCountry(selected);
+  }
+
   const render = ({ selected }: State): void => {
     map.select(selected);
+    card.setOpen(selected !== null);
     showCard(selected);
   };
   render(store.get());

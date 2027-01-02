@@ -1,13 +1,35 @@
-:root {
-  font-family: system-ui, sans-serif;
-  color: #1a1a1a;
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--c-bg);
+  color-scheme: dark;
 }
 body {
-  margin: 0 auto;
-  max-width: 1200px;
-  padding: 0 1rem;
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  line-height: var(--lh);
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+a {
+  color: var(--c-cyan);
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
 }
 nav {
   margin: 0.5rem 0;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }

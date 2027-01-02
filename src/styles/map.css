@@ -1,59 +1,79 @@
-.borders-warning {
-  margin: 0.5rem 0;
-  padding: 0.5rem 0.75rem;
-  background: #fff4d6;
-  border-left: 4px solid #c58a00;
-  font-size: 0.9rem;
-}
-main {
-  display: grid;
-  grid-template-columns: 1fr 18rem;
-  gap: 1rem;
-}
-@media (max-width: 800px) {
-  main {
-    grid-template-columns: 1fr;
-  }
+/* Carte plein écran : le SVG occupe toute la fenêtre, le reste flotte au-dessus. */
+.map-host {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-map);
 }
 .map-host svg {
+  display: block;
   width: 100%;
-  height: auto;
-  background: #dbeaf5;
+  height: 100dvh;
+  background: var(--c-bg);
   touch-action: none;
 }
+
 .country {
-  fill: #e8e3d3;
-  stroke: #8a8a8a;
-  stroke-width: 0.5;
+  fill: var(--c-land);
+  stroke: var(--c-nodata-stroke);
+  stroke-width: 0.75;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
+  transition:
+    fill var(--dur-fast) var(--ease-out),
+    stroke var(--dur-fast) var(--ease-out);
 }
 .country:hover {
-  fill: #f3d58a;
+  fill: var(--c-land-hover);
+  stroke: var(--c-cyan-bright);
 }
 .country:focus-visible {
   outline: none;
-  fill: #f3d58a;
-  stroke: #1a4fa0;
-  stroke-width: 2;
+  fill: var(--c-land-hover);
+  stroke: var(--c-focus);
+  stroke-width: 2.5;
 }
 .country.selected {
-  fill: #e0703a;
-  stroke: #7a2d0a;
-  stroke-width: 1.5;
+  fill: var(--c-land-selected);
+  stroke: var(--c-cyan-bright);
+  stroke-width: 2;
 }
-.country.selected:focus-visible {
-  stroke: #1a4fa0;
-  stroke-width: 3;
-}
+
 .map-controls {
+  position: fixed;
+  z-index: var(--z-ui);
+  top: calc(
+    max(var(--gap-edge), env(safe-area-inset-top)) +
+    var(--topbar-h) +
+    var(--gap-edge)
+  );
+  left: max(var(--gap-edge), env(safe-area-inset-left));
   display: flex;
-  gap: 0.25rem;
-  margin-bottom: 0.25rem;
+  flex-direction: column;
+  gap: var(--sp-2);
 }
 .map-controls button {
-  min-width: 2.25rem;
-  min-height: 2.25rem;
-  font-size: 1.1rem;
+  width: 44px;
+  height: 44px;
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-lg);
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.map-controls button:hover {
+  background: var(--c-land-hover);
+}
+
+@media (forced-colors: active) {
+  .country {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-width: 1;
+  }
+  .country.selected,
+  .country:focus-visible {
+    fill: Highlight;
+    stroke: CanvasText;
+  }
 }
