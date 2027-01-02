@@ -37,10 +37,10 @@ async function show(
 }
 
 describe("createPanel", () => {
-  it("invite à choisir un pays quand rien n'est sélectionné", async () => {
+  it("reste vide quand rien n'est sélectionné", async () => {
     const panel = createPanel(host, { load: vi.fn() });
     await panel.show(null);
-    expect(text(host)).toContain("Sélectionnez un pays");
+    expect(host.childElementCount).toBe(0);
   });
 
   it("chaque fait rendu a un lien de source, une année et une date de récupération", async () => {

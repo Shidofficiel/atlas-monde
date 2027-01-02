@@ -102,10 +102,7 @@ export function createPanel(
     async show(country) {
       const mine = ++token;
       host.replaceChildren();
-      if (country === null) {
-        host.append(el("p", "Sélectionnez un pays sur la carte."));
-        return;
-      }
+      if (country === null) return;
       host.append(el("h2", country.nameFr), el("p", "Chargement de la fiche…"));
       try {
         const profile = await load(country.iso3);

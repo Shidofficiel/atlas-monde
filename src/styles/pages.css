@@ -1,7 +1,9 @@
 main.page {
   display: block;
   max-width: 48rem;
-  line-height: 1.5;
+  margin: 0 auto;
+  padding: 0 var(--sp-4);
+  line-height: var(--lh);
 }
 main.page section {
   margin: 1.5rem 0;

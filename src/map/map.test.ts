@@ -88,6 +88,11 @@ describe("createMap", () => {
     expect(pathOf(ctx.host, "BRA").classList.contains("selected")).toBe(true);
   });
 
+  it("focusCountry donne le focus au path du pays", () => {
+    ctx.map.focusCountry("FRA");
+    expect(document.activeElement).toBe(pathOf(ctx.host, "FRA"));
+  });
+
   it("le zoom applique une transformation au calque et se réinitialise", () => {
     const layer = ctx.host.querySelector("svg > g");
     expect(layer?.getAttribute("transform")).toBeNull();

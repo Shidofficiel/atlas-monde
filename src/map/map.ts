@@ -12,6 +12,7 @@ export type MapOptions = {
 
 export type MapController = {
   select: (iso3: string | null) => void;
+  focusCountry: (iso3: string) => void;
   zoomBy: (factor: number) => void;
   resetZoom: () => void;
   selected: () => string | null;
@@ -65,6 +66,8 @@ export function createMap(
 
   return {
     select,
+    focusCountry: (iso3) =>
+      svg.querySelector<SVGElement>(`path[data-iso3="${iso3}"]`)?.focus(),
     zoomBy: zoom.zoomBy,
     resetZoom: zoom.reset,
     selected: () => selected,
