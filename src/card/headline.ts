@@ -1,4 +1,5 @@
 import { el } from "../dom.ts";
+import type { Flow } from "../flows/model.ts";
 import type { CountryProfile, RankedList } from "../schema/profile.ts";
 import { formatApproxMeasure, formatPercent } from "../text/format.ts";
 import { productName, specialtySentence } from "../text/plain.ts";
@@ -11,8 +12,6 @@ const PARTNERS_SHOWN = 3;
 const EXCLUDED_WARNING_PCT = 5;
 /** À partir de là, ce n'est plus « une partie » mais « une grande partie ». */
 const EXCLUDED_LARGE_PCT = 25;
-
-type Flow = "sells" | "buys";
 
 const FLOW_TEXT = {
   sells: {

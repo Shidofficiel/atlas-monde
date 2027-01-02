@@ -1,10 +1,14 @@
 import { geoPath } from "d3-geo";
 import { svgEl } from "../dom.ts";
+import type { FlowModel } from "../flows/model.ts";
 import type { Country } from "../geo/countries.ts";
 import { createZoomControls } from "./controls.ts";
+import { createFlowTooltip } from "./flow-tooltip.ts";
 import { createHatch } from "./hatch.ts";
 import { labelView } from "./labels/placement.ts";
+import { labelSite } from "./labels/site.ts";
 import { createCountriesLayer } from "./layers/countries.ts";
+import { createFlowsLayer } from "./layers/flows.ts";
 import { createLabelsLayer } from "./layers/labels.ts";
 import {
   createProjection,
@@ -12,6 +16,7 @@ import {
   MAP_HEIGHT,
   MAP_WIDTH,
 } from "./projection.ts";
+import { unitsPerPixel } from "./view.ts";
 import { createZoom } from "./zoom.ts";
 
 /** Attente après le dernier `resize` avant de replacer les noms. */
@@ -22,12 +27,16 @@ export type MapOptions = {
   onSelect?: (iso3: string | null) => void;
   /** Appelé quand on choisit un pays qui n'a pas de fiche. */
   onUnavailable?: (iso3: string) => void;
+  /** Appelé quand le survol ou le focus d'une flèche change : l'ISO3 du partenaire, ou `null`. */
+  onFlowHighlight?: (iso3: string | null) => void;
 };
 
 export type MapController = {
   select: (iso3: string | null) => void;
   /** ISO3 des pays avec fiche, ou `null` si on ne sait pas encore lesquels. */
   setCoverage: (coverage: ReadonlySet<string> | null) => void;
+  /** Les flèches du commerce du pays choisi ; `null` les efface. */
+  setFlows: (model: FlowModel | null, highlight: string | null) => void;
   focusCountry: (iso3: string) => void;
   zoomBy: (factor: number) => void;
   resetZoom: () => void;
@@ -52,13 +61,23 @@ export function createMap(
   });
   const hatch = createHatch();
   const layer = svgEl("g");
-  const labelsLayer = createLabelsLayer(countries, projection);
+  const sites = countries.flatMap((c) => labelSite(c, projection) ?? []);
+  const labelsLayer = createLabelsLayer(sites);
+  const flowTooltip = createFlowTooltip();
+  const flowsLayer = createFlowsLayer(
+    new Map(sites.map((site) => [site.iso3, site.anchor])),
+    {
+      tooltip: flowTooltip,
+      onHighlight: (iso3) => options.onFlowHighlight?.(iso3),
+    },
+  );
   let hasMoved = false;
   svg.append(hatch.defs, layer);
   const zoom = createZoom(svg, layer, {
     homeFocus: homeFocus(projection),
     onZoom: (scale) => {
       hatch.setZoom(scale);
+      syncFlowSize();
       labelsLayer.setMoving(true);
       hasMoved = true;
     },
@@ -84,7 +103,9 @@ export function createMap(
       if (country) zoom.revealPoint(toPath.centroid(country.feature));
     },
   });
+  // Les flèches passent au-dessus des pays et au-dessous des noms.
   countriesLayer.mount(layer);
+  flowsLayer.mount(layer);
   labelsLayer.mount(layer);
 
   function select(iso3: string | null): void {
@@ -103,6 +124,17 @@ export function createMap(
     }
   }
 
+  function setFlows(model: FlowModel | null, highlight: string | null): void {
+    flowsLayer.update({ model, highlight });
+  }
+
+  /** Les pointes de flèche gardent leur taille à l'écran, quel que soit le zoom. */
+  function syncFlowSize(): void {
+    flowsLayer.setPixelSize(
+      unitsPerPixel(zoom.viewport()) / zoom.transform().k,
+    );
+  }
+
   function relayoutLabels(): void {
     labelsLayer.relayout(labelView(zoom.transform(), zoom.viewport()));
   }
@@ -114,15 +146,22 @@ export function createMap(
 
   const controls = createZoomControls(zoom);
   host.append(controls, svg);
+  // Hors de `host`, qui forme son propre empilement : l'infobulle passerait sous la fiche.
+  (host.parentElement ?? host).append(flowTooltip.element);
   zoom.startAtHome();
+  syncFlowSize();
   // Une vue de départ sans zoom ne déclenche pas de « fin de zoom » : on place les noms ici.
   relayoutLabels();
-  const relayoutOnResize = debounced(relayoutLabels, RESIZE_DELAY_MS);
+  const relayoutOnResize = debounced(() => {
+    relayoutLabels();
+    syncFlowSize();
+  }, RESIZE_DELAY_MS);
   window.addEventListener("resize", relayoutOnResize);
 
   return {
     select,
     setCoverage,
+    setFlows,
     focusCountry: (iso3) =>
       svg.querySelector<SVGElement>(`path[data-iso3="${iso3}"]`)?.focus(),
     zoomBy: zoom.zoomBy,
@@ -133,6 +172,7 @@ export function createMap(
       zoom.destroy();
       controls.remove();
       svg.remove();
+      flowTooltip.element.remove();
     },
   };
 }

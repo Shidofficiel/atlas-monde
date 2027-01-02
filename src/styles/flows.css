@@ -1,0 +1,266 @@
+/* Flèches du commerce. Ventes : ambre, trait plein. Achats : cyan, pointillés. */
+.flow {
+  --flow-color: var(--c-amber);
+  opacity: 0.9;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.flow[data-flow="buys"] {
+  --flow-color: var(--c-cyan);
+}
+/* Quand une flèche est mise en avant, les autres s'effacent sans disparaître. */
+.flows[data-highlight] .flow:not([data-active]) {
+  opacity: 0.25;
+}
+.flow[data-active] {
+  opacity: 1;
+}
+
+.flow-glow,
+.flow-line,
+.flow-pulse,
+.flow-hit {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.flow-glow {
+  stroke: var(--flow-color);
+  stroke-opacity: 0.18;
+  stroke-linecap: round;
+}
+.flow[data-active] .flow-glow {
+  stroke-opacity: 0.4;
+}
+.flow-line {
+  stroke: var(--flow-color);
+}
+.flow[data-flow="buys"] .flow-line {
+  stroke-dasharray: 8 5;
+}
+.flow-head {
+  fill: var(--flow-color);
+  pointer-events: none;
+}
+
+/* Des points clairs qui avancent le long de la flèche, dans le sens des échanges. */
+.flow-pulse {
+  stroke: var(--c-focus);
+  stroke-opacity: 0.55;
+  stroke-width: 2;
+  stroke-dasharray: 3 21;
+  animation: flow-forward var(--dur-flow) linear infinite;
+}
+@keyframes flow-forward {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-pulse {
+    display: none;
+  }
+}
+
+/* Zone de survol et de toucher, plus large que le trait. */
+.flow-hit {
+  stroke: transparent;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  cursor: help;
+}
+.flow-hit:focus-visible {
+  outline: none;
+}
+.flow:has(.flow-hit:focus-visible) .flow-glow {
+  stroke: var(--c-focus);
+  stroke-opacity: 0.9;
+}
+
+.flow-tooltip {
+  position: fixed;
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 280px;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-panel);
+  font-size: var(--fs-sm);
+  pointer-events: none;
+}
+.flow-tooltip[hidden] {
+  display: none;
+}
+
+/* Légende des flèches : dans la légende de la carte. */
+.flows-legend {
+  max-width: 18rem;
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--c-edge);
+  font-size: var(--fs-xs);
+}
+.flows-legend[hidden] {
+  display: none;
+}
+.flows-legend > summary {
+  min-height: 24px;
+  color: var(--c-cyan);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.flows-legend-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-top: var(--sp-1);
+}
+.flows-legend p {
+  margin: 0;
+}
+.flows-legend-kind {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.flow-swatch {
+  flex: none;
+  width: 28px;
+  height: 0;
+  border-top: 4px solid var(--c-amber);
+}
+.flow-swatch[data-flow="buys"] {
+  border-top: 4px dashed var(--c-cyan);
+}
+.flows-legend-thickness {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.flows-legend-thickness p {
+  flex: 1;
+}
+.thickness-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  white-space: nowrap;
+}
+.thickness-sample {
+  display: block;
+  width: 24px;
+  background: var(--c-text-muted);
+  border-radius: 1px;
+}
+
+/* Panneau des échanges de la fiche. */
+.flows-panel {
+  margin: var(--sp-3) 0;
+  padding-top: var(--sp-1);
+  border-top: 1px solid var(--c-edge);
+}
+.flows-panel[hidden] {
+  display: none;
+}
+.flow-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-1);
+  padding: var(--sp-1);
+  background: var(--c-surface);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-sm);
+}
+.flow-toggle-button {
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.flow-toggle-button:hover {
+  background: var(--c-surface-2);
+}
+.flow-toggle-button[aria-pressed="true"] {
+  color: var(--c-on-amber);
+  background: var(--c-amber);
+}
+.flow-toggle-button[data-flow="buys"][aria-pressed="true"] {
+  color: var(--c-on-accent);
+  background: var(--c-cyan);
+}
+.flow-caption {
+  margin: var(--sp-2) 0;
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+.flow-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r-sm);
+}
+.flow-list li:hover {
+  background: var(--c-surface-2);
+}
+.flow-list li span:last-child {
+  font-weight: 600;
+}
+.flow-offmap-title {
+  margin: var(--sp-3) 0 var(--sp-1);
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+.flow-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow-chip {
+  padding: var(--sp-1) var(--sp-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-md);
+  font-size: var(--fs-xs);
+}
+.flow-chip-note summary {
+  min-height: 24px;
+  color: var(--c-cyan);
+  cursor: pointer;
+}
+.flow-chip-note p {
+  margin: var(--sp-1) 0 0;
+}
+.flow-provenance {
+  margin: var(--sp-2) 0 0;
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+}
+
+@media (forced-colors: active) {
+  .flow-line,
+  .flow-head {
+    stroke: CanvasText;
+    fill: CanvasText;
+  }
+  .flow-glow,
+  .flow-pulse {
+    display: none;
+  }
+}

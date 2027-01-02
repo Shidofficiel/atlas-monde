@@ -1,13 +1,11 @@
-import type { GeoProjection } from "d3-geo";
 import { svgEl } from "../../dom.ts";
-import type { Country } from "../../geo/countries.ts";
 import {
   type LabelRequest,
   type LabelView,
   type PlacedLabel,
   placeLabels,
 } from "../labels/placement.ts";
-import { labelSite } from "../labels/site.ts";
+import type { LabelSite } from "../labels/site.ts";
 import type { Layer, LayerState } from "./layer.ts";
 
 export type LabelsLayer = Layer & {
@@ -18,11 +16,7 @@ export type LabelsLayer = Layer & {
 };
 
 /** Les noms des pays, écrits sur la carte. Purement décoratifs : les pays portent déjà leur `aria-label`. */
-export function createLabelsLayer(
-  countries: readonly Country[],
-  projection: GeoProjection,
-): LabelsLayer {
-  const sites = countries.flatMap((c) => labelSite(c, projection) ?? []);
+export function createLabelsLayer(sites: readonly LabelSite[]): LabelsLayer {
   const texts = new Map<string, SVGTextElement>();
   const group = svgEl("g", { class: "country-labels", "aria-hidden": "true" });
   let coverage: LayerState["coverage"] = null;
