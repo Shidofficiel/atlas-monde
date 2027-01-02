@@ -138,15 +138,17 @@ export function createSearch({
     else collapse();
   }
 
-  const KEY_ACTIONS: Record<string, () => void> = {
-    ArrowDown: () => moveActive(1),
-    ArrowUp: () => moveActive(-1),
-    Enter: () => isOpen() && chooseActive(),
-    Escape: handleEscape,
-  };
+  const KEY_ACTIONS = new Map<string, () => void>([
+    ["ArrowDown", () => moveActive(1)],
+    ["ArrowUp", () => moveActive(-1)],
+    // Sans flèche, Entrée prend le premier résultat : « fra » puis Entrée ouvre la France.
+    ["Enter", () => isOpen() && chooseActive()],
+    ["Escape", handleEscape],
+  ]);
 
   input.addEventListener("keydown", (event) => {
-    const action = KEY_ACTIONS[event.key];
+    // Pendant une saisie avec un éditeur de méthode de saisie, ces touches valident la composition.
+    const action = event.isComposing ? undefined : KEY_ACTIONS.get(event.key);
     if (!action) return;
     event.preventDefault();
     action();
