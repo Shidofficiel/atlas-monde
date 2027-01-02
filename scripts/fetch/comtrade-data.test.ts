@@ -2,8 +2,8 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadCountries, publishedIso3 } from "../countries.ts";
-import { comtradeUrl } from "./comtrade.ts";
 import { refs } from "./comtrade-fixtures.ts";
+import { singleQueryUrl } from "./comtrade-query.ts";
 import { reporterOf } from "./comtrade-reporters.ts";
 import { comtradeSnapshot } from "./comtrade-snapshot.ts";
 
@@ -61,7 +61,7 @@ describe("committed snapshots", () => {
       );
       expect(file).toBe(`${snap.iso3}.json`);
       expect(snap.exports.totalQueryUrl).toBe(
-        comtradeUrl({
+        singleQueryUrl({
           reporterCode: snap.reporterCode,
           year: snap.refYear,
           flow: "X",

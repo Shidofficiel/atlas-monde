@@ -8,3 +8,6 @@ coverage/
 audit-report.md
 playwright-report/
 test-results/
+
+# Comtrade refresh checkpoints
+data/raw/.staging/

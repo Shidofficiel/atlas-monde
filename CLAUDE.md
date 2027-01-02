@@ -13,7 +13,8 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 - `mise run check`: lint, types, dead code (knip) and unit tests (before every commit)
 - `mise run ci`: the full gate (before every PR)
 - `mise run test -- <pattern>`: run a single test
-- `mise run data:build`: rebuild `public/data/countries` from `data/raw` (offline). `mise run data:refresh`: download fresh snapshots (network, ~15 min) then rebuild
+- `node scripts/fetch/comtrade.ts [--only ISO3[,ISO3]] [--resume]`: Comtrade seul, par lots (environ 1,5 appel par pays, 5 s d'écart). Après une coupure, `--resume` reprend les pays déjà prêts (`data/raw/.staging/`)
+- `mise run data:build`: rebuild `public/data/countries` from `data/raw` (offline). `mise run data:refresh`: download fresh snapshots (network, slow: Comtrade rate limits) then rebuild
 - `mise run data:vdem`: relit le tableau des régimes dans le PDF V-Dem figé par SHA-256 (`data/ref/vdem-report.json`, réseau, exige `pdftotext`), écrit `data/raw/vdem/` puis reconstruit les fiches
 - `mise run check-links`: dead-link check (network, part of `ci` only). `mise run audit`: weekly audit locally (stale fiches, dead links)
 - `mise run budget`: gzip size of the production build against the budget of `DESIGN.md` section 11 (part of `ci`)

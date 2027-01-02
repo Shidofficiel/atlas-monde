@@ -47,6 +47,8 @@ export const comtradeSnapshot = z.strictObject({
   sourceId: z.literal("comtrade"),
   iso3,
   reporterCode: z.number().int(),
+  /** What the reporter covers besides the country ("France, Monaco"), when Comtrade says so. */
+  reporterNote: z.string().min(1).optional(),
   refYear,
   retrievedAt: isoDate,
   classification: z.literal("HS2022"),
