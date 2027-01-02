@@ -7,6 +7,11 @@ Short log of choices that aren't obvious from the code. Newest first. One entry 
 - **Why:** le bandeau d'obsolescence compare `generatedAt` à la date du jour (> 180 j) ; chaque fait porte en plus son alerte « donnée ancienne » (`retrievedAt` > 180 j). Le texte du lien de source est l'éditeur du registre `data/sources.json`, importé dans le bundle. Les fiches de test sont fictives (« Pays Fictif »), jamais dans `public/data`.
 - **Rejected:** alerte par fait fondée sur `refYear` (les délais de publication normaux la déclencheraient à tort).
 
+## 2027-01-02: Banque mondiale, FMI et recoupement (T6)
+
+- **Why:** le DataMapper du FMI mêle valeurs observées et projections sans les marquer : `alignImf` refuse toute année >= l'année de l'édition du WEO (lue dans `/indicators`, ex. octobre 2026 donne 2025 au plus), prend exactement la `refYear` de la Banque mondiale et convertit les unités (milliards d'USD, millions de personnes ; le fetch échoue si l'unité change). L'API du FMI renvoie tous les pays quel que soit le code demandé : on garde la série du pays. La Banque mondiale répond parfois HTTP 200 avec un message d'erreur : traité comme une erreur. Les snapshots sont écrits tous ensemble après la dernière réponse, jamais en cas d'échec. `crossCheck` ne fait que constater l'écart (`deltaPct` relatif à la source primaire, comme le validateur) ; la `note` d'un `divergent` reste humaine.
+- **Rejected:** retomber sur l'année FMI la plus proche (mélange d'années), refuser seulement l'année en cours (le WEO d'octobre 2026 projette 2026 en janvier 2027).
+
 ## 2027-01-02: géodonnées Natural Earth 50m, identifiants et exclusion de Biome
 
 - **Why:** `ISO_A3_EH` vaut `-99` pour Kosovo, Somaliland, Chypre du Nord et Siachen : repli sur `ADM0_A3` (KOS, SOL, CYN, KAS, codes non ISO) pour ne pas laisser de trou sur la carte. Les territoires australiens d'outre-mer (même code AUS) sont fusionnés dans l'Australie. L'archive est figée par SHA-256. `public/geo` est exclu de Biome (fichier généré, minifié).

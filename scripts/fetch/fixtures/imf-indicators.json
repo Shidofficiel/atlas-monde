@@ -1,0 +1,32 @@
+{
+  "indicators": {
+    "NGDPD": {
+      "label": "GDP, current prices",
+      "description": "Gross domestic product is the most commonly used single measure of a country's overall economic activity. It represents the total value at current prices of final goods and services produced within a country during a specified time period, such as one year.",
+      "source": "World Economic Outlook (October 2026)",
+      "unit": "Billions of U.S. dollars",
+      "dataset": "WEO",
+      "last-modified": "2026-10-08 14:43:33"
+    },
+    "LP": {
+      "label": "Population",
+      "description": "Total population of a country, region, or group of countries.",
+      "source": "World Economic Outlook (October 2026)",
+      "unit": "Millions of people",
+      "dataset": "WEO",
+      "last-modified": "2026-10-08 14:43:39"
+    },
+    "rgc": {
+      "label": "Real GDP growth rate, percent",
+      "description": "Real GDP growth rate, percent",
+      "source": "Public Finances in Modern History Database (Dec 2025)",
+      "unit": null,
+      "dataset": "FPP",
+      "last-modified": "2025-12-12 12:23:48"
+    }
+  },
+  "api": {
+    "version": "1",
+    "output-method": "json"
+  }
+}
