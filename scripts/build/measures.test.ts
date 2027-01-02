@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { buildProfile } from "../build-profiles.ts";
-import { BuildError } from "./shared.ts";
 import { ASOF, clone, raw } from "./test-support.ts";
 
 describe("buildProfile : confiance et recoupement", () => {
@@ -38,13 +37,6 @@ describe("buildProfile : confiance et recoupement", () => {
     expect(gdp.crossCheck?.deltaPct).toBe(5.01);
     expect(gdp.crossCheck?.note).toContain("5,01 %");
     expect(gdp.crossCheck?.note).toContain("n'est pas établie");
-  });
-
-  it("un écart divergent sans note fait échouer le build", () => {
-    const r = clone(raw("ZAF"));
-    r.notes = { ...r.notes, crosscheck: {} };
-    expect(() => buildProfile(r, ASOF)).toThrow(BuildError);
-    expect(() => buildProfile(r, ASOF)).toThrow(/sans note/);
   });
 
   it("une note qui ne correspond plus aux données fait échouer le build", () => {

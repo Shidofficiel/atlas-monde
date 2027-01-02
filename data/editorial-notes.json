@@ -21,6 +21,7 @@
       "note": "Écart mesuré de 22,72 % en 2024 (tolérance 10 %) : 97,95 milliards de dollars US selon UN Comtrade, 75,70 milliards selon la Banque mondiale (TX.VAL.MRCH.CD.WT, source déclarée : OMC). En 2023 les deux sources concordaient à 2,85 % près (Comtrade 70,64 milliards, requête https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=504&period=2023&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0, contre 68,63 milliards). Selon la description publiée de l'indicateur Banque mondiale, les importations de biens comptent les biens dont la propriété économique passe d'un non-résident à un résident, à l'exclusion notamment de l'or non monétaire, des biens en négoce international (merchanting) et de certaines parties des services de voyage, de construction et des administrations. La cause de l'écart n'est pas établie. La valeur affichée est celle de UN Comtrade."
     }
   },
+  "acknowledged": {},
   "excludedAreas": {
     "490": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
   }

@@ -1,7 +1,8 @@
 // Compares a figure with a second source and turns the gap into a cross-check: status,
-// rounded gap and, for a divergence, the human note that explains it.
+// rounded gap and, for a divergence, its note: written by a human, or filled from a template.
 import { crossCheck } from "../../src/crosscheck.ts";
 import type { CrossCheck } from "../../src/schema/profile.ts";
+import { type GapSide, gapNote } from "./gap-note.ts";
 import {
   BuildError,
   type CrossKey,
@@ -17,50 +18,88 @@ const TOLERANCE_PCT: Record<CrossKey, number> = {
   importsGoods: 10,
 };
 
-type Secondary = { sourceId: string; queryUrl: string; value: number };
+/** Above this gap (in %) no template is enough: a human must have reviewed the figure. */
+const TEMPLATE_MAX_GAP_PCT = 50;
 
-/**
- * The human note that goes with a cross-check. A divergence needs a note that still describes
- * it; a note on a figure that agrees is an error. Returns undefined when no note applies.
- */
-function editorialNoteFor(
+const SIGN_OFF_HINT =
+  'ajouter { "refYear", "deltaPct", "reviewedAt" } dans « acknowledged » de data/editorial-notes.json après relecture';
+
+type Gap = { deltaPct: number; refYear: number; tolerancePct: number };
+
+/** A note written by a human: it must still describe the gap the data gives today. */
+function humanNote(
   noteKey: string,
-  status: CrossCheck["status"],
-  gap: { deltaPct: number; refYear: number; tolerancePct: number },
-  notes: EditorialNotes,
-): string | undefined {
-  const editorial = notes.crosscheck[noteKey];
-  const { deltaPct, refYear, tolerancePct } = gap;
-  if (status === "ok") {
-    if (editorial)
-      throw new BuildError(
-        `${noteKey} : écart ok (${deltaPct} %) mais une note existe dans data/editorial-notes.json : la supprimer`,
-      );
-    return undefined;
-  }
-  if (!editorial)
+  editorial: { refYear: number; deltaPct: number; note: string },
+  gap: Gap,
+): string {
+  if (editorial.refYear !== gap.refYear || editorial.deltaPct !== gap.deltaPct)
     throw new BuildError(
-      `${noteKey} : écart divergent (${deltaPct} % > ${tolerancePct} %, ${refYear}) sans note dans data/editorial-notes.json`,
-    );
-  if (editorial.refYear !== refYear || editorial.deltaPct !== deltaPct)
-    throw new BuildError(
-      `${noteKey} : la note décrit ${editorial.deltaPct} % en ${editorial.refYear}, les données donnent ${deltaPct} % en ${refYear} : relire la note`,
+      `${noteKey} : la note décrit ${editorial.deltaPct} % en ${editorial.refYear}, les données donnent ${gap.deltaPct} % en ${gap.refYear} : relire la note`,
     );
   return editorial.note;
 }
 
-/** Compares two values, rounds the gap like the validator expects and applies the human note. */
+/** A human's sign-off on a gap above the template limit: required, and tied to that gap. */
+function checkSignOff(noteKey: string, gap: Gap, notes: EditorialNotes): void {
+  const signOff = notes.acknowledged[noteKey];
+  if (!signOff)
+    throw new BuildError(
+      `${noteKey} : écart de ${gap.deltaPct} % en ${gap.refYear} (plus de ${TEMPLATE_MAX_GAP_PCT} %) à valider, valeur non publiée : ${SIGN_OFF_HINT}`,
+    );
+  if (signOff.refYear !== gap.refYear || signOff.deltaPct !== gap.deltaPct)
+    throw new BuildError(
+      `${noteKey} : la relecture décrit ${signOff.deltaPct} % en ${signOff.refYear}, les données donnent ${gap.deltaPct} % en ${gap.refYear} : relire l'écart`,
+    );
+}
+
+/**
+ * The note that goes with a cross-check, or undefined when the sources agree. A human note
+ * always comes first. Otherwise the template describes a gap up to 50 %; a larger one is only
+ * published once a human has signed it off.
+ */
+function noteFor(
+  noteKey: string,
+  status: CrossCheck["status"],
+  gap: Gap,
+  notes: EditorialNotes,
+  describe: () => string,
+): string | undefined {
+  const editorial = notes.crosscheck[noteKey];
+  const signedOff = notes.acknowledged[noteKey];
+  if (status === "ok") {
+    if (editorial || signedOff)
+      throw new BuildError(
+        `${noteKey} : écart ok (${gap.deltaPct} %) mais une entrée existe dans data/editorial-notes.json : la supprimer`,
+      );
+    return undefined;
+  }
+  if (editorial) {
+    if (signedOff)
+      throw new BuildError(
+        `${noteKey} : relecture inutile, une note humaine existe déjà : la supprimer`,
+      );
+    return humanNote(noteKey, editorial, gap);
+  }
+  if (gap.deltaPct > TEMPLATE_MAX_GAP_PCT) checkSignOff(noteKey, gap, notes);
+  else if (signedOff)
+    throw new BuildError(
+      `${noteKey} : relecture inutile, l'écart (${gap.deltaPct} %) ne dépasse pas ${TEMPLATE_MAX_GAP_PCT} % : la supprimer`,
+    );
+  return describe();
+}
+
+/** Compares two values, rounds the gap like the validator expects and attaches its note. */
 export function compareSources(
   iso3: string,
   key: CrossKey,
-  primary: number,
-  secondary: Secondary,
+  primary: GapSide,
+  secondary: GapSide,
   refYear: number,
   notes: EditorialNotes,
 ): CrossCheck {
   const tolerancePct = TOLERANCE_PCT[key];
   const deltaPct = round2(
-    crossCheck(primary, secondary.value, tolerancePct).deltaPct,
+    crossCheck(primary.value, secondary.value, tolerancePct).deltaPct,
   );
   const status = deltaPct <= tolerancePct ? "ok" : "divergent";
   const check = {
@@ -72,11 +111,9 @@ export function compareSources(
     tolerancePct,
     status,
   } as const;
-  const note = editorialNoteFor(
-    `${iso3}.${key}`,
-    status,
-    { deltaPct, refYear, tolerancePct },
-    notes,
+  const gap = { deltaPct, refYear, tolerancePct };
+  const note = noteFor(`${iso3}.${key}`, status, gap, notes, () =>
+    gapNote({ key, ...gap, primary, secondary }),
   );
   return note === undefined ? check : { ...check, note };
 }

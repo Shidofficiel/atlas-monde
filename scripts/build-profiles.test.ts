@@ -79,6 +79,21 @@ describe("buildAll", () => {
     expect(buildAll(root).join("\n")).toMatch(/XXX\.gdp : note inutilisée/);
   });
 
+  it("une relecture sans écart divergent correspondant fait échouer le build", () => {
+    const root = sandbox();
+    const file = join(root, "data/editorial-notes.json");
+    const n = JSON.parse(readFileSync(file, "utf8"));
+    n.acknowledged["XXX.gdp"] = {
+      refYear: 2025,
+      deltaPct: 60,
+      reviewedAt: "2027-01-02",
+    };
+    writeFileSync(file, JSON.stringify(n));
+    expect(buildAll(root).join("\n")).toMatch(
+      /XXX\.gdp : relecture inutilisée/,
+    );
+  });
+
   it("une surcharge sur un pays sans fiche fait échouer le build", () => {
     const root = sandbox();
     const file = join(root, "data/editorial-overrides.json");

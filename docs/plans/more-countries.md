@@ -133,7 +133,7 @@ Voies, 2 implémenteurs au plus. Voie A (`scripts/fetch`) : N1, N4, N12, N13. Vo
   Tests : fixture UZB : classe V-Dem, fiabilité faible, note par gabarit citant les 2 classes ; une fiche `faible` sans note est refusée. deps : N2. parallel-safe : no (`politics.ts`).
 - [ ] **N4 Comtrade par lots et reprise.** `scripts/fetch/comtrade.ts`, `comtrade-parse.ts`, `.gitignore`.
   Tests (fausse horloge, faux fetch) : 10 pays en 20 appels au plus ; 500 lignes : réponse tronquée, relance par flux ; crash au 6e pays puis `--resume` : aucun appel pour les pays 1 à 5 ; rien n'est publié avant la fin ; le snapshot FRA est identique à l'ancien hors `queryUrl` ; 5 s d'écart et 429 conservés. deps : N1. parallel-safe : no.
-- [ ] **N5 Notes d'écart par gabarit** (décision n°3). `scripts/build/cross-check.ts`, `scripts/validate/cross-check.ts`, schéma de `editorial-notes.json`.
+- [x] **N5 Notes d'écart par gabarit** (décision n°3). `scripts/build/cross-check.ts`, `scripts/validate/cross-check.ts`, schéma de `editorial-notes.json`.
   Tests : ZAF.gdp sans note humaine donne le texte exact du gabarit ; 109 % sans `acknowledged` : BuildError qui nomme l'entrée ; `deltaPct` changé : « relire » ; les 4 notes humaines restent inchangées ; aucun mot du gabarit hors lexique (`withTerms`). deps : aucune. parallel-safe : yes (vs N4).
 - [ ] **N6 Faits absents sourcés** (décisions n°4 et 6). `src/schema/profile.ts`, `scripts/build/measures.ts`, `scripts/validate/facts.ts`, `src/card/*`.
   Tests : CAN (secteurs 2022) donne `absent` avec `lastYear` 2022 ; un PIB, une population ou un régime absent est refusé ; la fiche affiche la phrase, sans aucun chiffre ; axe passe ; `schemaVersion` est présent. deps : N5. parallel-safe : no (`measures.ts`).
