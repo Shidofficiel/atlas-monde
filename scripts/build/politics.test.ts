@@ -180,7 +180,7 @@ describe("buildProfile : politique", () => {
           confidence: "moyenne",
         });
         expect(fact.note).toMatch(/remplace.*Wikidata|Wikidata.*remplace/);
-        expect(fact.note).toMatch(/https?:\/\//);
+        expect(fact.humanUrl).toMatch(/^https:\/\//);
       }
   });
 

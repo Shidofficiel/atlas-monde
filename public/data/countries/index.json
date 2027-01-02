@@ -2,6 +2,14 @@
   "generatedAt": "2027-01-02",
   "countries": [
     {
+      "iso3": "ARG",
+      "nameFr": "Argentine"
+    },
+    {
+      "iso3": "AUS",
+      "nameFr": "Australie"
+    },
+    {
       "iso3": "BRA",
       "nameFr": "Brésil"
     },
@@ -10,28 +18,140 @@
       "nameFr": "Suisse"
     },
     {
+      "iso3": "CHL",
+      "nameFr": "Chili"
+    },
+    {
       "iso3": "CHN",
       "nameFr": "République populaire de Chine"
+    },
+    {
+      "iso3": "CIV",
+      "nameFr": "Côte d'Ivoire"
+    },
+    {
+      "iso3": "COL",
+      "nameFr": "Colombie"
+    },
+    {
+      "iso3": "DEU",
+      "nameFr": "Allemagne"
+    },
+    {
+      "iso3": "DZA",
+      "nameFr": "Algérie"
+    },
+    {
+      "iso3": "EGY",
+      "nameFr": "Égypte"
+    },
+    {
+      "iso3": "ESP",
+      "nameFr": "Espagne"
     },
     {
       "iso3": "FRA",
       "nameFr": "France"
     },
     {
+      "iso3": "GBR",
+      "nameFr": "Royaume-Uni"
+    },
+    {
+      "iso3": "GHA",
+      "nameFr": "Ghana"
+    },
+    {
+      "iso3": "HUN",
+      "nameFr": "Hongrie"
+    },
+    {
+      "iso3": "IDN",
+      "nameFr": "Indonésie"
+    },
+    {
       "iso3": "IND",
       "nameFr": "Inde"
+    },
+    {
+      "iso3": "ISR",
+      "nameFr": "Israël"
+    },
+    {
+      "iso3": "ITA",
+      "nameFr": "Italie"
     },
     {
       "iso3": "JPN",
       "nameFr": "Japon"
     },
     {
+      "iso3": "KAZ",
+      "nameFr": "Kazakhstan"
+    },
+    {
+      "iso3": "KEN",
+      "nameFr": "Kenya"
+    },
+    {
+      "iso3": "KOR",
+      "nameFr": "Corée du Sud"
+    },
+    {
+      "iso3": "KWT",
+      "nameFr": "Koweït"
+    },
+    {
       "iso3": "MAR",
       "nameFr": "Maroc"
     },
     {
+      "iso3": "MEX",
+      "nameFr": "Mexique"
+    },
+    {
+      "iso3": "NGA",
+      "nameFr": "Nigeria"
+    },
+    {
+      "iso3": "PAK",
+      "nameFr": "Pakistan"
+    },
+    {
+      "iso3": "PER",
+      "nameFr": "Pérou"
+    },
+    {
+      "iso3": "PHL",
+      "nameFr": "Philippines"
+    },
+    {
+      "iso3": "POL",
+      "nameFr": "Pologne"
+    },
+    {
       "iso3": "SAU",
       "nameFr": "Arabie saoudite"
+    },
+    {
+      "iso3": "SGP",
+      "nameFr": "Singapour"
+    },
+    {
+      "iso3": "SWE",
+      "nameFr": "Suède"
+    },
+    {
+      "iso3": "THA",
+      "nameFr": "Thaïlande"
+    },
+    {
+      "iso3": "TUR",
+      "nameFr": "Turquie"
+    },
+    {
+      "iso3": "UKR",
+      "nameFr": "Ukraine"
     },
     {
       "iso3": "USA",

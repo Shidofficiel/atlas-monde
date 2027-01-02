@@ -19,7 +19,7 @@ describe("removeCountries", () => {
       );
     const fiches = snapshotOf(join(root, "public/data/countries"));
     expect(fiches["/CHE.json"]).toBeUndefined();
-    expect(JSON.parse(fiches["/index.json"] ?? "").countries).toHaveLength(9);
+    expect(JSON.parse(fiches["/index.json"] ?? "").countries).toHaveLength(39);
     for (const [file, content] of Object.entries(
       snapshotOf("public/data/countries"),
     ))
@@ -30,7 +30,7 @@ describe("removeCountries", () => {
   it("refuses a country without a fiche and writes nothing", () => {
     const root = repoCopy();
     const before = snapshotOf(root);
-    expect(removeCountries(root, ["DEU"]).ok).toBe(false);
+    expect(removeCountries(root, ["AUT"]).ok).toBe(false);
     expect(snapshotOf(root)).toEqual(before);
   });
 

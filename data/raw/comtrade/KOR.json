@@ -1,0 +1,171 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "KOR",
+  "reporterCode": 410,
+  "reporterNote": "Republic of Korea",
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 709010455149,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 234966010098,
+          "sharePct": 33.14
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 92336324025,
+          "sharePct": 13.02
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 85130810511,
+          "sharePct": 12.01
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 47235215550,
+          "sharePct": 6.66
+        },
+        {
+          "code": "39",
+          "labelFr": "Matières plastiques et ouvrages en ces matières",
+          "valueUsd": 33840726149,
+          "sharePct": 4.77
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 130646977538,
+          "sharePct": 18.43
+        },
+        {
+          "code": "USA",
+          "valueUsd": 123237977820,
+          "sharePct": 17.38
+        },
+        {
+          "code": "VNM",
+          "valueUsd": 62773670778,
+          "sharePct": 8.85
+        },
+        {
+          "code": "HKG",
+          "valueUsd": 34812619625,
+          "sharePct": 4.91
+        },
+        {
+          "code": "JPN",
+          "valueUsd": 28292821900,
+          "sharePct": 3.99
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 49068855376
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 175682236
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 631585806009,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 140092305192,
+          "sharePct": 22.18
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 127534844885,
+          "sharePct": 20.19
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 74711633690,
+          "sharePct": 11.83
+        },
+        {
+          "code": "90",
+          "labelFr": "Instruments et appareils d'optique, de photographie ou de cinématographie, de mesure, de contrôle ou de précision; instruments et appareils médico-chirurgicaux; parties et accessoires de ces instruments ou appareils",
+          "valueUsd": 24756699229,
+          "sharePct": 3.92
+        },
+        {
+          "code": "26",
+          "labelFr": "Minerais, scories et cendres",
+          "valueUsd": 20841393306,
+          "sharePct": 3.3
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=410&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 141887335178,
+          "sharePct": 22.47
+        },
+        {
+          "code": "USA",
+          "valueUsd": 73715410548,
+          "sharePct": 11.67
+        },
+        {
+          "code": "JPN",
+          "valueUsd": 48820176533,
+          "sharePct": 7.73
+        },
+        {
+          "code": "AUS",
+          "valueUsd": 32079635691,
+          "sharePct": 5.08
+        },
+        {
+          "code": "VNM",
+          "valueUsd": 31774234906,
+          "sharePct": 5.03
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 32324435698
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 118265627
+        }
+      ]
+    }
+  }
+}

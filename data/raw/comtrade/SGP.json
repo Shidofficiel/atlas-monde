@@ -1,0 +1,165 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "SGP",
+  "reporterCode": 702,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 566034555776.31,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 206076333354.283,
+          "sharePct": 36.41
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 126763179554.135,
+          "sharePct": 22.39
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 53282562817.43,
+          "sharePct": 9.41
+        },
+        {
+          "code": "90",
+          "labelFr": "Instruments et appareils d'optique, de photographie ou de cinématographie, de mesure, de contrôle ou de précision; instruments et appareils médico-chirurgicaux; parties et accessoires de ces instruments ou appareils",
+          "valueUsd": 26589238150.314,
+          "sharePct": 4.7
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 25564650466.842,
+          "sharePct": 4.52
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "HKG",
+          "valueUsd": 62761442644.905,
+          "sharePct": 11.09
+        },
+        {
+          "code": "CHN",
+          "valueUsd": 61970890183.889,
+          "sharePct": 10.95
+        },
+        {
+          "code": "MYS",
+          "valueUsd": 55963373123.085,
+          "sharePct": 9.89
+        },
+        {
+          "code": "USA",
+          "valueUsd": 54512859412.49,
+          "sharePct": 9.63
+        },
+        {
+          "code": "IDN",
+          "valueUsd": 38627030330.385,
+          "sharePct": 6.82
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 49346081564.416
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 503937449215.151,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 171948762333.67,
+          "sharePct": 34.12
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 107201326959.187,
+          "sharePct": 21.27
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 77933269395.078,
+          "sharePct": 15.46
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 29415849630.086,
+          "sharePct": 5.84
+        },
+        {
+          "code": "90",
+          "labelFr": "Instruments et appareils d'optique, de photographie ou de cinématographie, de mesure, de contrôle ou de précision; instruments et appareils médico-chirurgicaux; parties et accessoires de ces instruments ou appareils",
+          "valueUsd": 15839375577.228,
+          "sharePct": 3.14
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=702&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 62788445050.483,
+          "sharePct": 12.46
+        },
+        {
+          "code": "MYS",
+          "valueUsd": 55013973233.762,
+          "sharePct": 10.92
+        },
+        {
+          "code": "USA",
+          "valueUsd": 53634403610.175,
+          "sharePct": 10.64
+        },
+        {
+          "code": "KOR",
+          "valueUsd": 32491129191.545,
+          "sharePct": 6.45
+        },
+        {
+          "code": "JPN",
+          "valueUsd": 25240405791.569,
+          "sharePct": 5.01
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 81023768692.287
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 26638.311
+        }
+      ]
+    }
+  }
+}

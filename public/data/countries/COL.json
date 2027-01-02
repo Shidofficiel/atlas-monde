@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 2,
+  "iso3": "COL",
+  "nameFr": "Colombie",
+  "generatedAt": "2027-01-02",
+  "economy": {
+    "gdp": {
+      "sourceId": "worldbank",
+      "queryUrl": "https://api.worldbank.org/v2/country/COL/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "humanUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 457095462916.268,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "imf",
+        "queryUrl": "https://www.imf.org/external/datamapper/api/v1/NGDPD/COL",
+        "value": 457096000000,
+        "refYear": 2025,
+        "deltaPct": 0,
+        "tolerancePct": 5,
+        "status": "ok"
+      }
+    },
+    "population": {
+      "sourceId": "worldbank",
+      "queryUrl": "https://api.worldbank.org/v2/country/COL/indicator/SP.POP.TOTL?format=json&per_page=30",
+      "humanUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 53425635,
+      "unit": "personnes",
+      "crossCheck": {
+        "sourceId": "imf",
+        "queryUrl": "https://www.imf.org/external/datamapper/api/v1/LP/COL",
+        "value": 53048000,
+        "refYear": 2025,
+        "deltaPct": 0.71,
+        "tolerancePct": 3,
+        "status": "ok"
+      }
+    },
+    "exportsGoods": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=170&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=0&Reporters=170&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 50201476358.85,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/COL/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=30",
+        "value": 50086000000,
+        "refYear": 2025,
+        "deltaPct": 0.23,
+        "tolerancePct": 10,
+        "status": "ok"
+      }
+    },
+    "importsGoods": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=170&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=TOTAL&Partners=0&Reporters=170&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 70495875394.31,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/COL/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=30",
+        "value": 70502000000,
+        "refYear": 2025,
+        "deltaPct": 0.01,
+        "tolerancePct": 10,
+        "status": "ok"
+      }
+    },
+    "topExports": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=170&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=AG2&Partners=0&Reporters=170&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 17522319451.18,
+          "sharePct": 34.9
+        },
+        {
+          "code": "09",
+          "labelFr": "Café, thé, maté et épices",
+          "valueUsd": 5981025509.87,
+          "sharePct": 11.91
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 4854737621.72,
+          "sharePct": 9.67
+        },
+        {
+          "code": "06",
+          "labelFr": "Plantes vivantes et produits de la floriculture",
+          "valueUsd": 2439529343.8,
+          "sharePct": 4.86
+        },
+        {
+          "code": "08",
+          "labelFr": "Fruits comestibles; écorces d'agrumes ou de melons",
+          "valueUsd": 2193307347.33,
+          "sharePct": 4.37
+        }
+      ]
+    },
+    "topImports": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=170&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=AG2&Partners=0&Reporters=170&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 7489187063.19,
+          "sharePct": 10.62
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 7010859460.91,
+          "sharePct": 9.95
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 6837067125.39,
+          "sharePct": 9.7
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 5796486986.47,
+          "sharePct": 8.22
+        },
+        {
+          "code": "30",
+          "labelFr": "Produits pharmaceutiques",
+          "valueUsd": 4300134948.07,
+          "sharePct": 6.1
+        }
+      ]
+    },
+    "exportPartners": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=170&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=all&Reporters=170&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "USA",
+          "labelFr": "États-Unis",
+          "valueUsd": 14872260539.55,
+          "sharePct": 29.63
+        },
+        {
+          "code": "PAN",
+          "labelFr": "Panama",
+          "valueUsd": 3680278729.92,
+          "sharePct": 7.33
+        },
+        {
+          "code": "IND",
+          "labelFr": "Inde",
+          "valueUsd": 2174393633.04,
+          "sharePct": 4.33
+        },
+        {
+          "code": "BRA",
+          "labelFr": "Brésil",
+          "valueUsd": 1895399887.39,
+          "sharePct": 3.78
+        },
+        {
+          "code": "NGA",
+          "labelFr": "Nigeria",
+          "valueUsd": 1890882961.12,
+          "sharePct": 3.77
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 2181678959.73,
+          "sharePct": 4.35,
+          "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
+        },
+        {
+          "code": 838,
+          "label": "Free Zones",
+          "valueUsd": 1529067673.78,
+          "sharePct": 3.05
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 14809999.67,
+          "sharePct": 0.03
+        }
+      ]
+    },
+    "importPartners": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=170&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=TOTAL&Partners=all&Reporters=170&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "CHN",
+          "labelFr": "République populaire de Chine",
+          "valueUsd": 19375905713.9,
+          "sharePct": 27.49
+        },
+        {
+          "code": "USA",
+          "labelFr": "États-Unis",
+          "valueUsd": 16175502950.65,
+          "sharePct": 22.95
+        },
+        {
+          "code": "MEX",
+          "labelFr": "Mexique",
+          "valueUsd": 3535326688.13,
+          "sharePct": 5.01
+        },
+        {
+          "code": "BRA",
+          "labelFr": "Brésil",
+          "valueUsd": 3515636013.88,
+          "sharePct": 4.99
+        },
+        {
+          "code": "DEU",
+          "labelFr": "Allemagne",
+          "valueUsd": 2320008464.94,
+          "sharePct": 3.29
+        }
+      ],
+      "excluded": [
+        {
+          "code": 838,
+          "label": "Free Zones",
+          "valueUsd": 1889337164.53,
+          "sharePct": 2.68
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 1219919462.53,
+          "sharePct": 1.73,
+          "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
+        },
+        {
+          "code": 170,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 212839563.11,
+          "sharePct": 0.3
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 18800747.83,
+          "sharePct": 0.03
+        }
+      ]
+    },
+    "sectorShares": {
+      "agri": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/COL/indicator/NV.AGR.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 9.96119114575181,
+        "unit": "%"
+      },
+      "industry": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/COL/indicator/NV.IND.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 21.763185024856,
+        "unit": "%"
+      },
+      "services": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/COL/indicator/NV.SRV.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 58.4974118434476,
+        "unit": "%"
+      }
+    }
+  },
+  "politics": {
+    "regime": {
+      "sourceId": "owid-vdem",
+      "queryUrl": "https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true",
+      "humanUrl": "https://ourworldindata.org/grapher/political-regime?tab=table&country=~COL",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "classification",
+      "scheme": "V-Dem RoW",
+      "code": 2,
+      "labelFr": "démocratie électorale",
+      "definitionUrl": "https://ourworldindata.org/grapher/political-regime",
+      "note": "Recoupé avec V-Dem lui-même : V-Dem Democracy Report 2026 (10th edition), table 1 « Regimes of the World, 2025 », page 15 (https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf) classe ce pays en « démocratie électorale » (ED) pour 2025, comme la série d'Our World in Data."
+    },
+    "constitutionalForm": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22COL%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q739",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "république"
+    },
+    "headOfState": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22COL%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q739",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "Abelardo de la Espriella"
+    },
+    "headOfGovernment": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22COL%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q739",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "Abelardo de la Espriella"
+    }
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 2,
+  "iso3": "SWE",
+  "nameFr": "Suède",
+  "generatedAt": "2027-01-02",
+  "economy": {
+    "gdp": {
+      "sourceId": "worldbank",
+      "queryUrl": "https://api.worldbank.org/v2/country/SWE/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "humanUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 676540484618.291,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "imf",
+        "queryUrl": "https://www.imf.org/external/datamapper/api/v1/NGDPD/SWE",
+        "value": 676540000000,
+        "refYear": 2025,
+        "deltaPct": 0,
+        "tolerancePct": 5,
+        "status": "ok"
+      }
+    },
+    "population": {
+      "sourceId": "worldbank",
+      "queryUrl": "https://api.worldbank.org/v2/country/SWE/indicator/SP.POP.TOTL?format=json&per_page=30",
+      "humanUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 10596620,
+      "unit": "personnes",
+      "crossCheck": {
+        "sourceId": "imf",
+        "queryUrl": "https://www.imf.org/external/datamapper/api/v1/LP/SWE",
+        "value": 10676000,
+        "refYear": 2025,
+        "deltaPct": 0.75,
+        "tolerancePct": 3,
+        "status": "ok"
+      }
+    },
+    "exportsGoods": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=752&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=0&Reporters=752&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 208483056355.924,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/SWE/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=30",
+        "value": 206838000000,
+        "refYear": 2025,
+        "deltaPct": 0.79,
+        "tolerancePct": 10,
+        "status": "ok"
+      }
+    },
+    "importsGoods": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=752&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=TOTAL&Partners=0&Reporters=752&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 202212034646.947,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/SWE/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=30",
+        "value": 202277000000,
+        "refYear": 2025,
+        "deltaPct": 0.03,
+        "tolerancePct": 10,
+        "status": "ok"
+      }
+    },
+    "topExports": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=752&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=AG2&Partners=0&Reporters=752&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 30536172239.491,
+          "sharePct": 14.65
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 25563112520.57,
+          "sharePct": 12.26
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 19720717698.54,
+          "sharePct": 9.46
+        },
+        {
+          "code": "30",
+          "labelFr": "Produits pharmaceutiques",
+          "valueUsd": 14964154018.168,
+          "sharePct": 7.18
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 12582457055.187,
+          "sharePct": 6.04
+        }
+      ]
+    },
+    "topImports": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=752&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=AG2&Partners=0&Reporters=752&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 25656054615.91,
+          "sharePct": 12.69
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 25381833976.344,
+          "sharePct": 12.55
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 22111373813.704,
+          "sharePct": 10.93
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 16715348860.893,
+          "sharePct": 8.27
+        },
+        {
+          "code": "30",
+          "labelFr": "Produits pharmaceutiques",
+          "valueUsd": 8431890342.847,
+          "sharePct": 4.17
+        }
+      ]
+    },
+    "exportPartners": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=752&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=all&Reporters=752&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "DEU",
+          "labelFr": "Allemagne",
+          "valueUsd": 20538451964.36,
+          "sharePct": 9.85
+        },
+        {
+          "code": "NOR",
+          "labelFr": "Norvège",
+          "valueUsd": 20486826558.887,
+          "sharePct": 9.83
+        },
+        {
+          "code": "USA",
+          "labelFr": "États-Unis",
+          "valueUsd": 16624481379.091,
+          "sharePct": 7.97
+        },
+        {
+          "code": "DNK",
+          "labelFr": "Danemark",
+          "valueUsd": 14565739535.323,
+          "sharePct": 6.99
+        },
+        {
+          "code": "FIN",
+          "labelFr": "Finlande",
+          "valueUsd": 13540176801.111,
+          "sharePct": 6.49
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 4361647950.803,
+          "sharePct": 2.09
+        },
+        {
+          "code": 837,
+          "label": "Bunkers",
+          "valueUsd": 1106551491.02,
+          "sharePct": 0.53
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 654676524.338,
+          "sharePct": 0.31,
+          "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
+        },
+        {
+          "code": 568,
+          "label": "Other Europe, nes",
+          "valueUsd": 8956743.859,
+          "sharePct": 0
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 51621.27,
+          "sharePct": 0
+        }
+      ]
+    },
+    "importPartners": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=752&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=TOTAL&Partners=all&Reporters=752&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "DEU",
+          "labelFr": "Allemagne",
+          "valueUsd": 32150141592.218,
+          "sharePct": 15.9
+        },
+        {
+          "code": "NLD",
+          "labelFr": "Pays-Bas",
+          "valueUsd": 22137455320.96,
+          "sharePct": 10.95
+        },
+        {
+          "code": "NOR",
+          "labelFr": "Norvège",
+          "valueUsd": 17823206542.578,
+          "sharePct": 8.81
+        },
+        {
+          "code": "DNK",
+          "labelFr": "Danemark",
+          "valueUsd": 13592239621.837,
+          "sharePct": 6.72
+        },
+        {
+          "code": "CHN",
+          "labelFr": "République populaire de Chine",
+          "valueUsd": 12859771332.869,
+          "sharePct": 6.36
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 1015173682.971,
+          "sharePct": 0.5
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 917554401.352,
+          "sharePct": 0.45,
+          "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 289.613,
+          "sharePct": 0
+        }
+      ]
+    },
+    "sectorShares": {
+      "agri": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/SWE/indicator/NV.AGR.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 1.4865508597471,
+        "unit": "%"
+      },
+      "industry": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/SWE/indicator/NV.IND.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 20.7983769070477,
+        "unit": "%"
+      },
+      "services": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/SWE/indicator/NV.SRV.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 66.2804546285768,
+        "unit": "%"
+      }
+    }
+  },
+  "politics": {
+    "regime": {
+      "sourceId": "owid-vdem",
+      "queryUrl": "https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true",
+      "humanUrl": "https://ourworldindata.org/grapher/political-regime?tab=table&country=~SWE",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "classification",
+      "scheme": "V-Dem RoW",
+      "code": 3,
+      "labelFr": "démocratie libérale",
+      "definitionUrl": "https://ourworldindata.org/grapher/political-regime",
+      "note": "Recoupé avec V-Dem lui-même : V-Dem Democracy Report 2026 (10th edition), table 1 « Regimes of the World, 2025 », page 15 (https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf) classe ce pays en « démocratie libérale » (LD) pour 2025, comme la série d'Our World in Data."
+    },
+    "constitutionalForm": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22SWE%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q34",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "démocratie représentative ; monarchie constitutionnelle"
+    },
+    "headOfState": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22SWE%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q34",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "Charles XVI Gustave de Suède"
+    },
+    "headOfGovernment": {
+      "sourceId": "wikidata",
+      "queryUrl": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcountry%20%3Fprop%20%3Fitem%20%3FlabelFr%20%3FlabelMul%20%3Frank%20%3Fstart%20%3Fend%20WHERE%20%7B%0A%20%20%3Fcountry%20wdt%3AP298%20%22SWE%22%20.%0A%20%20VALUES%20(%3Fpp%20%3Fps%20%3Fprop)%20%7B%20(p%3AP122%20ps%3AP122%20%22P122%22)%20(p%3AP35%20ps%3AP35%20%22P35%22)%20(p%3AP6%20ps%3AP6%20%22P6%22)%20%7D%0A%20%20%3Fcountry%20%3Fpp%20%3Fst%20.%0A%20%20%3Fst%20%3Fps%20%3Fitem%20%3B%20wikibase%3Arank%20%3Frank%20.%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP580%20%3Fstart%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fst%20pq%3AP582%20%3Fend%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelFr%20FILTER(LANG(%3FlabelFr)%20%3D%20%22fr%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3FlabelMul%20FILTER(LANG(%3FlabelMul)%20%3D%20%22mul%22)%20%7D%0A%7D",
+      "humanUrl": "https://www.wikidata.org/wiki/Q34",
+      "refYear": 2027,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "label",
+      "value": "Ulf Kristersson"
+    }
+  }
+}

@@ -13,9 +13,10 @@ import {
 const parse = (countries: unknown[]) => parseCountries({ countries });
 
 describe("data/countries.json", () => {
-  it("liste les 10 pays du MVP, tous publiés", () => {
-    const countries = loadCountries(".");
-    expect(publishedIso3(countries)).toEqual([
+  it("liste les 40 pays de la vague 1, tous publiés, dont les 10 du MVP", () => {
+    const published = publishedIso3(loadCountries("."));
+    expect(published).toHaveLength(40);
+    expect(published.slice(0, 10)).toEqual([
       "FRA",
       "CHE",
       "USA",
@@ -27,7 +28,6 @@ describe("data/countries.json", () => {
       "ZAF",
       "MAR",
     ]);
-    expect(countries).toHaveLength(10);
   });
 });
 
@@ -139,6 +139,6 @@ describe("without", () => {
   it("drops the countries named", () => {
     expect(
       publishedIso3(without(loadCountries("."), ["FRA", "MAR"])),
-    ).toHaveLength(8);
+    ).toHaveLength(38);
   });
 });

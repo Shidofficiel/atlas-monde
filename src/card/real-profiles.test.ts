@@ -75,9 +75,9 @@ function numbersLeftOver(profile: CountryProfile, shortText: string): string[] {
   return rest.match(/\d+/g) ?? [];
 }
 
-describe("fiche courte, sur les 10 vraies fiches", () => {
-  it("il y a bien 10 fiches", () => {
-    expect(profiles).toHaveLength(10);
+describe("fiche courte, sur les 40 vraies fiches", () => {
+  it("il y a bien 40 fiches", () => {
+    expect(profiles).toHaveLength(40);
   });
 
   it.each(profiles.map((p) => [p.iso3, p] as const))(

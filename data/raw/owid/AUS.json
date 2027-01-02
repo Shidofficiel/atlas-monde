@@ -1,0 +1,62 @@
+{
+  "sourceId": "owid-vdem",
+  "iso3": "AUS",
+  "retrievedAt": "2027-01-02",
+  "queryUrl": "https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true",
+  "metadataUrl": "https://ourworldindata.org/grapher/political-regime.metadata.json?v=1&csvType=full&useColumnShortNames=true",
+  "lastUpdated": "2026-03-17",
+  "citation": "V-Dem (2026) – processed by Our World in Data",
+  "entity": "Australia",
+  "observations": [
+    {
+      "year": 2025,
+      "code": 3,
+      "label": "Liberal democracy"
+    },
+    {
+      "year": 2024,
+      "code": 3,
+      "label": "Liberal democracy"
+    },
+    {
+      "year": 2023,
+      "code": 3,
+      "label": "Liberal democracy"
+    },
+    {
+      "year": 2022,
+      "code": 3,
+      "label": "Liberal democracy"
+    },
+    {
+      "year": 2021,
+      "code": 3,
+      "label": "Liberal democracy"
+    },
+    {
+      "year": 2020,
+      "code": 3,
+      "label": "Liberal democracy"
+    },
+    {
+      "year": 2019,
+      "code": 3,
+      "label": "Liberal democracy"
+    },
+    {
+      "year": 2018,
+      "code": 3,
+      "label": "Liberal democracy"
+    },
+    {
+      "year": 2017,
+      "code": 3,
+      "label": "Liberal democracy"
+    },
+    {
+      "year": 2016,
+      "code": 3,
+      "label": "Liberal democracy"
+    }
+  ]
+}

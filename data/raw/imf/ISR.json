@@ -1,0 +1,439 @@
+{
+  "sourceId": "imf",
+  "iso3": "ISR",
+  "retrievedAt": "2027-01-02",
+  "indicators": {
+    "gdp": {
+      "indicatorId": "NGDPD",
+      "unit": "Billions of U.S. dollars",
+      "vintage": "World Economic Outlook (October 2026)",
+      "queryUrl": "https://www.imf.org/external/datamapper/api/v1/NGDPD/ISR",
+      "observations": [
+        {
+          "year": 2031,
+          "value": 966.589
+        },
+        {
+          "year": 2030,
+          "value": 922.638
+        },
+        {
+          "year": 2029,
+          "value": 880.467
+        },
+        {
+          "year": 2028,
+          "value": 839.962
+        },
+        {
+          "year": 2027,
+          "value": 799.798
+        },
+        {
+          "year": 2026,
+          "value": 746.982
+        },
+        {
+          "year": 2025,
+          "value": 616.56
+        },
+        {
+          "year": 2024,
+          "value": 542.254
+        },
+        {
+          "year": 2023,
+          "value": 508.497
+        },
+        {
+          "year": 2022,
+          "value": 520.288
+        },
+        {
+          "year": 2021,
+          "value": 486.089
+        },
+        {
+          "year": 2020,
+          "value": 409.158
+        },
+        {
+          "year": 2019,
+          "value": 397.603
+        },
+        {
+          "year": 2018,
+          "value": 373.833
+        },
+        {
+          "year": 2017,
+          "value": 355.577
+        },
+        {
+          "year": 2016,
+          "value": 319.474
+        },
+        {
+          "year": 2015,
+          "value": 301.316
+        },
+        {
+          "year": 2014,
+          "value": 312.872
+        },
+        {
+          "year": 2013,
+          "value": 296.583
+        },
+        {
+          "year": 2012,
+          "value": 261.811
+        },
+        {
+          "year": 2011,
+          "value": 266.342
+        },
+        {
+          "year": 2010,
+          "value": 238.018
+        },
+        {
+          "year": 2009,
+          "value": 211.898
+        },
+        {
+          "year": 2008,
+          "value": 219.7
+        },
+        {
+          "year": 2007,
+          "value": 183.372
+        },
+        {
+          "year": 2006,
+          "value": 157.908
+        },
+        {
+          "year": 2005,
+          "value": 146.592
+        },
+        {
+          "year": 2004,
+          "value": 139.293
+        },
+        {
+          "year": 2003,
+          "value": 130.806
+        },
+        {
+          "year": 2002,
+          "value": 124.603
+        },
+        {
+          "year": 2001,
+          "value": 134.379
+        },
+        {
+          "year": 2000,
+          "value": 135.841
+        },
+        {
+          "year": 1999,
+          "value": 120.914
+        },
+        {
+          "year": 1998,
+          "value": 120.024
+        },
+        {
+          "year": 1997,
+          "value": 119.07
+        },
+        {
+          "year": 1996,
+          "value": 114.751
+        },
+        {
+          "year": 1995,
+          "value": 105.076
+        },
+        {
+          "year": 1994,
+          "value": 88.451
+        },
+        {
+          "year": 1993,
+          "value": 77.486
+        },
+        {
+          "year": 1992,
+          "value": 77.096
+        },
+        {
+          "year": 1991,
+          "value": 68.994
+        },
+        {
+          "year": 1990,
+          "value": 60.821
+        },
+        {
+          "year": 1989,
+          "value": 51.543
+        },
+        {
+          "year": 1988,
+          "value": 50.658
+        },
+        {
+          "year": 1987,
+          "value": 40.894
+        },
+        {
+          "year": 1986,
+          "value": 34.238
+        },
+        {
+          "year": 1985,
+          "value": 27.812
+        },
+        {
+          "year": 1984,
+          "value": 29.923
+        },
+        {
+          "year": 1983,
+          "value": 31.608
+        },
+        {
+          "year": 1982,
+          "value": 28.342
+        },
+        {
+          "year": 1981,
+          "value": 26.445
+        },
+        {
+          "year": 1980,
+          "value": 24.958
+        }
+      ]
+    },
+    "population": {
+      "indicatorId": "LP",
+      "unit": "Millions of people",
+      "vintage": "World Economic Outlook (October 2026)",
+      "queryUrl": "https://www.imf.org/external/datamapper/api/v1/LP/ISR",
+      "observations": [
+        {
+          "year": 2031,
+          "value": 11.257
+        },
+        {
+          "year": 2030,
+          "value": 11.063
+        },
+        {
+          "year": 2029,
+          "value": 10.873
+        },
+        {
+          "year": 2028,
+          "value": 10.686
+        },
+        {
+          "year": 2027,
+          "value": 10.502
+        },
+        {
+          "year": 2026,
+          "value": 10.312
+        },
+        {
+          "year": 2025,
+          "value": 10.124
+        },
+        {
+          "year": 2024,
+          "value": 9.988
+        },
+        {
+          "year": 2023,
+          "value": 9.845
+        },
+        {
+          "year": 2022,
+          "value": 9.551
+        },
+        {
+          "year": 2021,
+          "value": 9.367
+        },
+        {
+          "year": 2020,
+          "value": 9.214
+        },
+        {
+          "year": 2019,
+          "value": 9.051
+        },
+        {
+          "year": 2018,
+          "value": 8.879
+        },
+        {
+          "year": 2017,
+          "value": 8.71
+        },
+        {
+          "year": 2016,
+          "value": 8.543
+        },
+        {
+          "year": 2015,
+          "value": 8.377
+        },
+        {
+          "year": 2014,
+          "value": 8.212
+        },
+        {
+          "year": 2013,
+          "value": 8.056
+        },
+        {
+          "year": 2012,
+          "value": 7.907
+        },
+        {
+          "year": 2011,
+          "value": 7.763
+        },
+        {
+          "year": 2010,
+          "value": 7.621
+        },
+        {
+          "year": 2009,
+          "value": 7.482
+        },
+        {
+          "year": 2008,
+          "value": 7.307
+        },
+        {
+          "year": 2007,
+          "value": 7.176
+        },
+        {
+          "year": 2006,
+          "value": 7.052
+        },
+        {
+          "year": 2005,
+          "value": 6.927
+        },
+        {
+          "year": 2004,
+          "value": 6.806
+        },
+        {
+          "year": 2003,
+          "value": 6.687
+        },
+        {
+          "year": 2002,
+          "value": 6.567
+        },
+        {
+          "year": 2001,
+          "value": 6.436
+        },
+        {
+          "year": 2000,
+          "value": 6.286
+        },
+        {
+          "year": 1999,
+          "value": 6.117
+        },
+        {
+          "year": 1998,
+          "value": 5.967
+        },
+        {
+          "year": 1997,
+          "value": 5.824
+        },
+        {
+          "year": 1996,
+          "value": 5.682
+        },
+        {
+          "year": 1995,
+          "value": 5.542
+        },
+        {
+          "year": 1994,
+          "value": 5.395
+        },
+        {
+          "year": 1993,
+          "value": 5.259
+        },
+        {
+          "year": 1992,
+          "value": 5.124
+        },
+        {
+          "year": 1991,
+          "value": 4.946
+        },
+        {
+          "year": 1990,
+          "value": 4.658
+        },
+        {
+          "year": 1989,
+          "value": 4.516
+        },
+        {
+          "year": 1988,
+          "value": 4.439
+        },
+        {
+          "year": 1987,
+          "value": 4.366
+        },
+        {
+          "year": 1986,
+          "value": 4.296
+        },
+        {
+          "year": 1985,
+          "value": 4.231
+        },
+        {
+          "year": 1984,
+          "value": 4.157
+        },
+        {
+          "year": 1983,
+          "value": 4.104
+        },
+        {
+          "year": 1982,
+          "value": 4.018
+        },
+        {
+          "year": 1981,
+          "value": 3.948
+        },
+        {
+          "year": 1980,
+          "value": 3.92
+        }
+      ]
+    }
+  }
+}

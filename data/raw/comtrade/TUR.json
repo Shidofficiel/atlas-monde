@@ -1,0 +1,190 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "TUR",
+  "reporterCode": 792,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 273233729847,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=792&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=792&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 36725858839,
+          "sharePct": 13.44
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 25909411543,
+          "sharePct": 9.48
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 17752823289,
+          "sharePct": 6.5
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 15250686523,
+          "sharePct": 5.58
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 13367069690,
+          "sharePct": 4.89
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=792&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "DEU",
+          "valueUsd": 22169893828,
+          "sharePct": 8.11
+        },
+        {
+          "code": "GBR",
+          "valueUsd": 16771155495,
+          "sharePct": 6.14
+        },
+        {
+          "code": "USA",
+          "valueUsd": 16328448150,
+          "sharePct": 5.98
+        },
+        {
+          "code": "ITA",
+          "valueUsd": 13218749382,
+          "sharePct": 4.84
+        },
+        {
+          "code": "IRQ",
+          "valueUsd": 12373963055,
+          "sharePct": 4.53
+        }
+      ],
+      "excluded": [
+        {
+          "code": 839,
+          "label": "Special Categories",
+          "valueUsd": 2094093804
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 499861017
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 191780119
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 15600
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 365406301250,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=792&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=792&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 62527806317,
+          "sharePct": 17.11
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 41644614223,
+          "sharePct": 11.4
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 36842925095,
+          "sharePct": 10.08
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 29985149591,
+          "sharePct": 8.21
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 28110458695,
+          "sharePct": 7.69
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=792&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 49569078879,
+          "sharePct": 13.57
+        },
+        {
+          "code": "RUS",
+          "valueUsd": 42437246789,
+          "sharePct": 11.61
+        },
+        {
+          "code": "DEU",
+          "valueUsd": 30100599142,
+          "sharePct": 8.24
+        },
+        {
+          "code": "USA",
+          "valueUsd": 18079779837,
+          "sharePct": 4.95
+        },
+        {
+          "code": "CHE",
+          "valueUsd": 15750178695,
+          "sharePct": 4.31
+        }
+      ],
+      "excluded": [
+        {
+          "code": 839,
+          "label": "Special Categories",
+          "valueUsd": 20816011658
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 1490181064
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 87784126
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 109
+        }
+      ]
+    }
+  }
+}

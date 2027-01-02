@@ -1,0 +1,170 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "GHA",
+  "reporterCode": 288,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 31975161923.111,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=288&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=288&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 20177378434.459,
+          "sharePct": 63.1
+        },
+        {
+          "code": "18",
+          "labelFr": "Cacao et ses préparations",
+          "valueUsd": 4473221961.516,
+          "sharePct": 13.99
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 2812910420.442,
+          "sharePct": 8.8
+        },
+        {
+          "code": "08",
+          "labelFr": "Fruits comestibles; écorces d'agrumes ou de melons",
+          "valueUsd": 779338771.129,
+          "sharePct": 2.44
+        },
+        {
+          "code": "39",
+          "labelFr": "Matières plastiques et ouvrages en ces matières",
+          "valueUsd": 544793726.533,
+          "sharePct": 1.7
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=288&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "ARE",
+          "valueUsd": 8283613112.87,
+          "sharePct": 25.91
+        },
+        {
+          "code": "IND",
+          "valueUsd": 5121239610.27,
+          "sharePct": 16.02
+        },
+        {
+          "code": "CHE",
+          "valueUsd": 4526685153.439,
+          "sharePct": 14.16
+        },
+        {
+          "code": "ZAF",
+          "valueUsd": 3286002389.667,
+          "sharePct": 10.28
+        },
+        {
+          "code": "CHN",
+          "valueUsd": 1560481279.914,
+          "sharePct": 4.88
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 180697564.551
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 194893.185
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 20166910856.186,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=288&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=288&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 5175242145.072,
+          "sharePct": 25.66
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 3114187583.708,
+          "sharePct": 15.44
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 2127805622.795,
+          "sharePct": 10.55
+        },
+        {
+          "code": "39",
+          "labelFr": "Matières plastiques et ouvrages en ces matières",
+          "valueUsd": 829330000.197,
+          "sharePct": 4.11
+        },
+        {
+          "code": "72",
+          "labelFr": "Fonte, fer et acier",
+          "valueUsd": 806848390.259,
+          "sharePct": 4
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=288&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 4586049435.51,
+          "sharePct": 22.74
+        },
+        {
+          "code": "USA",
+          "valueUsd": 1416760906.667,
+          "sharePct": 7.03
+        },
+        {
+          "code": "IND",
+          "valueUsd": 1381087400.179,
+          "sharePct": 6.85
+        },
+        {
+          "code": "ARE",
+          "valueUsd": 1216581856.15,
+          "sharePct": 6.03
+        },
+        {
+          "code": "BEL",
+          "valueUsd": 1009019725.493,
+          "sharePct": 5
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 38387190.92
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 4647359.494
+        }
+      ]
+    }
+  }
+}

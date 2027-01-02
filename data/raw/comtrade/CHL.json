@@ -1,0 +1,185 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "CHL",
+  "reporterCode": 152,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 110354599775.257,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=152&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=152&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "26",
+          "labelFr": "Minerais, scories et cendres",
+          "valueUsd": 42980919205.854,
+          "sharePct": 38.95
+        },
+        {
+          "code": "74",
+          "labelFr": "Cuivre et ouvrages en cuivre",
+          "valueUsd": 20431823521.229,
+          "sharePct": 18.51
+        },
+        {
+          "code": "08",
+          "labelFr": "Fruits comestibles; écorces d'agrumes ou de melons",
+          "valueUsd": 9672018258.517,
+          "sharePct": 8.76
+        },
+        {
+          "code": "03",
+          "labelFr": "Poissons et crustacés, mollusques et autres invertébrés aquatiques",
+          "valueUsd": 7693006175.533,
+          "sharePct": 6.97
+        },
+        {
+          "code": "28",
+          "labelFr": "Produits chimiques inorganiques; composés inorganiques ou organiques de métaux précieux, d'éléments radioactifs, de métaux des terres rares ou d'isotopes",
+          "valueUsd": 4901262086.624,
+          "sharePct": 4.44
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=152&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 40646912358.789,
+          "sharePct": 36.83
+        },
+        {
+          "code": "USA",
+          "valueUsd": 17740428292.639,
+          "sharePct": 16.08
+        },
+        {
+          "code": "JPN",
+          "valueUsd": 8935553158.698,
+          "sharePct": 8.1
+        },
+        {
+          "code": "KOR",
+          "valueUsd": 5187377748.2,
+          "sharePct": 4.7
+        },
+        {
+          "code": "BRA",
+          "valueUsd": 4899147431.538,
+          "sharePct": 4.44
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 844348581.7
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 345047227.584
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 486871.11
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 92968495088.815,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=152&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=152&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 14416523482.795,
+          "sharePct": 15.51
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 11933370009.867,
+          "sharePct": 12.84
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 10748228137.264,
+          "sharePct": 11.56
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 9681710462.794,
+          "sharePct": 10.41
+        },
+        {
+          "code": "39",
+          "labelFr": "Matières plastiques et ouvrages en ces matières",
+          "valueUsd": 2857729585.835,
+          "sharePct": 3.07
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=152&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 26457842017.284,
+          "sharePct": 28.46
+        },
+        {
+          "code": "USA",
+          "valueUsd": 16589600739.814,
+          "sharePct": 17.84
+        },
+        {
+          "code": "BRA",
+          "valueUsd": 7851239717.034,
+          "sharePct": 8.45
+        },
+        {
+          "code": "ARG",
+          "valueUsd": 6864807514.784,
+          "sharePct": 7.38
+        },
+        {
+          "code": "DEU",
+          "valueUsd": 2987058596.388,
+          "sharePct": 3.21
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 1822243146.422
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 263823607.281
+        },
+        {
+          "code": 152,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 25903773.265
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 18683.66
+        }
+      ]
+    }
+  }
+}

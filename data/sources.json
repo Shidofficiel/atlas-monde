@@ -45,6 +45,41 @@
       "publisher": "Agence de presse saoudienne (SPA)",
       "license": "Aucune licence de réutilisation déclarée : lien vers la dépêche seulement, aucun texte repris",
       "methodologyUrl": "https://www.spa.gov.sa/en"
+    },
+    {
+      "id": "cia-world-leaders",
+      "name": "World Leaders",
+      "publisher": "Central Intelligence Agency (États-Unis)",
+      "license": "Domaine public (publication d'une agence du gouvernement fédéral des États-Unis) : lien vers la page seulement",
+      "methodologyUrl": "https://www.cia.gov/resources/world-leaders/"
+    },
+    {
+      "id": "thailand-gov",
+      "name": "Portail officiel du gouvernement (thailand.go.th)",
+      "publisher": "Gouvernement royal thaïlandais",
+      "license": "Aucune licence de réutilisation déclarée : lien vers la page seulement, aucun texte repris",
+      "methodologyUrl": "https://thailand.go.th/"
+    },
+    {
+      "id": "andina",
+      "name": "Agencia Andina (dépêches)",
+      "publisher": "Agencia Peruana de Noticias Andina (agence de presse d'État du Pérou)",
+      "license": "Aucune licence de réutilisation déclarée : lien vers la dépêche seulement, aucun texte repris",
+      "methodologyUrl": "https://andina.pe/ingles/"
+    },
+    {
+      "id": "kuwait-times",
+      "name": "Kuwait Times",
+      "publisher": "Kuwait Times (presse)",
+      "license": "Aucune licence de réutilisation déclarée : lien vers l'article seulement, aucun texte repris",
+      "methodologyUrl": "https://kuwaittimes.com/"
+    },
+    {
+      "id": "constitute",
+      "name": "Constitute (Constitution du Kenya, 2010)",
+      "publisher": "Comparative Constitutions Project",
+      "license": "Aucune licence de réutilisation déclarée : lien vers le texte seulement, aucun texte repris",
+      "methodologyUrl": "https://www.constituteproject.org/"
     }
   ]
 }

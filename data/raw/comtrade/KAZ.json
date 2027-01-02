@@ -1,0 +1,160 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "KAZ",
+  "reporterCode": 398,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 79229470412.71,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=398&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=398&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 43191731719.91,
+          "sharePct": 54.51
+        },
+        {
+          "code": "28",
+          "labelFr": "Produits chimiques inorganiques; composés inorganiques ou organiques de métaux précieux, d'éléments radioactifs, de métaux des terres rares ou d'isotopes",
+          "valueUsd": 5110231068.24,
+          "sharePct": 6.45
+        },
+        {
+          "code": "26",
+          "labelFr": "Minerais, scories et cendres",
+          "valueUsd": 4400403118.26,
+          "sharePct": 5.55
+        },
+        {
+          "code": "74",
+          "labelFr": "Cuivre et ouvrages en cuivre",
+          "valueUsd": 4195337235.93,
+          "sharePct": 5.3
+        },
+        {
+          "code": "72",
+          "labelFr": "Fonte, fer et acier",
+          "valueUsd": 3984816322.48,
+          "sharePct": 5.03
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=398&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "ITA",
+          "valueUsd": 15639066660.77,
+          "sharePct": 19.74
+        },
+        {
+          "code": "CHN",
+          "valueUsd": 15196000888.35,
+          "sharePct": 19.18
+        },
+        {
+          "code": "RUS",
+          "valueUsd": 8248320168.08,
+          "sharePct": 10.41
+        },
+        {
+          "code": "NLD",
+          "valueUsd": 5981852555.99,
+          "sharePct": 7.55
+        },
+        {
+          "code": "TUR",
+          "valueUsd": 3896866091.85,
+          "sharePct": 4.92
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 9085044.55
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 65430964027.14,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=398&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=398&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 10973271024.13,
+          "sharePct": 16.77
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 7382722823.32,
+          "sharePct": 11.28
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 6532840975.89,
+          "sharePct": 9.98
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 2891906922.15,
+          "sharePct": 4.42
+        },
+        {
+          "code": "30",
+          "labelFr": "Produits pharmaceutiques",
+          "valueUsd": 2711937297.92,
+          "sharePct": 4.14
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=398&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "RUS",
+          "valueUsd": 19539141605.82,
+          "sharePct": 29.86
+        },
+        {
+          "code": "CHN",
+          "valueUsd": 18970256099.52,
+          "sharePct": 28.99
+        },
+        {
+          "code": "DEU",
+          "valueUsd": 3238026470.76,
+          "sharePct": 4.95
+        },
+        {
+          "code": "KOR",
+          "valueUsd": 2242910200.91,
+          "sharePct": 3.43
+        },
+        {
+          "code": "USA",
+          "valueUsd": 2187678005.68,
+          "sharePct": 3.34
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 123389985.82
+        }
+      ]
+    }
+  }
+}

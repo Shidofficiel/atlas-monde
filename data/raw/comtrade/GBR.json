@@ -1,0 +1,210 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "GBR",
+  "reporterCode": 826,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 554866729907.157,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=826&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=826&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 107031936175.431,
+          "sharePct": 19.29
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 105282755056.872,
+          "sharePct": 18.97
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 41292203459.923,
+          "sharePct": 7.44
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 37445542310.236,
+          "sharePct": 6.75
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 32768366419.264,
+          "sharePct": 5.91
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=826&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "USA",
+          "valueUsd": 88044789602.101,
+          "sharePct": 15.87
+        },
+        {
+          "code": "DEU",
+          "valueUsd": 42612819925.205,
+          "sharePct": 7.68
+        },
+        {
+          "code": "CHN",
+          "valueUsd": 36849074967.941,
+          "sharePct": 6.64
+        },
+        {
+          "code": "NLD",
+          "valueUsd": 32902477885.364,
+          "sharePct": 5.93
+        },
+        {
+          "code": "CHE",
+          "valueUsd": 30743716532.842,
+          "sharePct": 5.54
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 14626334034.009
+        },
+        {
+          "code": 568,
+          "label": "Other Europe, nes",
+          "valueUsd": 10386933365.74
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 2250484668.643
+        },
+        {
+          "code": 837,
+          "label": "Bunkers",
+          "valueUsd": 197881800.733
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 33609203.735
+        },
+        {
+          "code": 838,
+          "label": "Free Zones",
+          "valueUsd": 12816911.69
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 948864981847.274,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=826&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=826&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 180661915503.29,
+          "sharePct": 19.04
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 115744915205.719,
+          "sharePct": 12.2
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 93751702394.949,
+          "sharePct": 9.88
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 76222219830.665,
+          "sharePct": 8.03
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 75440208729.602,
+          "sharePct": 7.95
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=826&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "USA",
+          "valueUsd": 112464587530.058,
+          "sharePct": 11.85
+        },
+        {
+          "code": "CHN",
+          "valueUsd": 108381921424.065,
+          "sharePct": 11.42
+        },
+        {
+          "code": "DEU",
+          "valueUsd": 79585713753.184,
+          "sharePct": 8.39
+        },
+        {
+          "code": "CHE",
+          "valueUsd": 52159255035.475,
+          "sharePct": 5.5
+        },
+        {
+          "code": "FRA",
+          "valueUsd": 42670248177.07,
+          "sharePct": 4.5
+        }
+      ],
+      "excluded": [
+        {
+          "code": 826,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 19942003219.583
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 19251325990.87
+        },
+        {
+          "code": 568,
+          "label": "Other Europe, nes",
+          "valueUsd": 14061461830.422
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 6307768075.696
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 179443.551
+        },
+        {
+          "code": 837,
+          "label": "Bunkers",
+          "valueUsd": 170163.233
+        }
+      ]
+    }
+  }
+}

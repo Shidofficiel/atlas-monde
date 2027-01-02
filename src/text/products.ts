@@ -6,9 +6,11 @@
  */
 export const PRODUCT_NAMES: Readonly<Record<string, string>> = {
   "02": "viandes",
+  "06": "plantes vivantes et fleurs",
   "08": "fruits comestibles",
   "09": "café, thé, maté et épices",
   "12": "graines et fruits oléagineux",
+  "15": "graisses et huiles animales ou végétales",
   "26": "minerais",
   "27": "combustibles (pétrole, gaz, charbon)",
   "29": "produits chimiques organiques",
@@ -22,7 +24,7 @@ export const PRODUCT_NAMES: Readonly<Record<string, string>> = {
   "87": "véhicules terrestres et pièces",
   "88": "avions et engins spatiaux",
   "89": "bateaux",
-  "90": "instruments d'optique, de mesure et de médecine",
+  "90": "instruments d'optique et de mesure",
   "91": "montres et horloges",
   "94": "meubles et luminaires",
 };

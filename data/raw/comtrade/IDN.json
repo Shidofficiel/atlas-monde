@@ -1,0 +1,175 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "IDN",
+  "reporterCode": 360,
+  "refYear": 2025,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 281723443763.657,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=360&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=360&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 45112846505.39,
+          "sharePct": 16.01
+        },
+        {
+          "code": "15",
+          "labelFr": "Graisses et huiles animales, végétales ou d’origine microbienne et produits de leur dissociation; graisses alimentaires élaborées; cires d'origine animale ou végétale",
+          "valueUsd": 34361361154.484,
+          "sharePct": 12.2
+        },
+        {
+          "code": "72",
+          "labelFr": "Fonte, fer et acier",
+          "valueUsd": 27970898351.411,
+          "sharePct": 9.93
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 19192973644.783,
+          "sharePct": 6.81
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 12177079958.978,
+          "sharePct": 4.32
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=360&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 67037765313.5,
+          "sharePct": 23.8
+        },
+        {
+          "code": "USA",
+          "valueUsd": 31015641990.051,
+          "sharePct": 11.01
+        },
+        {
+          "code": "IND",
+          "valueUsd": 18321495984.931,
+          "sharePct": 6.5
+        },
+        {
+          "code": "JPN",
+          "valueUsd": 17610502250.346,
+          "sharePct": 6.25
+        },
+        {
+          "code": "SGP",
+          "valueUsd": 13699084809.53,
+          "sharePct": 4.86
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 5541808222.104
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 410466.94
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 241834485039.55,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=360&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=360&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 36802030314.024,
+          "sharePct": 15.22
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 36642276824.99,
+          "sharePct": 15.15
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 31877547339.331,
+          "sharePct": 13.18
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 10999068168.867,
+          "sharePct": 4.55
+        },
+        {
+          "code": "39",
+          "labelFr": "Matières plastiques et ouvrages en ces matières",
+          "valueUsd": 10426520869.957,
+          "sharePct": 4.31
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=360&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 87535512266.754,
+          "sharePct": 36.2
+        },
+        {
+          "code": "SGP",
+          "valueUsd": 19167743184.327,
+          "sharePct": 7.93
+        },
+        {
+          "code": "JPN",
+          "valueUsd": 14469435009.711,
+          "sharePct": 5.98
+        },
+        {
+          "code": "USA",
+          "valueUsd": 12878724255.734,
+          "sharePct": 5.33
+        },
+        {
+          "code": "MYS",
+          "valueUsd": 11124342206.08,
+          "sharePct": 4.6
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 4414056031.242
+        },
+        {
+          "code": 360,
+          "label": "Reporter itself (re-exports, own zones)",
+          "valueUsd": 252238723.821
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 1842.7
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "sourceId": "comtrade",
+  "iso3": "DZA",
+  "reporterCode": 12,
+  "refYear": 2024,
+  "retrievedAt": "2027-01-02",
+  "classification": "HS2022",
+  "exports": {
+    "totalUsd": 51857425110.978,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=12&period=2024&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=12&period=2024&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 48297902481.559,
+          "sharePct": 93.14
+        },
+        {
+          "code": "31",
+          "labelFr": "Engrais",
+          "valueUsd": 941683755.639,
+          "sharePct": 1.82
+        },
+        {
+          "code": "72",
+          "labelFr": "Fonte, fer et acier",
+          "valueUsd": 701722631.892,
+          "sharePct": 1.35
+        },
+        {
+          "code": "28",
+          "labelFr": "Produits chimiques inorganiques; composés inorganiques ou organiques de métaux précieux, d'éléments radioactifs, de métaux des terres rares ou d'isotopes",
+          "valueUsd": 596872587.7,
+          "sharePct": 1.15
+        },
+        {
+          "code": "25",
+          "labelFr": "Sel; soufre; terres et pierres; plâtres, chaux et ciments",
+          "valueUsd": 520496114.913,
+          "sharePct": 1
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=12&period=2024&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "ITA",
+          "valueUsd": 12435692363.447,
+          "sharePct": 23.98
+        },
+        {
+          "code": "FRA",
+          "valueUsd": 7565152815.413,
+          "sharePct": 14.59
+        },
+        {
+          "code": "ESP",
+          "valueUsd": 6399012909.095,
+          "sharePct": 12.34
+        },
+        {
+          "code": "TUR",
+          "valueUsd": 3455273090.437,
+          "sharePct": 6.66
+        },
+        {
+          "code": "USA",
+          "valueUsd": 2594098929.643,
+          "sharePct": 5
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 65191.221
+        }
+      ]
+    }
+  },
+  "imports": {
+    "totalUsd": 47375924718,
+    "totalQueryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=12&period=2024&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+    "topProducts": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=12&period=2024&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 6636041768,
+          "sharePct": 14.01
+        },
+        {
+          "code": "10",
+          "labelFr": "Céréales",
+          "valueUsd": 4594832435,
+          "sharePct": 9.7
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 3161587546,
+          "sharePct": 6.67
+        },
+        {
+          "code": "39",
+          "labelFr": "Matières plastiques et ouvrages en ces matières",
+          "valueUsd": 3106475074,
+          "sharePct": 6.56
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 2951455791,
+          "sharePct": 6.23
+        }
+      ]
+    },
+    "topPartners": {
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=12&period=2024&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "items": [
+        {
+          "code": "CHN",
+          "valueUsd": 10578719064,
+          "sharePct": 22.33
+        },
+        {
+          "code": "ITA",
+          "valueUsd": 3171962705,
+          "sharePct": 6.7
+        },
+        {
+          "code": "FRA",
+          "valueUsd": 3110514773,
+          "sharePct": 6.57
+        },
+        {
+          "code": "BRA",
+          "valueUsd": 3025180990,
+          "sharePct": 6.39
+        },
+        {
+          "code": "TUR",
+          "valueUsd": 2568714094,
+          "sharePct": 5.42
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 130268461
+        }
+      ]
+    }
+  }
+}
