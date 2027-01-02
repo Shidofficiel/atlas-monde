@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { renderPolitics } from "./politics.ts";
-import { fakeProfile } from "./testing.ts";
+import { fakeProfile, visibleText } from "../testing.ts";
+import { renderDetails } from "./details.ts";
 
 const today = new Date("2027-01-02T00:00:00Z");
 
@@ -11,12 +11,12 @@ beforeEach(() => {
 });
 
 const text = (el: Element | null) =>
-  (el?.textContent ?? "").replace(/\s+/g, " ").replace(/\u00a0/g, " ");
+  visibleText(el)
+    .replace(/\s+/g, " ")
+    .replace(/\u00a0/g, " ");
 
 function show(overrides: Record<string, unknown> = {}): void {
-  host.replaceChildren(
-    ...renderPolitics(fakeProfile(overrides).politics, today),
-  );
+  host.replaceChildren(renderDetails(fakeProfile(overrides), today));
 }
 
 const must = (selector: string): Element => {
@@ -25,7 +25,7 @@ const must = (selector: string): Element => {
   return found;
 };
 
-describe("renderPolitics", () => {
+describe("renderDetails, partie politique", () => {
   it("rend le régime comme une classification « Selon V-Dem (année) : … », jamais seule", () => {
     show();
     const regime = must('[data-fact="politics.regime"]');
@@ -47,9 +47,13 @@ describe("renderPolitics", () => {
 
   it("aucune valeur politique n'est rendue hors d'un fait sourcé", () => {
     show();
-    const values = host.querySelectorAll("[data-value]");
+    const values = host.querySelectorAll(
+      '[data-fact^="politics."] [data-value]',
+    );
     expect(values).toHaveLength(4);
-    for (const v of values) expect(v.closest("[data-fact]")).not.toBeNull();
+    for (const v of host.querySelectorAll("[data-value]")) {
+      expect(v.closest("[data-fact]")).not.toBeNull();
+    }
   });
 
   it("date les dirigeants : « Chef de l'État au <date de récupération> »", () => {

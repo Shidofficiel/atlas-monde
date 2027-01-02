@@ -20,7 +20,7 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 
 ## Layout
 
-- `src/`: front (carte, panneau, pages Méthodologie et Crédits, schémas Zod). `src/main.ts` est le point d'entrée ; `vite.config.ts` fixe `base: /atlas-monde/` (Pages) et les 3 pages HTML.
+- `src/`: front (carte, fiche `src/card/`, textes simples `src/text/`, pages Méthodologie et Crédits, schémas Zod). `src/main.ts` est le point d'entrée ; `vite.config.ts` fixe `base: /atlas-monde/` (Pages) et les 3 pages HTML.
 - `e2e/`: test Playwright. `.github/workflows/pages.yml`: déploiement Pages au push sur `main`.
 - `scripts/`: pipeline de données (fetch, build, validate), exécutés avec `node scripts/x.ts`. `scripts/build-profiles.ts` orchestre, les étapes sont dans `scripts/build/`.
 - `data/`: registre des sources, snapshots bruts. `public/`: géodonnées et fiches JSON générées.

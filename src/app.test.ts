@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { mountApp } from "./app.ts";
+import type { CardOptions } from "./card/card.ts";
 import { parseCountries } from "./geo/countries.ts";
-import type { PanelOptions } from "./panel/panel.ts";
-import { fakeProfile } from "./panel/testing.ts";
+import { fakeProfile } from "./testing.ts";
 
 const countries = parseCountries(
   JSON.parse(readFileSync(resolve("public/geo/world-50m.topo.json"), "utf8")),
@@ -12,13 +12,13 @@ const countries = parseCountries(
 
 function mount(
   withCountries = false,
-  load: PanelOptions["load"] = () => Promise.reject(new Error("HTTP 404")),
+  load: CardOptions["load"] = () => Promise.reject(new Error("HTTP 404")),
   coverage: ReadonlySet<string> | null = null,
 ): HTMLElement {
   document.body.innerHTML = '<div id="app"></div>';
   const root = document.querySelector<HTMLElement>("#app");
   if (!root) throw new Error("#app manquant");
-  mountApp(root, withCountries ? countries : [], { panel: { load }, coverage });
+  mountApp(root, withCountries ? countries : [], { card: { load }, coverage });
   return root;
 }
 
@@ -141,7 +141,7 @@ describe("mountApp", () => {
 
   it("un nouveau clic sur le même pays retente le chargement de la fiche", async () => {
     const load = vi
-      .fn<NonNullable<PanelOptions["load"]>>()
+      .fn<NonNullable<CardOptions["load"]>>()
       .mockRejectedValueOnce(new Error("HTTP 503"))
       .mockResolvedValue(fakeProfile());
     const root = mount(true, load);
@@ -167,7 +167,7 @@ describe("mountApp", () => {
     const coverage = new Set(["FRA"]);
 
     it("un clic sur l'Allemagne ne charge rien et affiche un message court", () => {
-      const load = vi.fn<NonNullable<PanelOptions["load"]>>();
+      const load = vi.fn<NonNullable<CardOptions["load"]>>();
       const root = mount(true, load, coverage);
       root
         .querySelector('path[data-iso3="DEU"]')

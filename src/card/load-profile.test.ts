@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { loadProfile } from "./profile.ts";
-import { fakeProfile, jsonResponse } from "./testing.ts";
+import { fakeProfile, jsonResponse } from "../testing.ts";
+import { loadProfile } from "./load-profile.ts";
 
 describe("loadProfile", () => {
   it("charge et valide la fiche au bon chemin", async () => {
