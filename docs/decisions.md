@@ -2,6 +2,11 @@
 
 Short log of choices that aren't obvious from the code. Newest first. One entry is about 3 lines.
 
+## 2027-01-02: build des fiches (T8)
+
+- **Why:** `buildProfile` ne lit que `data/raw` ; l'écart relatif et le statut sont calculés sur la valeur arrondie à 2 décimales (celle qui est stockée et affichée). Un `divergent` exige une note humaine dans `data/editorial-notes.json`, indexée par pays et indicateur, avec l'année et l'écart qu'elle décrit : si les données changent, le build échoue et demande de relire la note (ou de la supprimer si l'écart redevient `ok`). Les notes ne citent que des faits vérifiés (descriptions publiées des indicateurs, requêtes Comtrade) et disent « la cause n'est pas établie » quand elle ne l'est pas. `politics` est optionnel dans le schéma jusqu'à T10 (le panneau n'affiche alors pas la section) ; T10 devra le rendre obligatoire une fois les 10 pays remplis. Les listes classées portent un `excluded` optionnel (agrégats écartés, libellé anglais de la source, part du total, note) pour que « Other Asia, nes » (490, où Taïwan n'est pas publiée à part ; 49,6 % des exportations saoudiennes) reste visible. Les partenaires sans nom Natural Earth gardent leur ISO3. Une liste classée hérite de la confiance `faible` du total de son flux, sinon `moyenne`. `asOf` est la date de récupération la plus récente des snapshots. Aucune fiche n'est écrite si un pays échoue (code de sortie 1).
+- **Rejected:** retomber sur une autre année pour recouper (mélange d'années) ; écrire les fiches valides et sauter les autres (fiches d'âges différents) ; deviner la cause d'un écart.
+
 ## 2027-01-02: Comtrade, référentiels et exclusions (T7)
 
 - **Why:** `data/ref/hs2-fr.json` reprend les intitulés officiels de la table des matières du SH 2022 en français (OMD), y compris le chapitre 77 réservé, et non des libellés courts inventés. `data/ref/m49-iso3.json` vient de la liste des zones partenaires de Comtrade (codes proches de M49 mais pas identiques : France 251, États-Unis 842) ; Kosovo (412) y est mappé sur KOS, comme dans Natural Earth. Les agrégats (World, Areas nes, soutes, zones franches, regroupements nes) sont exclus du classement mais listés dans `excluded` du snapshot avec leur valeur. Attention : Comtrade range Taïwan dans « Other Asia, nes » (490), donc Taïwan n'apparaît jamais dans les partenaires.

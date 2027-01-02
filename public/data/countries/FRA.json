@@ -1,0 +1,328 @@
+{
+  "iso3": "FRA",
+  "nameFr": "France",
+  "generatedAt": "2027-01-02",
+  "economy": {
+    "gdp": {
+      "sourceId": "worldbank",
+      "queryUrl": "https://api.worldbank.org/v2/country/FRA/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "humanUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 3379842729586.78,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "imf",
+        "queryUrl": "https://www.imf.org/external/datamapper/api/v1/NGDPD/FRA",
+        "value": 3382595000000,
+        "refYear": 2025,
+        "deltaPct": 0.08,
+        "tolerancePct": 5,
+        "status": "ok"
+      }
+    },
+    "population": {
+      "sourceId": "worldbank",
+      "queryUrl": "https://api.worldbank.org/v2/country/FRA/indicator/SP.POP.TOTL?format=json&per_page=30",
+      "humanUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 68997455,
+      "unit": "personnes",
+      "crossCheck": {
+        "sourceId": "imf",
+        "queryUrl": "https://www.imf.org/external/datamapper/api/v1/LP/FRA",
+        "value": 68852000,
+        "refYear": 2025,
+        "deltaPct": 0.21,
+        "tolerancePct": 3,
+        "status": "ok"
+      }
+    },
+    "exportsGoods": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=251&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=0&Reporters=251&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 689169581790.518,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/FRA/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=30",
+        "value": 684991000000,
+        "refYear": 2025,
+        "deltaPct": 0.61,
+        "tolerancePct": 10,
+        "status": "ok"
+      }
+    },
+    "importsGoods": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=251&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=TOTAL&Partners=0&Reporters=251&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 799156647799.82,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/FRA/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=30",
+        "value": 790526000000,
+        "refYear": 2025,
+        "deltaPct": 1.08,
+        "tolerancePct": 10,
+        "status": "ok"
+      }
+    },
+    "topExports": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=251&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=AG2&Partners=0&Reporters=251&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 83595408519.338,
+          "sharePct": 12.13
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 57563950853.935,
+          "sharePct": 8.35
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 51437493214.451,
+          "sharePct": 7.46
+        },
+        {
+          "code": "88",
+          "labelFr": "Navigation aérienne ou spatiale",
+          "valueUsd": 47082376868.544,
+          "sharePct": 6.83
+        },
+        {
+          "code": "30",
+          "labelFr": "Produits pharmaceutiques",
+          "valueUsd": 44192765054.702,
+          "sharePct": 6.41
+        }
+      ]
+    },
+    "topImports": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=251&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=AG2&Partners=0&Reporters=251&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 99604162937.849,
+          "sharePct": 12.46
+        },
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 83525651215.362,
+          "sharePct": 10.45
+        },
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 79542280379.079,
+          "sharePct": 9.95
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 69492515342.778,
+          "sharePct": 8.7
+        },
+        {
+          "code": "30",
+          "labelFr": "Produits pharmaceutiques",
+          "valueUsd": 40166692831.286,
+          "sharePct": 5.03
+        }
+      ]
+    },
+    "exportPartners": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=251&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=all&Reporters=251&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "DEU",
+          "labelFr": "Allemagne",
+          "valueUsd": 92145684867.305,
+          "sharePct": 13.37
+        },
+        {
+          "code": "USA",
+          "labelFr": "États-Unis",
+          "valueUsd": 56037538693.282,
+          "sharePct": 8.13
+        },
+        {
+          "code": "ITA",
+          "labelFr": "Italie",
+          "valueUsd": 54727073141.174,
+          "sharePct": 7.94
+        },
+        {
+          "code": "ESP",
+          "labelFr": "Espagne",
+          "valueUsd": 51592160524.75,
+          "sharePct": 7.49
+        },
+        {
+          "code": "BEL",
+          "labelFr": "Belgique",
+          "valueUsd": 51360724847.908,
+          "sharePct": 7.45
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 3527545380.032,
+          "sharePct": 0.51,
+          "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 1870846208.616,
+          "sharePct": 0.27
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 41160266.934,
+          "sharePct": 0.01
+        }
+      ]
+    },
+    "importPartners": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=251&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=TOTAL&Partners=all&Reporters=251&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "DEU",
+          "labelFr": "Allemagne",
+          "valueUsd": 98719674930.38,
+          "sharePct": 12.35
+        },
+        {
+          "code": "CHN",
+          "labelFr": "République populaire de Chine",
+          "valueUsd": 84279667977.167,
+          "sharePct": 10.55
+        },
+        {
+          "code": "USA",
+          "labelFr": "États-Unis",
+          "valueUsd": 63198432543.711,
+          "sharePct": 7.91
+        },
+        {
+          "code": "ITA",
+          "labelFr": "Italie",
+          "valueUsd": 61990667394.675,
+          "sharePct": 7.76
+        },
+        {
+          "code": "ESP",
+          "labelFr": "Espagne",
+          "valueUsd": 51753560774.985,
+          "sharePct": 6.48
+        }
+      ],
+      "excluded": [
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 15987948536.76,
+          "sharePct": 2
+        },
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 4372613893.623,
+          "sharePct": 0.55,
+          "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 12086969.699,
+          "sharePct": 0
+        }
+      ]
+    },
+    "sectorShares": {
+      "agri": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/FRA/indicator/NV.AGR.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 1.39755997204867,
+        "unit": "%"
+      },
+      "industry": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/FRA/indicator/NV.IND.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 16.7098515276829,
+        "unit": "%"
+      },
+      "services": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/FRA/indicator/NV.SRV.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS",
+        "refYear": 2025,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 70.5679121543666,
+        "unit": "%"
+      }
+    }
+  }
+}

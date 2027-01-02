@@ -1,0 +1,346 @@
+{
+  "iso3": "JPN",
+  "nameFr": "Japon",
+  "generatedAt": "2027-01-02",
+  "economy": {
+    "gdp": {
+      "sourceId": "worldbank",
+      "queryUrl": "https://api.worldbank.org/v2/country/JPN/indicator/NY.GDP.MKTP.CD?format=json&per_page=30",
+      "humanUrl": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 4435162999976.94,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "imf",
+        "queryUrl": "https://www.imf.org/external/datamapper/api/v1/NGDPD/JPN",
+        "value": 4453094000000,
+        "refYear": 2025,
+        "deltaPct": 0.4,
+        "tolerancePct": 5,
+        "status": "ok"
+      }
+    },
+    "population": {
+      "sourceId": "worldbank",
+      "queryUrl": "https://api.worldbank.org/v2/country/JPN/indicator/SP.POP.TOTL?format=json&per_page=30",
+      "humanUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 123366734,
+      "unit": "personnes",
+      "crossCheck": {
+        "sourceId": "imf",
+        "queryUrl": "https://www.imf.org/external/datamapper/api/v1/LP/JPN",
+        "value": 123291000,
+        "refYear": 2025,
+        "deltaPct": 0.06,
+        "tolerancePct": 3,
+        "status": "ok"
+      }
+    },
+    "exportsGoods": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=392&period=2025&cmdCode=TOTAL&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=0&Reporters=392&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 738195990796.377,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/JPN/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=30",
+        "value": 738036000000,
+        "refYear": 2025,
+        "deltaPct": 0.02,
+        "tolerancePct": 10,
+        "status": "ok"
+      }
+    },
+    "importsGoods": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=392&period=2025&cmdCode=TOTAL&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=TOTAL&Partners=0&Reporters=392&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "élevée",
+      "kind": "measure",
+      "value": 755429286172.33,
+      "unit": "USD",
+      "crossCheck": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/JPN/indicator/TM.VAL.MRCH.CD.WT?format=json&per_page=30",
+        "value": 757144000000,
+        "refYear": 2025,
+        "deltaPct": 0.23,
+        "tolerancePct": 10,
+        "status": "ok"
+      }
+    },
+    "topExports": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=392&period=2025&cmdCode=AG2&flowCode=X&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=AG2&Partners=0&Reporters=392&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "87",
+          "labelFr": "Voitures automobiles, tracteurs, cycles et autres véhicules terrestres, leurs parties et accessoires",
+          "valueUsd": 149104223657.403,
+          "sharePct": 20.2
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 130570204179.576,
+          "sharePct": 17.69
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 106236664103.208,
+          "sharePct": 14.39
+        },
+        {
+          "code": "90",
+          "labelFr": "Instruments et appareils d'optique, de photographie ou de cinématographie, de mesure, de contrôle ou de précision; instruments et appareils médico-chirurgicaux; parties et accessoires de ces instruments ou appareils",
+          "valueUsd": 36595672435.249,
+          "sharePct": 4.96
+        },
+        {
+          "code": "71",
+          "labelFr": "Perles fines ou de culture, pierres gemmes ou similaires, métaux précieux, plaqués ou doublés de métaux précieux et ouvrages en ces matières; bijouterie de fantaisie; monnaies",
+          "valueUsd": 30478832603.469,
+          "sharePct": 4.13
+        }
+      ]
+    },
+    "topImports": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=392&period=2025&cmdCode=AG2&flowCode=M&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=AG2&Partners=0&Reporters=392&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "27",
+          "labelFr": "Combustibles minéraux, huiles minérales et produits de leur distillation; matières bitumineuses; cires minérales",
+          "valueUsd": 147874725709.317,
+          "sharePct": 19.57
+        },
+        {
+          "code": "85",
+          "labelFr": "Machines, appareils et matériels électriques et leurs parties; appareils d'enregistrement ou de reproduction du son, appareils d'enregistrement ou de reproduction des images et du son en télévision, et parties et accessoires de ces appareils",
+          "valueUsd": 113996816712.123,
+          "sharePct": 15.09
+        },
+        {
+          "code": "84",
+          "labelFr": "Réacteurs nucléaires, chaudières, machines, appareils et engins mécaniques; parties de ces machines ou appareils",
+          "valueUsd": 82940669886.742,
+          "sharePct": 10.98
+        },
+        {
+          "code": "30",
+          "labelFr": "Produits pharmaceutiques",
+          "valueUsd": 32461380399.187,
+          "sharePct": 4.3
+        },
+        {
+          "code": "90",
+          "labelFr": "Instruments et appareils d'optique, de photographie ou de cinématographie, de mesure, de contrôle ou de précision; instruments et appareils médico-chirurgicaux; parties et accessoires de ces instruments ou appareils",
+          "valueUsd": 29076350680.014,
+          "sharePct": 3.85
+        }
+      ]
+    },
+    "exportPartners": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=392&period=2025&cmdCode=TOTAL&flowCode=X&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=X&CommodityCodes=TOTAL&Partners=all&Reporters=392&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "USA",
+          "labelFr": "États-Unis",
+          "valueUsd": 137200428110.738,
+          "sharePct": 18.59
+        },
+        {
+          "code": "CHN",
+          "labelFr": "République populaire de Chine",
+          "valueUsd": 125574561904.825,
+          "sharePct": 17.01
+        },
+        {
+          "code": "KOR",
+          "labelFr": "Corée du Sud",
+          "valueUsd": 46492816589.417,
+          "sharePct": 6.3
+        },
+        {
+          "code": "HKG",
+          "labelFr": "Hong Kong",
+          "valueUsd": 42859218728.89,
+          "sharePct": 5.81
+        },
+        {
+          "code": "THA",
+          "labelFr": "Thaïlande",
+          "valueUsd": 28179481451.065,
+          "sharePct": 3.82
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 52853741816.119,
+          "sharePct": 7.16,
+          "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
+        },
+        {
+          "code": 473,
+          "label": "LAIA, nes",
+          "valueUsd": 30729863.642,
+          "sharePct": 0
+        },
+        {
+          "code": 527,
+          "label": "Oceania, nes",
+          "valueUsd": 1123531.738,
+          "sharePct": 0
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 387342.963,
+          "sharePct": 0
+        }
+      ]
+    },
+    "importPartners": {
+      "sourceId": "comtrade",
+      "queryUrl": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=392&period=2025&cmdCode=TOTAL&flowCode=M&partner2Code=0&customsCode=C00&motCode=0",
+      "humanUrl": "https://comtradeplus.un.org/TradeFlow?Frequency=A&Flows=M&CommodityCodes=TOTAL&Partners=all&Reporters=392&period=2025&AggregateBy=none&BreakdownMode=plus",
+      "refYear": 2025,
+      "retrievedAt": "2027-01-02",
+      "confidence": "moyenne",
+      "kind": "ranked",
+      "items": [
+        {
+          "code": "CHN",
+          "labelFr": "République populaire de Chine",
+          "valueUsd": 178244992404.58,
+          "sharePct": 23.6
+        },
+        {
+          "code": "USA",
+          "labelFr": "États-Unis",
+          "valueUsd": 87770767765.682,
+          "sharePct": 11.62
+        },
+        {
+          "code": "AUS",
+          "labelFr": "Australie",
+          "valueUsd": 45275529613.957,
+          "sharePct": 5.99
+        },
+        {
+          "code": "ARE",
+          "labelFr": "Émirats arabes unis",
+          "valueUsd": 32772434387.312,
+          "sharePct": 4.34
+        },
+        {
+          "code": "VNM",
+          "labelFr": "Viêt Nam",
+          "valueUsd": 30363410632.985,
+          "sharePct": 4.02
+        }
+      ],
+      "excluded": [
+        {
+          "code": 490,
+          "label": "Other Asia, nes",
+          "valueUsd": 33324239342.121,
+          "sharePct": 4.41,
+          "note": "Rubrique « Other Asia, not elsewhere specified » de la liste des zones partenaires de UN Comtrade : partenaires asiatiques non précisés. Taïwan n'est pas publiée comme partenaire séparé (requête sur le partenaire 158 sans aucune ligne pour le Japon en 2025), ses échanges figurent donc vraisemblablement dans cette rubrique, qui peut aussi contenir d'autres partenaires."
+        },
+        {
+          "code": 899,
+          "label": "Areas, nes",
+          "valueUsd": 6365511.093,
+          "sharePct": 0
+        },
+        {
+          "code": 473,
+          "label": "LAIA, nes",
+          "valueUsd": 123630.224,
+          "sharePct": 0
+        },
+        {
+          "code": 577,
+          "label": "Other Africa, nes",
+          "valueUsd": 108282.827,
+          "sharePct": 0
+        },
+        {
+          "code": 527,
+          "label": "Oceania, nes",
+          "valueUsd": 45499.135,
+          "sharePct": 0
+        }
+      ]
+    },
+    "sectorShares": {
+      "agri": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/JPN/indicator/NV.AGR.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.AGR.TOTL.ZS",
+        "refYear": 2024,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 0.958270395726444,
+        "unit": "%"
+      },
+      "industry": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/JPN/indicator/NV.IND.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.IND.TOTL.ZS",
+        "refYear": 2024,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 26.7781043350478,
+        "unit": "%"
+      },
+      "services": {
+        "sourceId": "worldbank",
+        "queryUrl": "https://api.worldbank.org/v2/country/JPN/indicator/NV.SRV.TOTL.ZS?format=json&per_page=30",
+        "humanUrl": "https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS",
+        "refYear": 2024,
+        "retrievedAt": "2027-01-02",
+        "confidence": "moyenne",
+        "kind": "measure",
+        "value": 71.4295377357598,
+        "unit": "%"
+      }
+    }
+  }
+}

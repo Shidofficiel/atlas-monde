@@ -2,6 +2,7 @@ import sources from "../../data/sources.json" with { type: "json" };
 import type {
   Classification,
   CrossCheck,
+  ExcludedArea,
   Label,
   Measure,
   RankedList,
@@ -56,6 +57,24 @@ function crossCheckNode(c: CrossCheck, unit: Measure["unit"]): HTMLElement {
       tabindex: "0",
       class: ok ? "crosscheck" : "crosscheck crosscheck-divergent",
     },
+  );
+  return node;
+}
+
+/** Postes de la source écartés du classement : leur part reste affichée, jamais masquée. */
+function excludedNode(areas: ExcludedArea[]): HTMLElement {
+  const node = el("p", undefined, {
+    class: "excluded",
+    "data-excluded": "",
+  });
+  node.append(
+    "Hors classement : ",
+    areas
+      .map((a) => {
+        const note = a.note ? ` ${a.note}` : "";
+        return `${a.label} (${formatPercent(a.sharePct)}, ${formatUsd(a.valueUsd)}).${note}`;
+      })
+      .join(" "),
   );
   return node;
 }
@@ -135,7 +154,11 @@ export function renderFactValue(fact: Fact, opts: FactOptions): HTMLElement {
     );
   }
   root.append(el("span", `${opts.label} : `, { class: "fact-label" }));
-  root.append(valueNode(fact, opts), el("br"), provenance);
+  root.append(valueNode(fact, opts));
+  if (fact.kind === "ranked" && fact.excluded && fact.excluded.length > 0) {
+    root.append(excludedNode(fact.excluded));
+  }
+  root.append(el("br"), provenance);
   if (fact.kind === "measure" && fact.crossCheck?.note) {
     root.append(
       el("p", `Note : ${fact.crossCheck.note}`, {

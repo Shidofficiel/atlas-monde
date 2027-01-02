@@ -54,6 +54,17 @@ const share = measure.refine((m) => m.unit === "%" && m.value <= 100, {
   message: "une part doit être en % entre 0 et 100",
 });
 
+/** Poste écarté du classement (agrégat de la source) mais déclaré pour que l'omission reste visible. */
+export const excludedArea = z.strictObject({
+  code: z.number().int(),
+  /** Libellé de la source, en anglais : jamais traduit ni reformulé. */
+  label: z.string().min(1),
+  valueUsd: z.number().finite().nonnegative(),
+  sharePct: z.number().finite().min(0).max(100),
+  note: z.string().trim().min(1).optional(),
+});
+export type ExcludedArea = z.infer<typeof excludedArea>;
+
 export const rankedList = z.strictObject({
   ...provenanceShape,
   kind: z.literal("ranked"),
@@ -68,6 +79,7 @@ export const rankedList = z.strictObject({
     )
     .min(1)
     .max(5),
+  excluded: z.array(excludedArea).optional(),
 });
 export type RankedList = z.infer<typeof rankedList>;
 
@@ -107,11 +119,14 @@ export const countryProfile = z.strictObject({
       services: share,
     }),
   }),
-  politics: z.strictObject({
-    regime: classification,
-    constitutionalForm: label,
-    headOfState: label,
-    headOfGovernment: label,
-  }),
+  // Optionnel tant que T10 n'a pas rempli la section : le build n'invente rien.
+  politics: z
+    .strictObject({
+      regime: classification,
+      constitutionalForm: label,
+      headOfState: label,
+      headOfGovernment: label,
+    })
+    .optional(),
 });
 export type CountryProfile = z.infer<typeof countryProfile>;

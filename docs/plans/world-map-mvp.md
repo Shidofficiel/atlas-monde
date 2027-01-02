@@ -144,7 +144,7 @@ Ordre conseillé (2 implémenteurs au plus) : T1 → (T2 ‖ T3) → (T4 ‖ T6)
   - somme HS2 = total ± 1 % ;
   - les 97 chapitres HS2 ont un libellé FR.
   deps : T3. parallel-safe : yes.
-- [ ] **T8 Build des 10 fiches.** `scripts/build-profiles.ts`, tâches mise `data:refresh` (réseau) et `data:build` (hors ligne), `public/data/countries/*.json` et `index.json`. Recoupe le commerce Comtrade avec la Banque mondiale et calcule la confiance.
+- [x] **T8 Build des 10 fiches.** `scripts/build-profiles.ts`, tâches mise `data:refresh` (réseau) et `data:build` (hors ligne), `public/data/countries/*.json` et `index.json`. Recoupe le commerce Comtrade avec la Banque mondiale et calcule la confiance.
   Tests :
   - build déterministe : 2 exécutions donnent des octets identiques ;
   - les 10 fiches passent `validate` ;

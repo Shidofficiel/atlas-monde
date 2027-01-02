@@ -92,20 +92,24 @@ function renderProfile(profile: CountryProfile, today: Date): HTMLElement[] {
       "Services (part du PIB)",
       e.sectorShares.services,
     ),
-    el("h3", "Politique"),
-    fact("politics.regime", "Régime politique", p.regime),
-    fact(
-      "politics.constitutionalForm",
-      "Forme constitutionnelle",
-      p.constitutionalForm,
-    ),
-    fact("politics.headOfState", "Chef de l'État", p.headOfState),
-    fact(
-      "politics.headOfGovernment",
-      "Chef du gouvernement",
-      p.headOfGovernment,
-    ),
   );
+  if (p) {
+    nodes.push(
+      el("h3", "Politique"),
+      fact("politics.regime", "Régime politique", p.regime),
+      fact(
+        "politics.constitutionalForm",
+        "Forme constitutionnelle",
+        p.constitutionalForm,
+      ),
+      fact("politics.headOfState", "Chef de l'État", p.headOfState),
+      fact(
+        "politics.headOfGovernment",
+        "Chef du gouvernement",
+        p.headOfGovernment,
+      ),
+    );
+  }
   return nodes;
 }
 
