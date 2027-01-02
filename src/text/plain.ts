@@ -31,5 +31,5 @@ function leadingProducts(list: RankedList): string {
 
 /** Gabarit fixe rempli avec les données : jamais de texte libre. */
 export function specialtySentence(profile: CountryProfile): string {
-  return `Ce pays vend surtout : ${leadingProducts(profile.economy.topExports)}.`;
+  return `Ses trois premiers produits vendus : ${leadingProducts(profile.economy.topExports)}.`;
 }

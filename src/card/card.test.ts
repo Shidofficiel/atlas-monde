@@ -143,9 +143,7 @@ describe("createCard", () => {
     expect(text(host)).not.toContain(STALE_BANNER_TEXT);
     await show({}, new Date("2027-06-14T12:00:00Z"));
     expect(text(host)).toContain(STALE_BANNER_TEXT);
-    expect(
-      host.querySelector('[role="alert"], [role="status"]'),
-    ).not.toBeNull();
+    expect(host.querySelector('.stale-banner[role="status"]')).not.toBeNull();
   });
 
   it("affiche la classification comme telle, avec sa source et sa définition", async () => {
@@ -190,7 +188,7 @@ describe("createCard", () => {
     await show({ "economy.importPartners.excluded": [excludedArea(30)] });
     const suppliers = must('[data-short] [data-figure="buys-partners"]');
     expect(text(must('[data-flag="hors-classement"]', suppliers))).toContain(
-      "Une grande partie de ses achats n'est pas rattachée à un pays",
+      "Une grande partie de ses achats de biens n'est pas rattachée à un pays",
     );
   });
 
@@ -206,7 +204,7 @@ describe("createCard", () => {
       "Voir les détails et les sources",
     );
     expect(text(must('[data-sentence="specialty"]'))).toBe(
-      "Ce pays vend surtout : machines et appareils mécaniques ; véhicules terrestres et pièces.",
+      "Ses trois premiers produits vendus : machines et appareils mécaniques ; véhicules terrestres et pièces.",
     );
     expect(text(must('[data-figure="sells-top"]'))).toContain(
       "Machines et appareils mécaniques",

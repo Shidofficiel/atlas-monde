@@ -20,7 +20,7 @@ const wordCount = (text: string) =>
 describe("phrases simples", () => {
   it("remplit le gabarit avec les 3 premiers produits vendus", () => {
     expect(flat(specialtySentence(fakeProfile()))).toBe(
-      "Ce pays vend surtout : machines et appareils mécaniques ; véhicules terrestres et pièces.",
+      "Ses trois premiers produits vendus : machines et appareils mécaniques ; véhicules terrestres et pièces.",
     );
   });
 

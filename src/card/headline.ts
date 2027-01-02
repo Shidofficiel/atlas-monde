@@ -17,15 +17,15 @@ type Flow = "sells" | "buys";
 const FLOW_TEXT = {
   sells: {
     topLabel: "Ce qu'il vend le plus",
-    partnersLabel: "Ses premiers clients",
+    partnersLabel: "Ses premiers clients (part de ses ventes de biens)",
     shareOf: "de ses ventes de ",
-    ofTotal: "de ses ventes",
+    ofTotal: "de ses ventes de biens",
   },
   buys: {
     topLabel: "Ce qu'il achète le plus",
-    partnersLabel: "Ses premiers fournisseurs",
+    partnersLabel: "Ses premiers fournisseurs (part de ses achats de biens)",
     shareOf: "de ses achats de ",
-    ofTotal: "de ses achats",
+    ofTotal: "de ses achats de biens",
   },
 } as const;
 
@@ -40,7 +40,9 @@ function isDoubtful(fact: Fact): boolean {
 }
 
 function flag(text: string, kind: "faible" | "hors-classement"): HTMLElement {
-  return el("p", `⚠ ${text}`, { class: "flag", "data-flag": kind });
+  const node = el("p", undefined, { class: "flag", "data-flag": kind });
+  node.append(el("span", "⚠ ", { "aria-hidden": "true" }), text);
+  return node;
 }
 
 function unassignedShare(list: RankedList): number {
@@ -57,7 +59,7 @@ function flagsFor(fact: Fact, ofTotal?: string): HTMLElement[] {
   if (isDoubtful(fact)) {
     flags.push(
       flag(
-        "Sources en désaccord : ce chiffre est peu fiable (voir les détails).",
+        "Sources en désaccord : ce chiffre est à prendre avec prudence (voir les détails).",
         "faible",
       ),
     );
@@ -153,7 +155,9 @@ function sizeFigures(economy: CountryProfile["economy"]): HTMLElement {
     });
     const term = el("dt");
     term.append(...label);
-    item.append(term, el("dd", value), ...flagsFor(fact));
+    const description = el("dd", value);
+    description.append(...flagsFor(fact));
+    item.append(term, description);
     return item;
   };
   const list = el("dl", undefined, { class: "sizes" });
@@ -162,14 +166,14 @@ function sizeFigures(economy: CountryProfile["economy"]): HTMLElement {
       "gdp",
       "economy.gdp",
       ["Taille de l'économie (", createTerm("pib"), ")"],
-      `${formatApproxMeasure(gdp.value, gdp.unit)} par an`,
+      `${formatApproxMeasure(gdp.value, gdp.unit)} par an (${gdp.refYear})`,
       gdp,
     ),
     row(
       "population",
       "economy.population",
       ["Population"],
-      formatApproxMeasure(population.value, population.unit),
+      `${formatApproxMeasure(population.value, population.unit)} (${population.refYear})`,
       population,
     ),
   );

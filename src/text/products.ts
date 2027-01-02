@@ -1,12 +1,13 @@
 /**
  * Nom simple de chaque chapitre du Système harmonisé (SH, deux chiffres) apparu dans les fiches.
  * Écrit à la main, au plus près de l'intitulé officiel (`data/ref/hs2-fr.json`), sans rien ajouter.
+ * Quand le nom est plus court que l'intitulé, il garde le premier terme (ex. chapitre 12).
  * Un chapitre absent de cette liste garde le début de son intitulé officiel (voir `productName`).
  */
 export const PRODUCT_NAMES: Readonly<Record<string, string>> = {
   "02": "viandes",
-  "08": "fruits",
-  "09": "boissons et épices (café, thé, maté)",
+  "08": "fruits comestibles",
+  "09": "café, thé, maté et épices",
   "12": "graines et fruits oléagineux",
   "26": "minerais",
   "27": "combustibles (pétrole, gaz, charbon)",
