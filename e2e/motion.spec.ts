@@ -12,16 +12,13 @@ const layerTransform = async (page: Page): Promise<string> =>
   (await page.locator("svg.map > g").first().getAttribute("transform")) ??
   "translate(0,0) scale(1)";
 
-/** Attend que la vue parte de `from`, puis qu'elle ne bouge plus pendant 150 ms. */
+/** Attend que la vue parte de `from` puis que le zoom finisse (les noms des pays reviennent alors). */
 async function settleFrom(page: Page, from: string): Promise<void> {
   await expect.poll(() => layerTransform(page)).not.toBe(from);
-  let previous = await layerTransform(page);
-  for (let stable = 0; stable < 3; ) {
-    await page.waitForTimeout(50);
-    const current = await layerTransform(page);
-    stable = current === previous ? stable + 1 : 0;
-    previous = current;
-  }
+  await expect(page.locator(".country-labels")).not.toHaveAttribute(
+    "data-moving",
+    /.*/,
+  );
 }
 
 async function open(page: Page, iso3: string): Promise<void> {
