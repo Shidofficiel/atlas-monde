@@ -7,6 +7,7 @@ import {
   countryProfile,
   isAbsent,
 } from "./schema/profile.ts";
+import type { WithheldEntry } from "./schema/withheld.ts";
 
 /** Fiche synthétique (« Pays Fictif »), générée le 2026-12-15. */
 export function fakeProfile(
@@ -24,6 +25,21 @@ export function fakeProfile(
 export function present<T extends object>(fact: T | Absent): T {
   if (isAbsent(fact)) throw new Error(`fait absent : ${fact.reason}`);
   return fact;
+}
+
+/** Un pays retenu tel que l'index le liste : la Russie, sans chiffres du commerce depuis 2021. */
+export function withheldRussia(): WithheldEntry {
+  return {
+    iso3: "RUS",
+    reason: "trade-not-reported",
+    sentence:
+      "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) après 2021.",
+    source: "UN Comtrade",
+    queryUrl:
+      "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=643&period=2024",
+    yearChecked: 2024,
+    checkedAt: "2027-01-02",
+  };
 }
 
 export function jsonResponse(body: unknown, status = 200): Response {

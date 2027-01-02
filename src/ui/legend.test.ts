@@ -18,4 +18,12 @@ describe("createLegend", () => {
       expect(swatch.getAttribute("aria-hidden")).toBe("true");
     }
   });
+
+  it("compte les pays avec fiche quand on les connaît", () => {
+    const items = [...createLegend(40).querySelectorAll(".legend-item")];
+    expect(items.map((item) => item.textContent)).toEqual([
+      "Fiche disponible (40 pays)",
+      "Pas de fiche",
+    ]);
+  });
 });

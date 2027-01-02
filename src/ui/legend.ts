@@ -1,17 +1,26 @@
 import { el } from "../dom.ts";
 
-const ITEMS: readonly [hasProfile: boolean, label: string][] = [
-  [true, "Fiche disponible"],
-  [false, "Pas de fiche"],
-];
+/** « Fiche disponible », avec le nombre de pays quand on le connaît (lu dans l'index des fiches). */
+function withProfileLabel(count: number | null): string {
+  return count === null
+    ? "Fiche disponible"
+    : `Fiche disponible (${count} pays)`;
+}
 
-/** Légende des deux états des pays : le motif de chaque pastille reprend celui de la carte. */
-export function createLegend(): HTMLElement {
+/**
+ * Légende des deux états des pays : le motif de chaque pastille reprend celui de la carte.
+ * `count` : le nombre de pays avec fiche, ou `null` quand la couverture est inconnue.
+ */
+export function createLegend(count: number | null = null): HTMLElement {
   const legend = el("aside", undefined, {
     "aria-label": "Légende",
     class: "legend",
   });
-  for (const [hasProfile, label] of ITEMS) {
+  const items: readonly [hasProfile: boolean, label: string][] = [
+    [true, withProfileLabel(count)],
+    [false, "Pas de fiche"],
+  ];
+  for (const [hasProfile, label] of items) {
     const item = el("span", undefined, { class: "legend-item" });
     const swatch = el("span", undefined, {
       class: "legend-swatch",

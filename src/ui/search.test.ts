@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Country } from "../geo/countries.ts";
+import type { Withheld } from "../schema/withheld.ts";
+import { withheldRussia } from "../testing.ts";
 import { createSearch } from "./search.ts";
 
 const country = (iso3: string, nameFr: string): Country => ({
@@ -19,9 +21,17 @@ const countries = [
   country("JPN", "Japon"),
 ];
 
-function mount(coverage: ReadonlySet<string> | null = new Set(["FRA", "JPN"])) {
+function mount(
+  coverage: ReadonlySet<string> | null = new Set(["FRA", "JPN"]),
+  withheld: Withheld = new Map(),
+) {
   const onChoose = vi.fn<(iso3: string) => void>();
-  const root = createSearch({ countries, coverage: () => coverage, onChoose });
+  const root = createSearch({
+    countries,
+    coverage: () => coverage,
+    withheld: () => withheld,
+    onChoose,
+  });
   document.body.replaceChildren(root);
   const input = root.querySelector<HTMLInputElement>('input[role="combobox"]');
   const listbox = root.querySelector<HTMLElement>('[role="listbox"]');
@@ -79,6 +89,21 @@ describe("createSearch", () => {
     );
     expect(listed.find((o) => o.includes("Allemagne"))).toContain(
       "Pas de fiche",
+    );
+  });
+
+  it("un pays retenu montre sa raison courte sous son nom, un pays non vérifié aucune", () => {
+    const { type, options } = mount(
+      new Set(["FRA", "JPN"]),
+      new Map([["DEU", withheldRussia()]]),
+    );
+    type("a");
+    const listed = options();
+    expect(listed.find((o) => o.includes("Allemagne"))).toBe(
+      "Allemagnepas de chiffres récents du commerce (ONU)Pas de fiche",
+    );
+    expect(listed.find((o) => o.includes("Guyane"))).toBe(
+      "Guyane françaisePas de fiche",
     );
   });
 

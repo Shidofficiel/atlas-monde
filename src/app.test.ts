@@ -5,7 +5,13 @@ import { mountApp } from "./app.ts";
 import type { CardOptions } from "./card/card.ts";
 import { parseCountries } from "./geo/countries.ts";
 import { countryProfile } from "./schema/profile.ts";
-import { fakeProfile, trackHashListeners } from "./testing.ts";
+import type { Withheld } from "./schema/withheld.ts";
+import {
+  fakeProfile,
+  trackHashListeners,
+  visibleText,
+  withheldRussia,
+} from "./testing.ts";
 
 const realProfile = (iso3: string) =>
   countryProfile.parse(
@@ -26,13 +32,18 @@ function mount(
   withCountries = false,
   load: CardOptions["load"] = () => Promise.reject(new Error("HTTP 404")),
   coverage: ReadonlySet<string> | null = null,
+  withheld: Withheld = new Map(),
 ): HTMLElement {
   // La sélection s'écrit dans l'adresse : chaque test repart sans lien direct.
   history.replaceState(null, "", "/");
   document.body.innerHTML = '<div id="app"></div>';
   const root = document.querySelector<HTMLElement>("#app");
   if (!root) throw new Error("#app manquant");
-  mountApp(root, withCountries ? countries : [], { card: { load }, coverage });
+  mountApp(root, withCountries ? countries : [], {
+    card: { load },
+    coverage,
+    withheld,
+  });
   return root;
 }
 
@@ -192,9 +203,36 @@ describe("mountApp", () => {
       );
       await vi.waitFor(() =>
         expect(root.querySelector(".toast")?.textContent).toBe(
-          "Pas encore de données pour Allemagne",
+          "Allemagne : pas encore de fiche.",
         ),
       );
+    });
+
+    it("un clic sur la Russie, vérifiée, affiche sa raison sourcée avec le lien", async () => {
+      const load = vi.fn<NonNullable<CardOptions["load"]>>();
+      const root = mount(
+        true,
+        load,
+        coverage,
+        new Map([["RUS", withheldRussia()]]),
+      );
+      root
+        .querySelector('path[data-iso3="RUS"]')
+        ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      expect(load).not.toHaveBeenCalled();
+      await vi.waitFor(() =>
+        expect(visibleText(root.querySelector(".toast"))).toBe(
+          "Russie : pas de fiche. Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) après 2021. Vérifié le 2 janvier 2027. Source : UN Comtrade, 2024",
+        ),
+      );
+      expect(root.querySelector(".toast a")?.getAttribute("href")).toBe(
+        withheldRussia().queryUrl,
+      );
+    });
+
+    it("la légende compte les pays avec fiche d'après l'index", () => {
+      const legend = mount(true, undefined, coverage).querySelector(".legend");
+      expect(legend?.textContent).toContain("Fiche disponible (1 pays)");
     });
 
     it("la France reste cliquable et l'Allemagne est hors de l'ordre de tabulation", () => {

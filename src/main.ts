@@ -1,4 +1,4 @@
-import { loadCoverage } from "./app/coverage.ts";
+import { loadCatalog } from "./app/coverage.ts";
 import { mountApp } from "./app.ts";
 import { el } from "./dom.ts";
 import { loadCountries } from "./geo/countries.ts";
@@ -6,11 +6,11 @@ import { loadCountries } from "./geo/countries.ts";
 const root = document.querySelector<HTMLElement>("#app");
 if (root) {
   try {
-    const [countries, coverage] = await Promise.all([
+    const [countries, { coverage, withheld }] = await Promise.all([
       loadCountries(),
-      loadCoverage(),
+      loadCatalog(),
     ]);
-    mountApp(root, countries, { coverage });
+    mountApp(root, countries, { coverage, withheld });
   } catch {
     mountApp(root);
     root.append(el("p", "Impossible de charger la carte.", { role: "alert" }));
