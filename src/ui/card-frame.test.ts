@@ -2,9 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 import { createCardFrame } from "./card-frame.ts";
 
 describe("createCardFrame", () => {
-  it("est une zone annoncée, fermée au départ", () => {
+  it("est fermée au départ et annonce ses ouvertures par une zone toujours présente", () => {
     const frame = createCardFrame({ onClose: vi.fn() });
-    expect(frame.element.getAttribute("aria-live")).toBe("polite");
+    expect(frame.status.getAttribute("aria-live")).toBe("polite");
+    expect(frame.status.hidden).toBe(false);
+    expect(frame.element.contains(frame.status)).toBe(false);
+    frame.announce("Fiche ouverte : France");
+    expect(frame.status.textContent).toBe("Fiche ouverte : France");
     expect(frame.element.getAttribute("aria-label")).toBe("Fiche du pays");
     expect(frame.element.hidden).toBe(true);
   });

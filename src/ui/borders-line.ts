@@ -31,6 +31,10 @@ export function createBordersLine(): HTMLElement {
     document[listen]("click", closeOnOutsideClick);
   }
 
+  line.addEventListener("focusout", (event) => {
+    const next = event.relatedTarget;
+    if (open && next instanceof Node && !line.contains(next)) setOpen(false);
+  });
   button.addEventListener("click", () => setOpen(!open));
   line.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || !open) return;

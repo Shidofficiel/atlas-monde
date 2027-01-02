@@ -49,4 +49,14 @@ describe("createBordersLine", () => {
     document.body.dispatchEvent(new MouseEvent("click", { bubbles: true }));
     expect(full.hidden).toBe(true);
   });
+
+  it("le focus qui quitte la ligne referme le texte", () => {
+    button.click();
+    const outside = document.createElement("button");
+    document.body.append(outside);
+    button.dispatchEvent(
+      new FocusEvent("focusout", { bubbles: true, relatedTarget: outside }),
+    );
+    expect(full.hidden).toBe(true);
+  });
 });

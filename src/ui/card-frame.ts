@@ -1,8 +1,14 @@
 import { el } from "../dom.ts";
 
 export type CardFrame = {
-  /** La zone annoncée aux lecteurs d'écran, à poser dans la page. */
+  /** La fiche, à poser dans la page. */
   element: HTMLElement;
+  /**
+   * Zone annoncée aux lecteurs d'écran, toujours présente : la fiche elle-même
+   * apparaît et se remplit d'un coup, ce que les lecteurs d'écran n'annoncent pas.
+   */
+  status: HTMLElement;
+  announce: (message: string) => void;
   /** Là où se rend le contenu de la fiche. */
   body: HTMLElement;
   setOpen: (open: boolean) => void;
@@ -12,10 +18,14 @@ export type CardFrame = {
 export function createCardFrame(options: { onClose: () => void }): CardFrame {
   const element = el("aside", undefined, {
     class: "card",
-    "aria-live": "polite",
     "aria-label": "Fiche du pays",
   });
   element.hidden = true;
+  const status = el("p", undefined, {
+    role: "status",
+    "aria-live": "polite",
+    class: "visually-hidden",
+  });
   const close = el("button", "Fermer", { type: "button", class: "card-close" });
   close.addEventListener("click", options.onClose);
   const body = el("div", undefined, { class: "card-body" });
@@ -26,6 +36,10 @@ export function createCardFrame(options: { onClose: () => void }): CardFrame {
 
   return {
     element,
+    status,
+    announce: (message) => {
+      status.textContent = message;
+    },
     body,
     setOpen: (open) => {
       element.hidden = !open;

@@ -54,10 +54,21 @@ describe("mountApp", () => {
     expect(full?.textContent).toContain("Cachemire");
   });
 
-  it("la fiche est une zone annoncée (aria-live), fermée tant que rien n'est choisi", () => {
-    const card = mount(true).querySelector<HTMLElement>("aside.card");
-    expect(card?.getAttribute("aria-live")).toBe("polite");
+  it("la fiche est fermée tant que rien n'est choisi ; une zone d'état annonce l'ouverture et la fermeture", () => {
+    const root = mount(true);
+    const card = root.querySelector<HTMLElement>("aside.card");
+    const status = root.querySelector<HTMLElement>('[role="status"]');
     expect(card?.hidden).toBe(true);
+    expect(status?.getAttribute("aria-live")).toBe("polite");
+    expect(status?.textContent).toBe("");
+    root
+      .querySelector('path[data-iso3="FRA"]')
+      ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(status?.textContent).toBe("Fiche ouverte : France");
+    card?.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    expect(status?.textContent).toBe("");
   });
 
   it("le bouton Fermer remet la sélection à null et rend le focus au pays", async () => {

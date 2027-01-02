@@ -26,11 +26,16 @@ export function mountApp(
     createTopbar(),
     mapHost,
     card.element,
+    card.status,
     createBordersLine(),
   );
 
   const panel = createPanel(card.body, panelOptions);
   const byIso3 = indexByIso3(countries);
+  const announcement = (selected: string | null): string => {
+    const country = selected === null ? undefined : byIso3.get(selected);
+    return country ? `Fiche ouverte : ${country.nameFr}` : "";
+  };
   const showCard = (selected: string | null): void => {
     const country = selected === null ? null : (byIso3.get(selected) ?? null);
     void panel.show(country);
@@ -52,6 +57,7 @@ export function mountApp(
   const render = ({ selected }: State): void => {
     map.select(selected);
     card.setOpen(selected !== null);
+    card.announce(announcement(selected));
     showCard(selected);
   };
   render(store.get());
