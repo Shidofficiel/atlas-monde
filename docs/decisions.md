@@ -2,6 +2,11 @@
 
 Short log of choices that aren't obvious from the code. Newest first. One entry is about 3 lines.
 
+## 2027-01-02: affichage des sources (T5)
+
+- **Why:** le bandeau d'obsolescence compare `generatedAt` à la date du jour (> 180 j) ; chaque fait porte en plus son alerte « donnée ancienne » (`retrievedAt` > 180 j). Le texte du lien de source est l'éditeur du registre `data/sources.json`, importé dans le bundle. Les fiches de test sont fictives (« Pays Fictif »), jamais dans `public/data`.
+- **Rejected:** alerte par fait fondée sur `refYear` (les délais de publication normaux la déclencheraient à tort).
+
 ## 2027-01-02: géodonnées Natural Earth 50m, identifiants et exclusion de Biome
 
 - **Why:** `ISO_A3_EH` vaut `-99` pour Kosovo, Somaliland, Chypre du Nord et Siachen : repli sur `ADM0_A3` (KOS, SOL, CYN, KAS, codes non ISO) pour ne pas laisser de trou sur la carte. Les territoires australiens d'outre-mer (même code AUS) sont fusionnés dans l'Australie. L'archive est figée par SHA-256. `public/geo` est exclu de Biome (fichier généré, minifié).

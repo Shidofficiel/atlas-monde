@@ -122,7 +122,7 @@ Ordre conseillé (2 implémenteurs au plus) : T1 → (T2 ‖ T3) → (T4 ‖ T6)
   deps : T1. parallel-safe : yes.
 - [x] **T4 Carte interactive.** `src/map/*` et `src/main.ts` : projection, zoom/pan, survol, `tabindex` et `aria-label` FR, Entrée ou clic sélectionne le pays, qui est mis en surbrillance. Panneau minimal (nom, « fiche non disponible »).
   Tests (happy-dom) : un clic sur FRA émet `select("FRA")` ; Entrée sur un path focusé fait de même ; `aria-label` = « France » ; Échap désélectionne. deps : T2. parallel-safe : yes.
-- [ ] **T5 Fiche et affichage des sources.** `src/panel/*` : composant `FactValue` (valeur au format `fr`, unité, lien vers la source, année, « récupéré le », badge de confiance, info-bulle de recoupement, alerte si la donnée est ancienne), gabarit de spécialité, chargement de `/data/countries/<iso3>.json` avec parsing Zod.
+- [x] **T5 Fiche et affichage des sources.** `src/panel/*` : composant `FactValue` (valeur au format `fr`, unité, lien vers la source, année, « récupéré le », badge de confiance, info-bulle de recoupement, alerte si la donnée est ancienne), gabarit de spécialité, chargement de `/data/countries/<iso3>.json` avec parsing Zod.
   Tests :
   - chaque valeur rendue a un lien de source et une année (la requête du DOM trouve 0 fait sans source) ;
   - badge « faible » et note visibles si `divergent` ;
