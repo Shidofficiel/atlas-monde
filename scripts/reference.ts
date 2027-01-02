@@ -35,7 +35,12 @@ export const editorialOverrides = z.strictObject({
 export type EditorialOverrides = z.infer<typeof editorialOverrides>;
 
 /** Printed in the report: LD, ED, EA or CA, with an optional +/- for the grey zone. */
-const rowCell = z.string().regex(/^(LD|ED|EA|CA)[+-]?$/);
+const rowCell = z
+  .string()
+  .regex(
+    /^(LD-?|ED[+-]?|EA[+-]?|CA\+?)$/,
+    "classe imprimée par V-Dem attendue (LD-, ED+, CA+...)",
+  );
 
 export const vdemRowReference = z.strictObject({
   source: z.strictObject({
