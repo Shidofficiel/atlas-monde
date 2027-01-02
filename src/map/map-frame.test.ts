@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildFlowModel } from "../flows/model.ts";
 import { type Country, parseCountries } from "../geo/countries.ts";
 import { countryProfile } from "../schema/profile.ts";
@@ -30,7 +30,7 @@ const model = (iso3: string, flow: "sells" | "buys" = "sells") =>
 const WIDTH = 1280;
 const HEIGHT = 800;
 /** La fiche de bureau : 360 px collés à droite. */
-const CARD = { left: 904, top: 80, right: 1264, bottom: 700 };
+let CARD = { left: 904, top: 80, right: 1264, bottom: 700 };
 const HOME = "translate(0,0) scale(1)";
 
 let host: HTMLElement;
@@ -64,6 +64,7 @@ function screenPosition([x, y]: readonly [number, number]): [number, number] {
 }
 
 beforeEach(() => {
+  CARD = { left: 904, top: 80, right: 1264, bottom: 700 };
   showWorldAt(WIDTH, HEIGHT);
   document.body.innerHTML = '<div id="host"></div>';
   host = document.querySelector<HTMLElement>("#host") ?? document.body;
@@ -141,5 +142,33 @@ describe("cadrage de la vue sur les flèches", () => {
     map.select("CHN");
     map.setFlows(null, null);
     expect(layer.getAttribute("transform")).toBe(framed);
+  });
+});
+
+describe("changement de taille de la fenêtre", () => {
+  const resize = (): void => {
+    vi.useFakeTimers();
+    window.dispatchEvent(new Event("resize"));
+    vi.advanceTimersByTime(300);
+    vi.useRealTimers();
+  };
+
+  it("recadre quand l'utilisateur n'a pas touché à la vue", () => {
+    map.select("FRA");
+    map.setFlows(model("FRA"), null);
+    const before = layer.getAttribute("transform");
+    CARD = { left: 1000, top: 80, right: 1264, bottom: 700 };
+    resize();
+    expect(layer.getAttribute("transform")).not.toBe(before);
+  });
+
+  it("laisse la vue de l'utilisateur quand il l'a déplacée", () => {
+    map.select("FRA");
+    map.setFlows(model("FRA"), null);
+    map.zoomBy(1.5);
+    const moved = layer.getAttribute("transform");
+    CARD = { left: 1000, top: 80, right: 1264, bottom: 700 };
+    resize();
+    expect(layer.getAttribute("transform")).toBe(moved);
   });
 });

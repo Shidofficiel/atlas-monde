@@ -2,9 +2,10 @@ import { expect, type Page, test } from "@playwright/test";
 
 const VIEWPORTS = [
   { name: "bureau", width: 1280, height: 800 },
+  { name: "grand écran", width: 1920, height: 1080 },
   { name: "mobile", width: 390, height: 844 },
 ];
-const COUNTRIES = ["CHN", "FRA", "SAU"];
+const COUNTRIES = ["CHN", "FRA", "SAU", "JPN", "USA", "ZAF", "MAR"];
 
 /** La vue de la carte ; la carte entière n'écrit aucune transformation. */
 const layerTransform = async (page: Page): Promise<string> =>
