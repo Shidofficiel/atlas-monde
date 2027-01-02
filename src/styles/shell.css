@@ -19,6 +19,8 @@
 }
 
 .topbar {
+  /* Au-dessus de la légende et de la fiche : la liste de la recherche déborde de la barre. */
+  z-index: var(--z-popover);
   top: max(var(--gap-edge), env(safe-area-inset-top));
   left: max(var(--gap-edge), env(safe-area-inset-left));
   right: max(var(--gap-edge), env(safe-area-inset-right));
@@ -35,6 +37,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .topbar nav {
   display: flex;
@@ -68,7 +71,11 @@
 
 @media (max-width: 719px) {
   .topbar {
+    gap: var(--sp-2);
     padding: 0 var(--sp-3);
+  }
+  .topbar nav {
+    gap: var(--sp-3);
   }
   .borders-line {
     /* Sur deux lignes, le texte se répartit et « En savoir plus » ne reste pas seul. */

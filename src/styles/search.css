@@ -1,0 +1,126 @@
+/* Recherche de pays : un champ au centre de la barre, une loupe qui le déplie sur mobile. */
+.search {
+  flex: 0 1 22rem;
+  min-width: 0;
+}
+.search-toggle {
+  display: none;
+}
+.search-field {
+  position: relative;
+}
+.search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--sp-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-sm);
+  color: var(--c-text);
+  font: inherit;
+  font-size: var(--fs-sm);
+}
+.search-input::placeholder {
+  color: var(--c-text-muted);
+}
+.search-input:focus-visible {
+  border-color: var(--c-cyan);
+}
+
+.search-list {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  left: 0;
+  right: 0;
+  z-index: var(--z-popover);
+  max-height: min(50dvh, 22rem);
+  margin: 0;
+  padding: var(--sp-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-panel);
+}
+.search-list[hidden] {
+  display: none;
+}
+.search-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border-left: 3px solid transparent;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.search-option:hover {
+  background: rgb(61 224 255 / 0.08);
+}
+/* Le choix actif se voit par le trait et le fond, pas seulement par la couleur. */
+.search-option[aria-selected="true"] {
+  background: rgb(61 224 255 / 0.16);
+  border-left-color: var(--c-cyan);
+}
+.search-badge {
+  flex: none;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--c-cyan);
+  border-radius: var(--r-pill);
+  color: var(--c-cyan);
+  font-size: var(--fs-xs);
+}
+.search-option[data-has-profile="false"] .search-badge {
+  border-color: var(--c-nodata-stroke);
+  border-style: dashed;
+  color: var(--c-nodata-text);
+}
+.search-option[data-has-profile="false"] {
+  color: var(--c-nodata-text);
+}
+
+@media (max-width: 719px) {
+  .search {
+    flex: none;
+  }
+  .search-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--c-text);
+    cursor: pointer;
+  }
+  /* Le champ déplié recouvre toute la barre ; la liste s'ouvre juste dessous. */
+  .search-field {
+    display: none;
+  }
+  .search[data-open] .search-field {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--sp-3);
+    background: var(--c-surface);
+    border-radius: var(--r-md);
+  }
+  .search-input {
+    height: 40px;
+    font-size: var(--fs-md);
+  }
+  .search-list {
+    top: calc(100% + var(--sp-2));
+  }
+  .search-option {
+    min-height: 44px;
+  }
+}
