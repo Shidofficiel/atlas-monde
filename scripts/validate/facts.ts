@@ -1,5 +1,10 @@
 import { daysBetween } from "../../src/dates.ts";
-import type { CountryProfile, CrossCheck } from "../../src/schema/profile.ts";
+import {
+  type Absent,
+  type CountryProfile,
+  type CrossCheck,
+  isAbsent,
+} from "../../src/schema/profile.ts";
 import type { MeasureAt } from "./cross-check.ts";
 import type { Registry } from "./registry.ts";
 
@@ -18,44 +23,58 @@ type Fact = {
   crossCheck?: CrossCheck | undefined;
 };
 
-/** Tous les faits de la fiche, et parmi eux les chiffres qui se recoupent. */
+type Sourced = Omit<Fact, "path" | "group">;
+
+/** Un fait que la fiche ne donne pas : il garde sa source et sa date de vérification. */
+type Absence = {
+  path: string;
+  sourceId: string;
+  retrievedAt: string;
+  lastYear?: number | undefined;
+};
+
+/** Tous les faits de la fiche, ses absences déclarées, et parmi les faits les chiffres qui se recoupent. */
 export function collectFacts(profile: CountryProfile): {
   facts: Fact[];
+  absences: Absence[];
   measures: MeasureAt[];
 } {
   const { sectorShares, ...economy } = profile.economy;
-  const facts: Fact[] = [
-    ...Object.entries(economy).map(([key, fact]) =>
-      factAt(`economy.${key}`, "economy", fact),
-    ),
-    ...Object.entries(sectorShares).map(([key, fact]) =>
-      factAt(`economy.sectorShares.${key}`, "economy", fact),
-    ),
-    ...Object.entries(profile.politics).map(([key, fact]) =>
-      factAt(`politics.${key}`, "politics", fact),
-    ),
-  ];
+  const facts: Fact[] = [];
+  const absences: Absence[] = [];
+  const measures: MeasureAt[] = [];
+
+  const add = (path: string, group: Fact["group"], fact: Sourced | Absent) => {
+    if (isAbsent(fact)) absences.push({ ...fact, path });
+    else facts.push({ ...fact, path, group });
+  };
+  for (const [key, fact] of Object.entries(economy))
+    add(`economy.${key}`, "economy", fact);
+  if (isAbsent(sectorShares))
+    add("economy.sectorShares", "economy", sectorShares);
+  else
+    for (const [key, fact] of Object.entries(sectorShares))
+      add(`economy.sectorShares.${key}`, "economy", fact);
+  for (const [key, fact] of Object.entries(profile.politics))
+    add(`politics.${key}`, "politics", fact);
 
   const { gdp, population, exportsGoods, importsGoods } = profile.economy;
-  const measures: MeasureAt[] = [
-    ...Object.entries({ gdp, population, exportsGoods, importsGoods }).map(
-      ([key, measure]) => ({ path: `economy.${key}`, indicator: key, measure }),
-    ),
-    ...Object.entries(sectorShares).map(([key, measure]) => ({
-      path: `economy.sectorShares.${key}`,
-      indicator: key,
-      measure,
-    })),
-  ];
-  return { facts, measures };
-}
-
-function factAt(
-  path: string,
-  group: Fact["group"],
-  fact: Omit<Fact, "path" | "group">,
-): Fact {
-  return { ...fact, path, group };
+  for (const [key, measure] of Object.entries({
+    gdp,
+    population,
+    exportsGoods,
+    importsGoods,
+  }))
+    if (!isAbsent(measure))
+      measures.push({ path: `economy.${key}`, indicator: key, measure });
+  if (!isAbsent(sectorShares))
+    for (const [key, measure] of Object.entries(sectorShares))
+      measures.push({
+        path: `economy.sectorShares.${key}`,
+        indicator: key,
+        measure,
+      });
+  return { facts, absences, measures };
 }
 
 /** Vérifie les sources, l'année de référence et la date de récupération d'un fait. */
@@ -71,11 +90,29 @@ export function checkFact(
   ];
 }
 
-function checkSources(fact: Fact, registry: Registry): string[] {
+/** Une absence doit dire d'où elle vient : source connue, date de vérification récente. */
+export function checkAbsence(
+  absence: Absence,
+  generatedAt: string,
+  registry: Registry,
+): string[] {
+  const generatedYear = Number(generatedAt.slice(0, 4));
+  return [
+    ...checkSources(absence, registry),
+    ...checkRetrieval(absence, generatedAt),
+    ...(absence.lastYear !== undefined && absence.lastYear > generatedYear
+      ? [
+          `${absence.path}.lastYear postérieur à generatedAt (${absence.lastYear} > ${generatedYear})`,
+        ]
+      : []),
+  ];
+}
+
+function checkSources(fact: Fact | Absence, registry: Registry): string[] {
   const cited: [where: string, sourceId: string][] = [
     [fact.path, fact.sourceId],
   ];
-  if (fact.crossCheck) {
+  if ("crossCheck" in fact && fact.crossCheck) {
     cited.push([`${fact.path}.crossCheck`, fact.crossCheck.sourceId]);
   }
   return cited
@@ -102,7 +139,7 @@ function checkRefYear(fact: Fact, generatedAt: string): string[] {
   return [];
 }
 
-function checkRetrieval(fact: Fact, generatedAt: string): string[] {
+function checkRetrieval(fact: Fact | Absence, generatedAt: string): string[] {
   const ageDays = daysBetween(fact.retrievedAt, generatedAt);
   if (ageDays < 0) {
     return [`${fact.path}.retrievedAt postérieur à generatedAt`];

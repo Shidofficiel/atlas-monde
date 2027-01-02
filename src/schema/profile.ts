@@ -39,6 +39,31 @@ const crossCheck = z
   });
 export type CrossCheck = z.infer<typeof crossCheck>;
 
+/**
+ * A fact the fiche cannot give, and why. It carries the source and the query that were checked
+ * (so a reader can verify the absence) and, when known, the last year the source did publish.
+ */
+const absent = z.strictObject({
+  kind: z.literal("absent"),
+  sourceId,
+  queryUrl: httpsUrl,
+  humanUrl: httpsUrl,
+  retrievedAt: isoDate,
+  /** Short plain French, lower case and without final full stop: « les deux sources se contredisent trop ». */
+  reason: z
+    .string()
+    .trim()
+    .min(1)
+    .refine((reason) => !reason.endsWith("."), {
+      message: "la raison s'écrit sans point final",
+    }),
+  lastYear: refYear.optional(),
+});
+export type Absent = z.infer<typeof absent>;
+
+export const isAbsent = (fact: object): fact is Absent =>
+  "kind" in fact && fact.kind === "absent";
+
 const units = z.enum(["USD", "personnes", "%"]);
 
 const measure = z.strictObject({
@@ -47,6 +72,11 @@ const measure = z.strictObject({
   value: z.number().finite().nonnegative(),
   unit: units,
   crossCheck: crossCheck.optional(),
+  /**
+   * What the reporting country's total also covers (UN Comtrade's `reporterNote`, « France,
+   * Monaco »). Kept as the source writes it.
+   */
+  reporterNote: z.string().trim().min(1).optional(),
 });
 export type Measure = z.infer<typeof measure>;
 
@@ -104,24 +134,35 @@ const classification = z.strictObject({
 });
 export type Classification = z.infer<typeof classification>;
 
+const sectorShares = z.strictObject({
+  agri: share,
+  industry: share,
+  services: share,
+});
+export type SectorShares = z.infer<typeof sectorShares>;
+
+/**
+ * Version of the public fiche format. 2 is the first explicit version: it adds absent facts
+ * (`kind: "absent"`) where a fiche cannot give a figure. The front refuses any other version.
+ */
+export const PROFILE_SCHEMA_VERSION = 2;
+
 export const countryProfile = z.strictObject({
+  schemaVersion: z.literal(PROFILE_SCHEMA_VERSION),
   iso3,
   nameFr: z.string().trim().min(1),
   generatedAt: isoDate,
   economy: z.strictObject({
     gdp: measure,
     population: measure,
-    exportsGoods: measure,
-    importsGoods: measure,
-    topExports: rankedList,
-    topImports: rankedList,
-    exportPartners: rankedList,
-    importPartners: rankedList,
-    sectorShares: z.strictObject({
-      agri: share,
-      industry: share,
-      services: share,
-    }),
+    // Only these can be absent: a fiche is not worth publishing without GDP, population or regime.
+    exportsGoods: z.discriminatedUnion("kind", [measure, absent]),
+    importsGoods: z.discriminatedUnion("kind", [measure, absent]),
+    topExports: z.discriminatedUnion("kind", [rankedList, absent]),
+    topImports: z.discriminatedUnion("kind", [rankedList, absent]),
+    exportPartners: z.discriminatedUnion("kind", [rankedList, absent]),
+    importPartners: z.discriminatedUnion("kind", [rankedList, absent]),
+    sectorShares: z.union([sectorShares, absent]),
   }),
   politics: z.strictObject({
     regime: classification,

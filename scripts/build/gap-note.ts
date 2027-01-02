@@ -31,7 +31,7 @@ const INDICATOR_LABEL: Record<CrossKey, string> = {
   importsGoods: "importations de biens",
 };
 
-const percent = (value: number): string =>
+export const percent = (value: number): string =>
   `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(value)} %`;
 
 function sourcePhrase(sourceId: string): string {

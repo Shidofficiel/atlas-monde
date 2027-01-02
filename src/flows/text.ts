@@ -27,8 +27,12 @@ export function describeArrow(
   const facts = [
     `${formatPercent(arrow.sharePct)} ${shareOfTotalText(model.flow)}`,
     formatUsd(arrow.valueUsd),
-    `Source : ${source.name}, ${source.refYear}`,
-    `Fiabilité : ${reliabilityText(source.confidence)}`,
+    ...(source === null
+      ? []
+      : [
+          `Source : ${source.name}, ${source.refYear}`,
+          `Fiabilité : ${reliabilityText(source.confidence)}`,
+        ]),
   ];
   return {
     title: `${partner} : ${arrow.name}`,

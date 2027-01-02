@@ -1,14 +1,16 @@
-import sources from "../../data/sources.json" with { type: "json" };
 import { daysSince } from "../dates.ts";
 import { el } from "../dom.ts";
-import type {
-  Classification,
-  CrossCheck,
-  ExcludedArea,
-  Label,
-  Measure,
-  RankedList,
+import {
+  type Absent,
+  type Classification,
+  type CrossCheck,
+  type ExcludedArea,
+  isAbsent,
+  type Label,
+  type Measure,
+  type RankedList,
 } from "../schema/profile.ts";
+import { reporterNoteText } from "../text/absent.ts";
 import {
   formatDateFr,
   formatExact,
@@ -18,7 +20,9 @@ import {
 } from "../text/format.ts";
 import { reliabilityText } from "../text/plain.ts";
 import { createTerm } from "../ui/term.ts";
+import { renderAbsentFact } from "./absent.ts";
 import { regimeNode, sourceAreaLabel, withTerms } from "./inline-terms.ts";
+import { sourceName } from "./source-name.ts";
 
 const STALE_FACT_DAYS = 180;
 
@@ -32,10 +36,6 @@ export type FactOptions = {
   /** Affiche le chapitre du Système harmonisé à côté de chaque produit. */
   showProductCodes?: boolean;
 };
-
-export function sourceName(id: string): string {
-  return sources.sources.find((s) => s.id === id)?.publisher ?? id;
-}
 
 function crossCheckNode(check: CrossCheck, unit: Measure["unit"]): HTMLElement {
   const other = sourceName(check.sourceId);
@@ -189,6 +189,14 @@ function noteNodes(fact: Fact): HTMLElement[] {
       noteNode(fact.note, { class: "fact-note", "data-fact-note": "" }),
     );
   }
+  if (fact.kind === "measure" && fact.reporterNote) {
+    notes.push(
+      el("p", reporterNoteText(fact.reporterNote), {
+        class: "reporter-note",
+        "data-reporter-note": "",
+      }),
+    );
+  }
   if (fact.kind === "measure" && fact.crossCheck?.note) {
     notes.push(
       noteNode(fact.crossCheck.note, {
@@ -201,7 +209,11 @@ function noteNodes(fact: Fact): HTMLElement[] {
 }
 
 /** Un fait affiché avec toute sa provenance : source, année, date de récupération, fiabilité. */
-export function renderFact(fact: Fact, options: FactOptions): HTMLElement {
+export function renderFact(
+  fact: Fact | Absent,
+  options: FactOptions,
+): HTMLElement {
+  if (isAbsent(fact)) return renderAbsentFact(fact, options);
   const root = el("div", undefined, {
     class: "fact",
     "data-fact": options.id,

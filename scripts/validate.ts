@@ -2,21 +2,23 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { countryProfile } from "../src/schema/profile.ts";
 import { checkCrossCheck } from "./validate/cross-check.ts";
-import { checkFact, collectFacts } from "./validate/facts.ts";
+import { checkAbsence, checkFact, collectFacts } from "./validate/facts.ts";
+import { issueMessages } from "./validate/issues.ts";
 import { loadRegistry, type Registry, readJson } from "./validate/registry.ts";
 
 /** Valide une fiche déjà lue (JSON brut). Renvoie la liste des erreurs, vide si la fiche est valide. */
 export function validateProfile(raw: unknown, registry: Registry): string[] {
   const parsed = countryProfile.safeParse(raw);
   if (!parsed.success) {
-    return parsed.error.issues.map(
-      (issue) => `${issue.path.join(".") || "(racine)"} : ${issue.message}`,
-    );
+    return parsed.error.issues.flatMap((issue) => issueMessages(issue));
   }
   const profile = parsed.data;
-  const { facts, measures } = collectFacts(profile);
+  const { facts, absences, measures } = collectFacts(profile);
   return [
     ...facts.flatMap((fact) => checkFact(fact, profile.generatedAt, registry)),
+    ...absences.flatMap((absence) =>
+      checkAbsence(absence, profile.generatedAt, registry),
+    ),
     ...measures.flatMap((measure) =>
       checkCrossCheck(measure, registry.crosscheck),
     ),

@@ -63,6 +63,23 @@ export function addTradeExclusions(main: HTMLElement): void {
   );
 }
 
+export function addMissingFigures(main: HTMLElement): void {
+  section(
+    main,
+    "manques",
+    "Quand un chiffre manque",
+    para(
+      "Une fiche peut être partielle. À la place du chiffre, elle écrit « Donnée récente indisponible », la raison, puis « Dernière année connue » quand il y en a une. La source consultée et la date de vérification restent affichées. Aucun chiffre n'est deviné pour combler le vide.",
+    ),
+    para(
+      "Il y a deux cas. Soit la source n'a rien publié de récent (par exemple, les parts des secteurs de l'économie). Soit deux sources se contredisent de plus de 50 % et personne n'a encore relu l'écart : le chiffre n'est pas affiché, pour ce pays seulement.",
+    ),
+    para(
+      "Le total du commerce d'un pays peut couvrir plus que lui. L'ONU donne parfois un groupe, comme « France, Monaco ». Quand c'est le cas, la fiche le redit à côté du total.",
+    ),
+  );
+}
+
 export function addPolitics(main: HTMLElement): void {
   section(
     main,

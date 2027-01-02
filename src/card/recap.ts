@@ -1,6 +1,13 @@
 import { el } from "../dom.ts";
 import { type Flow, type FlowModel, sourceShortName } from "../flows/model.ts";
-import type { CountryProfile, Measure, RankedList } from "../schema/profile.ts";
+import {
+  type Absent,
+  type CountryProfile,
+  isAbsent,
+  type Measure,
+  type RankedList,
+} from "../schema/profile.ts";
+import { absentSentence, reporterNoteText } from "../text/absent.ts";
 import { formatApproxMeasure, formatPercent } from "../text/format.ts";
 import { reliabilityText } from "../text/plain.ts";
 import { flag, isDoubtful } from "./headline.ts";
@@ -32,18 +39,45 @@ const WORDS = {
   },
 } as const satisfies Record<Flow, object>;
 
-function totalOf(profile: CountryProfile, flow: Flow): Measure {
+function totalOf(profile: CountryProfile, flow: Flow): Measure | Absent {
   const { economy } = profile;
   return flow === "sells" ? economy.exportsGoods : economy.importsGoods;
 }
 
-function partnersOf(profile: CountryProfile, flow: Flow): RankedList {
+function partnersOf(profile: CountryProfile, flow: Flow): RankedList | Absent {
   const { economy } = profile;
   return flow === "sells" ? economy.exportPartners : economy.importPartners;
 }
 
 function amountLine(total: Measure, flow: Flow): string {
-  return `En ${total.refYear}, ce pays ${WORDS[flow].did} à l'étranger pour ${formatApproxMeasure(total.value, total.unit)} de produits (les services, comme le tourisme, ne sont pas comptés).`;
+  const amount = `En ${total.refYear}, ce pays ${WORDS[flow].did} à l'étranger pour ${formatApproxMeasure(total.value, total.unit)} de produits (les services, comme le tourisme, ne sont pas comptés).`;
+  return total.reporterNote === undefined
+    ? amount
+    : `${amount} ${reporterNoteText(total.reporterNote)}`;
+}
+
+/** Une ligne qui dit pourquoi le chiffre manque, à la place du chiffre. */
+const absentLine = (fact: Absent, line: string): HTMLElement =>
+  el("p", absentSentence(fact), { "data-recap-line": line, "data-absent": "" });
+
+/** Le total, ou sa raison d'être absent. */
+const amountNode = (total: Measure | Absent, flow: Flow): HTMLElement =>
+  isAbsent(total)
+    ? absentLine(total, "amount")
+    : el("p", amountLine(total, flow), { "data-recap-line": "amount" });
+
+/** Les partenaires, ou la raison de leur absence : dite une seule fois quand c'est celle du total. */
+function partnersNodes(
+  partners: RankedList | Absent,
+  total: Measure | Absent,
+  flow: Flow,
+): HTMLElement[] {
+  if (!isAbsent(partners))
+    return [
+      el("p", partnersLine(partners, flow), { "data-recap-line": "partners" }),
+    ];
+  const sameReason = isAbsent(total) && total.reason === partners.reason;
+  return sameReason ? [] : [absentLine(partners, "partners")];
 }
 
 function partnersLine(list: RankedList, flow: Flow): string {
@@ -93,20 +127,28 @@ function revealDetails(from: HTMLElement): void {
 
 /** Le total et la liste des partenaires sont deux faits : chacun a sa fiabilité, dite à part. */
 function sourceLine(
-  total: Measure,
-  partners: RankedList,
+  total: Measure | Absent,
+  partners: RankedList | Absent,
   recap: HTMLElement,
 ): HTMLElement {
+  const published = [
+    ...(isAbsent(total) ? [] : [{ who: "du total", fact: total }]),
+    ...(isAbsent(partners) ? [] : [{ who: "des partenaires", fact: partners }]),
+  ];
+  const [first] = published;
+  const text =
+    first === undefined
+      ? ""
+      : `Source : ${sourceShortName(first.fact.sourceId)}, ${first.fact.refYear}. Fiabilité ${published.map(({ who, fact }) => `${who} : ${reliabilityText(fact.confidence)}`).join(" ; ")}. `;
   const more = el("button", "Voir les détails", {
     type: "button",
     class: "recap-more",
   });
   more.addEventListener("click", () => revealDetails(recap));
-  const node = el(
-    "p",
-    `Source : ${sourceShortName(total.sourceId)}, ${total.refYear}. Fiabilité du total : ${reliabilityText(total.confidence)} ; des partenaires : ${reliabilityText(partners.confidence)}. `,
-    { class: "recap-source", "data-recap-line": "source" },
-  );
+  const node = el("p", text, {
+    class: "recap-source",
+    "data-recap-line": "source",
+  });
   node.append(more);
   return node;
 }
@@ -149,8 +191,8 @@ export function createTradeRecap(): TradeRecap {
         ),
     ].filter((node) => node !== false);
     const lines = [
-      el("p", amountLine(total, flow), { "data-recap-line": "amount" }),
-      el("p", partnersLine(partners, flow), { "data-recap-line": "partners" }),
+      amountNode(total, flow),
+      ...partnersNodes(partners, total, flow),
       el("p", arrowsLine(model), { "data-recap-line": "arrows" }),
       ...warnings,
       sourceLine(total, partners, element),

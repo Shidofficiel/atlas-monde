@@ -9,6 +9,8 @@ import { owidSnapshot } from "../fetch/owid.ts";
 import { wikidataSnapshot } from "../fetch/wikidata.ts";
 import { wbSnapshot } from "../fetch/worldbank.ts";
 import { loadOverrides, loadVdemRow } from "../reference.ts";
+import type { Withheld } from "./cross-check.ts";
+import { buildReport } from "./report.ts";
 import {
   type EditorialNotes,
   editorialNotes,
@@ -87,4 +89,12 @@ export function writeProfiles(
       .sort((a, b) => a.iso3.localeCompare(b.iso3)),
   };
   writeFileSync(join(dir, "index.json"), serialize(index));
+}
+
+/** Writes data/build-report.json: the figures that were measured but not published. */
+export function writeReport(root: string, withheld: readonly Withheld[]): void {
+  writeFileSync(
+    join(root, "data/build-report.json"),
+    serialize(buildReport(withheld)),
+  );
 }

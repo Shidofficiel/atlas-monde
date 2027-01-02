@@ -200,6 +200,14 @@ describe("textes à jour de la page méthodologie", () => {
     expect(section).toContain("pas ce que le partenaire déclare");
   });
 
+  it("explique ce qui se passe quand un chiffre manque ou que les sources se contredisent trop", () => {
+    const section = root.querySelector("#manques")?.textContent ?? "";
+    expect(section).toContain("Donnée récente indisponible");
+    expect(section).toContain("Dernière année connue");
+    expect(section).toContain("50 %");
+    expect(section).toContain("Monaco");
+  });
+
   it("explique la correction éditoriale du Premier ministre saoudien", () => {
     const politics = root.querySelector("#politique")?.textContent ?? "";
     expect(politics).toContain("Arabie saoudite");

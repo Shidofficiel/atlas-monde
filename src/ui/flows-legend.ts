@@ -50,11 +50,19 @@ export function createFlowsLegend(): FlowsLegend {
       }),
       KIND_TEXT[model.flow],
     );
+    const { source } = model;
+    if (source === null) {
+      body.replaceChildren(
+        kind,
+        el("p", flowCoverageText(model), { "data-coverage": "" }),
+      );
+      return;
+    }
     body.replaceChildren(
       kind,
       el(
         "p",
-        `Chiffres déclarés par le pays choisi (${model.country.name}) à ${model.source.name}, année ${model.source.refYear}.`,
+        `Chiffres déclarés par le pays choisi (${model.country.name}) à ${source.name}, année ${source.refYear}.`,
       ),
       el("p", flowCoverageText(model), { "data-coverage": "" }),
       thicknessSamples(),

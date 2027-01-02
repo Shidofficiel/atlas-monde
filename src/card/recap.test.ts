@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { buildFlowModel, type Flow } from "../flows/model.ts";
 import { type CountryProfile, countryProfile } from "../schema/profile.ts";
-import { visibleText } from "../testing.ts";
+import { present, visibleText } from "../testing.ts";
 import { createTradeRecap, type TradeRecap } from "./recap.ts";
 
 const profile = (iso3: string): CountryProfile =>
@@ -106,7 +106,7 @@ describe("résumé des échanges", () => {
 
   it("avertit aussi pour la liste des partenaires quand ses sources se contredisent (Afrique du Sud, achats)", () => {
     const zaf = profile("ZAF");
-    expect(zaf.economy.importPartners.confidence).toBe("faible");
+    expect(present(zaf.economy.importPartners).confidence).toBe("faible");
     recap.update(zaf, model(zaf, "buys"));
     const warnings = [
       ...recap.element.querySelectorAll("[data-flag='faible']"),
@@ -164,10 +164,11 @@ describe("sur les vraies fiches", () => {
       for (const flow of ["sells", "buys"] as const) {
         const m = model(p, flow);
         recap.update(p, m);
-        const total =
-          flow === "sells" ? p.economy.exportsGoods : p.economy.importsGoods;
-        expect(total.refYear).toBe(m.source.refYear);
-        expect(total.sourceId).toBe(m.source.id);
+        const total = present(
+          flow === "sells" ? p.economy.exportsGoods : p.economy.importsGoods,
+        );
+        expect(total.refYear).toBe(m.source?.refYear);
+        expect(total.sourceId).toBe(m.source?.id);
         expect(line(recap, "amount")).toContain(`En ${total.refYear},`);
         expect(line(recap, "partners")).not.toContain("NaN");
       }

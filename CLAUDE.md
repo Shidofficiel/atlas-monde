@@ -27,14 +27,15 @@ Carte interactive du monde éducative, en français. Au focus ou au clic sur un 
 - `src/`: front (état, coque et lien direct `src/app/`, carte et ses couches `src/map/`, flèches `src/flows/`, fiche `src/card/`, textes simples `src/text/`, pages Méthodologie et Crédits, schémas Zod). `src/main.ts` est le point d'entrée ; `vite.config.ts` fixe `base: /atlas-monde/` (Pages) et les 3 pages HTML.
 - `e2e/`: test Playwright. `.github/workflows/pages.yml`: déploiement Pages au push sur `main`.
 - `scripts/`: pipeline de données (fetch, build, validate), exécutés avec `node scripts/x.ts`. `scripts/countries.ts` lit le registre `data/countries.json` (la seule liste des pays : une ligne de plus pour ajouter un pays). `scripts/validate.ts` s'appuie sur `scripts/validate/`. `scripts/build-profiles.ts` orchestre, les étapes sont dans `scripts/build/`.
-- `data/`: registre des sources, snapshots bruts. `public/`: géodonnées et fiches JSON générées.
+- `data/`: registre des sources, snapshots bruts, `build-report.json` (valeurs mesurées mais non publiées, écrit par le build). `public/`: géodonnées et fiches JSON générées (format versionné par `schemaVersion`).
 - `DESIGN.md`: langage visuel (palette, jetons, composants, budget), référence pour toute modification de l'interface.
 - `docs/plans/`: plans. `docs/decisions.md`: décisions non évidentes.
 
 ## Gotchas
 
 - Jamais de valeur sans source, année, date de récupération. La validation (`scripts/validate.ts`) est bloquante en CI.
-- Recoupement de 2 sources obligatoire pour PIB, population et commerce. Un écart `divergent` exige une `note`.
+- Recoupement de 2 sources obligatoire pour PIB, population et commerce. Un écart `divergent` exige une `note`. Au-delà de 50 % sans relecture humaine (`acknowledged`), le commerce du pays est retenu (fait `kind: "absent"`, détail dans `data/build-report.json`) et le build continue ; PIB et population ne peuvent pas être retenus (le build échoue).
+- Un fait `absent` porte raison, source, requête, date de récupération (et dernière année connue). Seuls le commerce et les parts des secteurs peuvent l'être. Changer le format d'une fiche : incrémenter `PROFILE_SCHEMA_VERSION`, le front refuse les autres versions.
 - Jamais de texte libre généré : la spécialité vient d'un gabarit rempli avec les données.
 - Frontières : vue par défaut de Natural Earth, avec avertissement. Régime : V-Dem seul (CC BY-SA 4.0 pour les données dérivées).
 - Les imports TS gardent l'extension `.ts`. Biome interdit `any` et `!`.

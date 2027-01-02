@@ -1,6 +1,12 @@
 import { el } from "../dom.ts";
 import type { Flow } from "../flows/model.ts";
-import type { CountryProfile, RankedList } from "../schema/profile.ts";
+import {
+  type Absent,
+  type CountryProfile,
+  isAbsent,
+  type RankedList,
+} from "../schema/profile.ts";
+import { absentSentence } from "../text/absent.ts";
 import { formatApproxMeasure, formatPercent } from "../text/format.ts";
 import { productName, specialtySentence } from "../text/plain.ts";
 import {
@@ -35,7 +41,8 @@ function capitalized(text: string): string {
 }
 
 /** Un chiffre dont les sources se contredisent reste signalé, même dans la vue courte. */
-export function isDoubtful(fact: Fact): boolean {
+export function isDoubtful(fact: Fact | Absent): boolean {
+  if (isAbsent(fact)) return false;
   if (fact.confidence === "faible") return true;
   return fact.kind === "measure" && fact.crossCheck?.status === "divergent";
 }
@@ -94,12 +101,28 @@ function figure(
   return tile;
 }
 
+/** Une tuile sans chiffre : la raison, et le lien vers le fait sourcé qui la détaille. */
+function absentFigure(
+  name: string,
+  factId: string,
+  label: string,
+  fact: Absent,
+): HTMLElement {
+  const sentence = el("span", absentSentence(fact), {
+    class: "figure-detail",
+    "data-absent": "",
+  });
+  return figure(name, factId, label, [sentence], []);
+}
+
 function topProductFigure(
   flow: Flow,
-  list: RankedList,
+  list: RankedList | Absent,
   factId: string,
 ): HTMLElement {
   const text = FLOW_TEXT[flow];
+  if (isAbsent(list))
+    return absentFigure(`${flow}-top`, factId, text.topLabel, list);
   const [first] = list.items;
   if (first === undefined) throw new Error(`${factId} : liste vide`);
   const { before, after } = aroundProducts(flow);
@@ -121,10 +144,12 @@ function topProductFigure(
 
 function partnersFigure(
   flow: Flow,
-  list: RankedList,
+  list: RankedList | Absent,
   factId: string,
 ): HTMLElement {
   const text = FLOW_TEXT[flow];
+  if (isAbsent(list))
+    return absentFigure(`${flow}-partners`, factId, text.partnersLabel, list);
   const partners = el("ol", undefined, { class: "figure-partners" });
   for (const partner of list.items.slice(0, PARTNERS_SHOWN)) {
     const line = el("li");
@@ -199,9 +224,12 @@ export function renderHeadline(profile: CountryProfile): HTMLElement {
     class: "headline",
     "data-short": "",
   });
+  const specialty = specialtySentence(profile);
   section.append(
     figures,
-    el("p", specialtySentence(profile), { "data-sentence": "specialty" }),
+    ...(specialty === null
+      ? []
+      : [el("p", specialty, { "data-sentence": "specialty" })]),
     sizeFigures(economy),
     renderLeaders(profile.politics),
     renderSourcesNote(profile),

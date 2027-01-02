@@ -1,9 +1,11 @@
 // The four Comtrade rankings of one profile: top products and top partners, for exports and
 // imports. A ranking is never more reliable than its source alone.
-import type {
-  ExcludedArea,
-  Measure,
-  RankedList,
+import {
+  type Absent,
+  type ExcludedArea,
+  isAbsent,
+  type Measure,
+  type RankedList,
 } from "../../src/schema/profile.ts";
 import type { ComtradeSnapshot } from "../fetch/comtrade-snapshot.ts";
 import { comtradePageUrl, type RawCountry, round2 } from "./shared.ts";
@@ -87,15 +89,37 @@ function topPartners(
   };
 }
 
+/** The products and the partners of one flow: both wait for the same total to be published. */
+function flowRankings(
+  raw: RawCountry,
+  flow: FlowCode,
+  total: Measure | Absent,
+): { products: RankedList | Absent; partners: RankedList | Absent } {
+  if (isAbsent(total)) return { products: total, partners: total };
+  const snapshot = flow === "X" ? raw.comtrade.exports : raw.comtrade.imports;
+  return {
+    products: topProducts(raw.comtrade, flow, snapshot, total),
+    partners: topPartners(raw, flow, snapshot, total),
+  };
+}
+
+/**
+ * Rankings are read from the same Comtrade answer as the total of their flow: when that total
+ * is withheld, the rankings are too (their shares are shares of it).
+ */
 export function buildRankings(
   raw: RawCountry,
-  measures: { exportsGoods: Measure; importsGoods: Measure },
+  measures: {
+    exportsGoods: Measure | Absent;
+    importsGoods: Measure | Absent;
+  },
 ) {
-  const { comtrade: ct } = raw;
+  const exports = flowRankings(raw, "X", measures.exportsGoods);
+  const imports = flowRankings(raw, "M", measures.importsGoods);
   return {
-    topExports: topProducts(ct, "X", ct.exports, measures.exportsGoods),
-    topImports: topProducts(ct, "M", ct.imports, measures.importsGoods),
-    exportPartners: topPartners(raw, "X", ct.exports, measures.exportsGoods),
-    importPartners: topPartners(raw, "M", ct.imports, measures.importsGoods),
+    topExports: exports.products,
+    topImports: imports.products,
+    exportPartners: exports.partners,
+    importPartners: imports.partners,
   };
 }

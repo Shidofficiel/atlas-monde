@@ -1,7 +1,12 @@
 // Aides de test : fiche manifestement fictive, jamais importée par le front.
 import { vi } from "vitest";
 import { validProfile, withPath } from "./schema/fixtures.ts";
-import { type CountryProfile, countryProfile } from "./schema/profile.ts";
+import {
+  type Absent,
+  type CountryProfile,
+  countryProfile,
+  isAbsent,
+} from "./schema/profile.ts";
 
 /** Fiche synthétique (« Pays Fictif »), générée le 2026-12-15. */
 export function fakeProfile(
@@ -13,6 +18,12 @@ export function fakeProfile(
     raw = withPath(raw, path, value);
   }
   return countryProfile.parse(raw);
+}
+
+/** Un fait que le test attend publié : il échoue tout de suite s'il est absent. */
+export function present<T extends object>(fact: T | Absent): T {
+  if (isAbsent(fact)) throw new Error(`fait absent : ${fact.reason}`);
+  return fact;
 }
 
 export function jsonResponse(body: unknown, status = 200): Response {

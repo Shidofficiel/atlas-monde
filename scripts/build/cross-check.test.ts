@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildProfile } from "../build-profiles.ts";
-import { compareSources } from "./cross-check.ts";
-import { BuildError, type EditorialNotes } from "./shared.ts";
-import { ASOF, clone, raw } from "./test-support.ts";
+import { compareSources, isWithheld } from "./cross-check.ts";
+import type { EditorialNotes } from "./shared.ts";
+import { ASOF, clone, present, raw } from "./test-support.ts";
 
 const noNotes: EditorialNotes = {
   crosscheck: {},
@@ -12,7 +12,7 @@ const noNotes: EditorialNotes = {
 };
 
 /** Synthetic values: 100 against `other`, so the gap is `other - 100` %. */
-const compareWith = (other: number, notes: EditorialNotes = noNotes) =>
+const compareRaw = (other: number, notes: EditorialNotes = noNotes) =>
   compareSources(
     "XXX",
     "gdp",
@@ -21,6 +21,13 @@ const compareWith = (other: number, notes: EditorialNotes = noNotes) =>
     2025,
     notes,
   );
+
+/** The cross-check of a gap that is published: a withheld one fails the test. */
+const compareWith = (other: number, notes: EditorialNotes = noNotes) => {
+  const result = compareRaw(other, notes);
+  if (isWithheld(result)) throw new Error("écart non publié");
+  return result;
+};
 
 describe("note d'écart par gabarit", () => {
   it("ZAF.gdp sans note humaine : le gabarit exact, avec les vrais chiffres", () => {
@@ -40,14 +47,14 @@ describe("note d'écart par gabarit", () => {
     ).crosscheck as Record<string, { note: string }>;
     const { gdp, importsGoods } = buildProfile(raw("ZAF"), ASOF).economy;
     expect(gdp.crossCheck?.note).toBe(written["ZAF.gdp"]?.note);
-    expect(importsGoods.crossCheck?.note).toBe(
+    expect(present(importsGoods).crossCheck?.note).toBe(
       written["ZAF.importsGoods"]?.note,
     );
     const mar = buildProfile(raw("MAR"), ASOF).economy;
-    expect(mar.exportsGoods.crossCheck?.note).toBe(
+    expect(present(mar.exportsGoods).crossCheck?.note).toBe(
       written["MAR.exportsGoods"]?.note,
     );
-    expect(mar.importsGoods.crossCheck?.note).toBe(
+    expect(present(mar.importsGoods).crossCheck?.note).toBe(
       written["MAR.importsGoods"]?.note,
     );
   });
@@ -73,11 +80,17 @@ describe("note d'écart par gabarit", () => {
 });
 
 describe("écart au-delà de 50 %", () => {
-  it("sans relecture humaine : BuildError qui nomme l'entrée à écrire", () => {
-    expect(() => compareWith(209)).toThrow(BuildError);
-    expect(() => compareWith(209)).toThrow(
-      /XXX\.gdp : écart de 109 % en 2025.*à valider.*acknowledged/,
-    );
+  it("sans relecture humaine : la valeur n'est pas publiée, avec ce qui a été mesuré", () => {
+    const result = compareRaw(209);
+    expect(isWithheld(result)).toBe(true);
+    expect(result).toMatchObject({
+      kind: "withheld",
+      noteKey: "XXX.gdp",
+      deltaPct: 109,
+      refYear: 2025,
+      primary: { sourceId: "worldbank", value: 100 },
+      secondary: { sourceId: "imf", value: 209 },
+    });
   });
 
   it("avec une relecture qui décrit cet écart : publié, confiance faible, gabarit", () => {

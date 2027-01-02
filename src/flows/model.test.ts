@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { countryProfile } from "../schema/profile.ts";
-import { fakeProfile } from "../testing.ts";
+import { fakeProfile, present } from "../testing.ts";
 import {
   arrowWidthPx,
   buildFlowModel,
@@ -20,7 +20,7 @@ describe("buildFlowModel", () => {
     const fra = realProfile("FRA");
     const model = buildFlowModel(fra, "sells", everywhere);
     expect(model.arrows.map((a) => a.iso3)).toEqual(
-      fra.economy.exportPartners.items.map((item) => item.code),
+      present(fra.economy.exportPartners).items.map((item) => item.code),
     );
     expect(model.arrows.map((a) => a.iso3)).toEqual([
       "DEU",
@@ -37,7 +37,7 @@ describe("buildFlowModel", () => {
     const fra = realProfile("FRA");
     const model = buildFlowModel(fra, "buys", everywhere);
     expect(model.arrows.map((a) => a.iso3)).toEqual(
-      fra.economy.importPartners.items.map((item) => item.code),
+      present(fra.economy.importPartners).items.map((item) => item.code),
     );
     expect(model.arrows.map((a) => a.iso3)).toContain("CHN");
   });
@@ -45,7 +45,7 @@ describe("buildFlowModel", () => {
   it("chaque flèche garde la part, le montant et le nom de la source", () => {
     const fra = realProfile("FRA");
     const [first] = buildFlowModel(fra, "sells", everywhere).arrows;
-    const item = fra.economy.exportPartners.items[0];
+    const item = present(fra.economy.exportPartners).items[0];
     expect(first).toEqual({
       iso3: "DEU",
       name: "Allemagne",
@@ -123,7 +123,7 @@ describe("buildFlowModel", () => {
     expect(model.offMap).toContainEqual({
       label: "Italie",
       sharePct: 7.94,
-      valueUsd: fra.economy.exportPartners.items[2]?.valueUsd,
+      valueUsd: present(fra.economy.exportPartners).items[2]?.valueUsd,
       reason: "no-shape",
     });
     const sum = model.arrows.reduce((total, a) => total + a.sharePct, 0);

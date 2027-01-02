@@ -2,31 +2,45 @@
 // data/raw (never from the network, never from hand-typed numbers). Deterministic: the same
 // inputs give the same bytes. `buildProfile` is pure; the steps live in scripts/build/.
 // Usage: node scripts/build-profiles.ts   (run from the repo root; mise run data:build)
-import { type CountryProfile, countryProfile } from "../src/schema/profile.ts";
+import {
+  type CountryProfile,
+  countryProfile,
+  PROFILE_SCHEMA_VERSION,
+} from "../src/schema/profile.ts";
+import type { Withheld } from "./build/cross-check.ts";
 import {
   loadEditorialNotes,
   loadNames,
   loadRaw,
   writeProfiles,
+  writeReport,
 } from "./build/io.ts";
-import { buildMeasures, buildSectorShares } from "./build/measures.ts";
+import { buildMeasures } from "./build/measures.ts";
 import { buildPolitics } from "./build/politics.ts";
 import { buildRankings } from "./build/rankings.ts";
-import { BuildError, type CrossKey, type RawCountry } from "./build/shared.ts";
+import { buildSectorShares } from "./build/sectors.ts";
+import { BuildError, type RawCountry } from "./build/shared.ts";
+import { unusedEditorialInputs } from "./build/unused-inputs.ts";
 import { checkAgainstMap, loadCountries, publishedIso3 } from "./countries.ts";
-import { loadOverrides } from "./reference.ts";
 import { loadRegistry } from "./validate/registry.ts";
 import { validateProfile } from "./validate.ts";
 
 /** Same window as the validator: economy and trade facts may be at most 3 years old. */
 const MAX_AGE_YEARS = 3;
 
+/** A profile, and the values that were measured but left out of it (see `Withheld`). */
+type BuiltProfile = { profile: CountryProfile; withheld: Withheld[] };
+
 /**
  * Builds one profile from the raw snapshots. `asOf` (ISO date) becomes `generatedAt`.
- * Throws BuildError when a fact has no data in the freshness window or a divergence has
- * no human note.
+ * Throws BuildError when GDP, population or trade have no data in the freshness window, or
+ * when a human note or sign-off no longer describes the data. A trade figure whose sources
+ * contradict each other by more than 50 % is left out of the profile and listed in `withheld`.
  */
-export function buildProfile(raw: RawCountry, asOf: string): CountryProfile {
+export function buildProfileWithReport(
+  raw: RawCountry,
+  asOf: string,
+): BuiltProfile {
   const iso3 = raw.worldbank.iso3;
   const sameCountry = [raw.imf, raw.comtrade, raw.owid, raw.wikidata].every(
     (snapshot) => snapshot.iso3 === iso3,
@@ -38,19 +52,25 @@ export function buildProfile(raw: RawCountry, asOf: string): CountryProfile {
   const year = Number(asOf.slice(0, 4));
   const minYear = year - MAX_AGE_YEARS;
 
-  const measures = buildMeasures(raw, minYear, year);
-  return countryProfile.parse({
+  const { facts, withheld } = buildMeasures(raw, minYear, year);
+  const profile = countryProfile.parse({
+    schemaVersion: PROFILE_SCHEMA_VERSION,
     iso3,
     nameFr,
     generatedAt: asOf,
     economy: {
-      ...measures,
-      ...buildRankings(raw, measures),
+      ...facts,
+      ...buildRankings(raw, facts),
       sectorShares: buildSectorShares(raw, minYear, year),
     },
     politics: buildPolitics(raw, year),
   });
+  return { profile, withheld };
 }
+
+/** The profile alone, for callers that do not need the report. */
+export const buildProfile = (raw: RawCountry, asOf: string): CountryProfile =>
+  buildProfileWithReport(raw, asOf).profile;
 
 /** Loads every snapshot; a country whose snapshot cannot be read is reported, not skipped. */
 function loadAllRaw(root: string, iso3s: readonly string[]) {
@@ -89,49 +109,24 @@ function buildValidProfiles(
 ) {
   const registry = loadRegistry(root);
   const profiles: CountryProfile[] = [];
+  const withheld: Withheld[] = [];
   const errors: string[] = [];
   for (const raw of raws) {
     try {
-      const profile = buildProfile(raw, asOf);
-      const problems = validateProfile(profile, registry);
+      const built = buildProfileWithReport(raw, asOf);
+      const problems = validateProfile(built.profile, registry);
       if (problems.length > 0)
-        errors.push(...problems.map((m) => `${profile.iso3} : ${m}`));
-      else profiles.push(profile);
+        errors.push(...problems.map((m) => `${built.profile.iso3} : ${m}`));
+      else {
+        profiles.push(built.profile);
+        withheld.push(...built.withheld);
+      }
     } catch (e) {
       if (!(e instanceof BuildError)) throw e;
       errors.push(e.message);
     }
   }
-  return { profiles, errors };
-}
-
-/** Editorial inputs must describe something that exists: a typo or a removed country is an error. */
-function unusedEditorialInputs(
-  root: string,
-  profiles: readonly CountryProfile[],
-): string[] {
-  const errors: string[] = [];
-  for (const key of Object.keys(loadEditorialNotes(root).crosscheck)) {
-    const [iso3, indicator] = key.split(".") as [string, CrossKey];
-    const profile = profiles.find((p) => p.iso3 === iso3);
-    if (profile?.economy[indicator].crossCheck?.status !== "divergent")
-      errors.push(`${key} : note inutilisée dans data/editorial-notes.json`);
-  }
-  for (const key of Object.keys(loadEditorialNotes(root).acknowledged)) {
-    const [iso3, indicator] = key.split(".") as [string, CrossKey];
-    const profile = profiles.find((p) => p.iso3 === iso3);
-    if (profile?.economy[indicator].crossCheck?.status !== "divergent")
-      errors.push(
-        `${key} : relecture inutilisée dans data/editorial-notes.json`,
-      );
-  }
-  for (const iso3 of Object.keys(loadOverrides(root).headOfGovernment)) {
-    if (!profiles.some((p) => p.iso3 === iso3))
-      errors.push(
-        `${iso3} : surcharge inutilisée dans data/editorial-overrides.json`,
-      );
-  }
-  return errors;
+  return { profiles, withheld, errors };
 }
 
 /** The countries that get a fiche, or the errors of a registry that is invalid or lists a country missing from the map. */
@@ -158,11 +153,11 @@ export function buildAll(root: string): string[] {
   const asOf = latestRetrievalDate(raws);
   if (asOf === undefined) return [...loadErrors, "aucun snapshot"];
 
-  const { profiles, errors: buildErrors } = buildValidProfiles(
-    raws,
-    asOf,
-    root,
-  );
+  const {
+    profiles,
+    withheld,
+    errors: buildErrors,
+  } = buildValidProfiles(raws, asOf, root);
   const errors = [
     ...loadErrors,
     ...buildErrors,
@@ -171,7 +166,12 @@ export function buildAll(root: string): string[] {
   if (errors.length > 0) return errors;
 
   writeProfiles(root, profiles, asOf);
+  writeReport(root, withheld);
   console.log(`build-profiles : ${profiles.length} fiche(s), asOf ${asOf}`);
+  for (const w of withheld)
+    console.log(
+      `  non publié : ${w.noteKey}, écart de ${w.deltaPct} % (voir data/build-report.json)`,
+    );
   return [];
 }
 

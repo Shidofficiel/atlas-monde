@@ -1,5 +1,9 @@
 import type { Confidence } from "../schema/primitives.ts";
-import type { CountryProfile, RankedList } from "../schema/profile.ts";
+import {
+  type CountryProfile,
+  isAbsent,
+  type RankedList,
+} from "../schema/profile.ts";
 import { PRODUCT_NAMES } from "./products.ts";
 
 type RankedItem = RankedList["items"][number];
@@ -29,7 +33,9 @@ function leadingProducts(list: RankedList): string {
   return list.items.slice(0, PRODUCTS_IN_SENTENCE).map(productName).join(" ; ");
 }
 
-/** Gabarit fixe rempli avec les données : jamais de texte libre. */
-export function specialtySentence(profile: CountryProfile): string {
-  return `Ses trois premiers produits vendus : ${leadingProducts(profile.economy.topExports)}.`;
+/** Gabarit fixe rempli avec les données : jamais de texte libre. Rien à dire sans classement publié. */
+export function specialtySentence(profile: CountryProfile): string | null {
+  const { topExports } = profile.economy;
+  if (isAbsent(topExports)) return null;
+  return `Ses trois premiers produits vendus : ${leadingProducts(topExports)}.`;
 }

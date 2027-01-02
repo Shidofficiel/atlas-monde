@@ -28,3 +28,30 @@ describe("loadProfile", () => {
     await expect(loadProfile("XYZ", fetchFn, "/")).rejects.toThrow("ABC");
   });
 });
+
+describe("loadProfile : version du format", () => {
+  const withVersion = (version: unknown) =>
+    vi.fn().mockResolvedValue(
+      jsonResponse({
+        ...fakeProfile({ iso3: "XYZ" }),
+        schemaVersion: version,
+      }),
+    );
+
+  it.each([3, 1, "2", null])(
+    "rejette la version %j : fiche indisponible",
+    async (version) => {
+      await expect(
+        loadProfile("XYZ", withVersion(version), "/"),
+      ).rejects.toThrow(/fiche indisponible/);
+    },
+  );
+
+  it("rejette une fiche sans version, sans la lire à moitié", async () => {
+    const { schemaVersion: _version, ...legacy } = fakeProfile({ iso3: "XYZ" });
+    const fetchFn = vi.fn().mockResolvedValue(jsonResponse(legacy));
+    await expect(loadProfile("XYZ", fetchFn, "/")).rejects.toThrow(
+      /fiche indisponible.*sans version/,
+    );
+  });
+});
