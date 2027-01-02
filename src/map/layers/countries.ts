@@ -1,6 +1,12 @@
 import type { GeoPath } from "d3-geo";
 import { svgEl } from "../../dom.ts";
 import type { Country } from "../../geo/countries.ts";
+import {
+  NO_WITHHELD,
+  type Withheld,
+  type WithheldEntry,
+} from "../../schema/withheld.ts";
+import { noFicheLabel } from "../../text/withheld.ts";
 import type { Layer, LayerState } from "./layer.ts";
 
 export type CountriesHandlers = {
@@ -38,19 +44,26 @@ export function createCountriesLayer(
   });
   group.append(withoutProfileLayer, withProfileLayer, glowLayer);
   let coverage: Coverage = null;
+  let withheld: Withheld = NO_WITHHELD;
   let highlighted: string | undefined;
 
   const hasProfile = (iso3: string): boolean =>
     coverage === null || coverage.has(iso3);
 
   /** Les pays avec fiche passent au-dessus de leurs voisins, et reçoivent un halo. */
-  function applyCoverage(next: Coverage): void {
+  function applyCoverage(next: Coverage, nextWithheld: Withheld): void {
     coverage = next;
+    withheld = nextWithheld;
     glows.clear();
     const withProfile: SVGPathElement[] = [];
     const withoutProfile: SVGPathElement[] = [];
     for (const [iso3, shape] of shapes) {
-      setAvailability(shape, names.get(iso3) ?? iso3, next?.has(iso3) ?? null);
+      setAvailability(
+        shape,
+        names.get(iso3) ?? iso3,
+        next?.has(iso3) ?? null,
+        nextWithheld.get(iso3),
+      );
       if (next?.has(iso3)) {
         withProfile.push(shape);
         glows.set(iso3, glowShape(shape));
@@ -91,7 +104,9 @@ export function createCountriesLayer(
       });
     },
     update(state) {
-      if (state.coverage !== coverage) applyCoverage(state.coverage);
+      if (state.coverage !== coverage || state.withheld !== withheld) {
+        applyCoverage(state.coverage, state.withheld);
+      }
       highlight(state.selected);
     },
   };
@@ -108,20 +123,22 @@ function countryShape(country: Country, toPath: GeoPath): SVGPathElement {
     "aria-pressed": "false",
   });
   shape.append(svgEl("title"));
-  setAvailability(shape, country.nameFr, null);
+  setAvailability(shape, country.nameFr, null, undefined);
   return shape;
 }
 
 /**
- * Un pays sans fiche sort de l'ordre de tabulation et le dit aux lecteurs d'écran.
+ * Un pays sans fiche sort de l'ordre de tabulation et le dit aux lecteurs d'écran, avec la raison
+ * quand nous l'avons vérifiée.
  * `null` : couverture inconnue, le pays reste utilisable comme avant.
  */
 function setAvailability(
   shape: SVGPathElement,
   name: string,
   hasProfile: boolean | null,
+  withheld: WithheldEntry | undefined,
 ): void {
-  const label = hasProfile === false ? `${name} (pas de fiche)` : name;
+  const label = hasProfile === false ? noFicheLabel(name, withheld) : name;
   shape.setAttribute("aria-label", label);
   shape.setAttribute("tabindex", hasProfile === false ? "-1" : "0");
   setOptionalAttribute(shape, "data-has-profile", hasProfile?.toString());

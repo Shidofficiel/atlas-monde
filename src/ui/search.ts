@@ -1,11 +1,15 @@
 import { el, svgEl } from "../dom.ts";
 import type { Country } from "../geo/countries.ts";
+import { NO_WITHHELD, type Withheld } from "../schema/withheld.ts";
+import { shortReason } from "../text/withheld.ts";
 import { createCountryFinder, type SearchResult } from "./search-match.ts";
 
 export type SearchOptions = {
   countries: readonly Country[];
   /** Lue à chaque frappe : la couverture peut arriver après le montage. */
   coverage: () => ReadonlySet<string> | null;
+  /** Les pays vérifiés et retenus : leur raison courte se lit sous leur nom. */
+  withheld?: () => Withheld;
   /** Un pays a été choisi, avec ou sans fiche : c'est à l'appelant de décider quoi afficher. */
   onChoose: (iso3: string) => void;
 };
@@ -25,6 +29,7 @@ const BADGES = new Map<boolean | null, string>([
 export function createSearch({
   countries,
   coverage,
+  withheld = () => NO_WITHHELD,
   onChoose,
 }: SearchOptions): HTMLElement {
   const find = createCountryFinder(countries);
@@ -89,7 +94,12 @@ export function createSearch({
 
   function showResults(): void {
     results = find(input.value, coverage());
-    listbox.replaceChildren(...results.map(optionFor));
+    const reasons = withheld();
+    listbox.replaceChildren(
+      ...results.map((result, index) =>
+        optionFor(result, index, shortReason(reasons.get(result.iso3))),
+      ),
+    );
     listbox.hidden = false;
     input.setAttribute("aria-expanded", "true");
     status.textContent = describeCount(results.length);
@@ -179,7 +189,11 @@ export function createSearch({
   return root;
 }
 
-function optionFor({ iso3, nameFr, hasProfile }: SearchResult, index: number) {
+function optionFor(
+  { iso3, nameFr, hasProfile }: SearchResult,
+  index: number,
+  reason: string | undefined,
+) {
   const option = el("li", undefined, {
     id: `search-option-${index}`,
     role: "option",
@@ -188,7 +202,13 @@ function optionFor({ iso3, nameFr, hasProfile }: SearchResult, index: number) {
     "data-has-profile": String(hasProfile),
     class: "search-option",
   });
-  option.append(el("span", nameFr));
+  const name = el("span", undefined, { class: "search-name" });
+  name.append(el("span", nameFr));
+  // Seulement là où nous avons vérifié : jamais de raison pour un pays non étudié.
+  if (reason !== undefined && hasProfile === false) {
+    name.append(el("span", reason, { class: "search-reason" }));
+  }
+  option.append(name);
   const badge = BADGES.get(hasProfile);
   if (badge) option.append(el("span", badge, { class: "search-badge" }));
   return option;

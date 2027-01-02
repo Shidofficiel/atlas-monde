@@ -48,7 +48,7 @@ test.describe("recherche au clavier (bureau)", () => {
     await searchBox(page).fill("allemagne");
     await page.keyboard.press("Enter");
     await expect(page.locator(".toast")).toHaveText(
-      "Pas encore de données pour Allemagne",
+      "Allemagne : pas encore de fiche.",
     );
     await expect(card(page)).toBeHidden();
     await expect(page).not.toHaveURL(/#/);

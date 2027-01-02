@@ -63,17 +63,17 @@ Les fonds des pays ne se distinguent presque pas de l'océan : **c'est le contou
 
 ## 3. Pays avec fiche et sans fiche
 
-|                | Avec fiche (`data-has-profile="true"`)                                                    | Sans fiche (`data-has-profile="false"`)                                      |
-| -------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Remplissage    | `--c-land` (« verre » sombre)                                                             | `--c-nodata` plus motif `url(#hatch)`                                        |
-| Contour        | plein, 1,25 px, `--c-cyan`, doublé d'un trait de 4 px `--c-cyan` à 0,18 d'opacité (lueur) | pointillé `3 3`, 0,75 px, `--c-nodata-stroke`, pas de lueur                  |
-| Motif `#hatch` | n/a                                                                                       | `<pattern>` 6x6 px, trait à 45°, 1 px, `--c-nodata-hatch`                    |
-| Survol / focus | remplissage `--c-land-hover`, contour `--c-cyan-bright`                                   | curseur `not-allowed`, aucun changement de couleur, simple info-bulle du nom |
-| Choisi         | `--c-land-selected`, contour `--c-cyan-bright` 2 px                                       | impossible                                                                   |
-| Clavier        | `tabindex="0"`, anneau `--c-focus`                                                        | `tabindex="-1"`, `aria-disabled="true"` (décision : ignoré par Tab)          |
-| Clic           | ouvre la fiche                                                                            | message court « Pas encore de fiche pour X », pas de fiche                   |
+|                | Avec fiche (`data-has-profile="true"`)                                                    | Sans fiche (`data-has-profile="false"`)                                                   |
+| -------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Remplissage    | `--c-land` (« verre » sombre)                                                             | `--c-nodata` plus motif `url(#hatch)`                                                     |
+| Contour        | plein, 1,25 px, `--c-cyan`, doublé d'un trait de 4 px `--c-cyan` à 0,18 d'opacité (lueur) | pointillé `3 3`, 0,75 px, `--c-nodata-stroke`, pas de lueur                               |
+| Motif `#hatch` | n/a                                                                                       | `<pattern>` 6x6 px, trait à 45°, 1 px, `--c-nodata-hatch`                                 |
+| Survol / focus | remplissage `--c-land-hover`, contour `--c-cyan-bright`                                   | curseur `not-allowed`, aucun changement de couleur, simple info-bulle du nom              |
+| Choisi         | `--c-land-selected`, contour `--c-cyan-bright` 2 px                                       | impossible                                                                                |
+| Clavier        | `tabindex="0"`, anneau `--c-focus`                                                        | `tabindex="-1"`, `aria-disabled="true"` (décision : ignoré par Tab)                       |
+| Clic           | ouvre la fiche                                                                            | message « X : pas encore de fiche. », ou la raison sourcée d'un pays vérifié (voir Toast) |
 
-La **légende** (toujours visible, bas gauche sur écran large) montre les deux styles côte à côte dans une pastille de 24x16 px : « Fiche disponible » et « Pas de fiche ».
+La **légende** (toujours visible, bas gauche sur écran large) montre les deux styles côte à côte dans une pastille de 24x16 px : « Fiche disponible (N pays) », N lu dans l'index des fiches, et « Pas de fiche ».
 
 `forced-colors: active` : remplissages `Canvas`, contours `CanvasText` (fiche : plein 2 px ; sans fiche : pointillé 1 px), choisi `Highlight`, focus `Highlight`. Le motif est retiré.
 
@@ -122,7 +122,7 @@ Seules `transform`, `opacity`, `stroke-dashoffset` et `fill`/`stroke` (au repos)
 - **Bascule Ventes / Achats** : 2 segments, l'actif est plein ; chaque segment porte une icône-flèche (vers l'extérieur / vers l'intérieur) et son mot. Une seule bascule, dans l'en-tête de la fiche (40 px de haut, 44 px sur mobile).
 - **Bouton « Animations réduites »** : dernier des boutons de zoom de la carte, icône ⏸, `aria-pressed`, 44 x 44 px ; voir « Mouvement ».
 - **Terme** (`ui/term`) : bouton souligné en pointillé (`border-bottom: 1px dotted currentColor`), `aria-expanded`, bulle en popover (`--c-surface-2`, `--r-sm`, 280 px au plus, `--fs-sm`, `role="status"`). Échap ferme et rend le focus.
-- **Message « Pas de fiche »** (toast) : en bas au centre, `--c-surface-2`, disparaît après 4 s, `role="status"`.
+- **Message « Pas de fiche »** (toast) : en bas au centre, `--c-surface-2`, `role="status"`. Pays non vérifié : « X : pas encore de fiche. », 4 s. Pays vérifié (`src/text/withheld.ts`) : « X : pas de fiche. », la phrase sourcée de `data/eligibility.json` (mots difficiles en termes), « Vérifié le … » et le lien « Source : … », 10 s. Le message reste tant que le pointeur ou le focus y est. Dans la recherche, la raison courte se lit sous le nom du pays.
 - **Infobulle de flèche** : mêmes styles que la bulle du terme ; contient valeur, part, source, année, fiabilité.
 - **Focus** : partout `outline: 2px solid var(--c-focus); outline-offset: 2px`. Jamais supprimé.
 

@@ -15,6 +15,8 @@ import "./styles/shell.css";
 import "./styles/term.css";
 import "./styles/tokens.css";
 import type { CountryProfile } from "./schema/profile.ts";
+import { NO_WITHHELD, type Withheld } from "./schema/withheld.ts";
+import { noFicheMessage } from "./text/withheld.ts";
 import { createMotionToggle } from "./ui/motion-toggle.ts";
 import { createSearch } from "./ui/search.ts";
 
@@ -30,15 +32,24 @@ type State = {
   highlight: string | null;
 };
 
+/** Durée du message d'un pays retenu : une phrase, une date et un lien à lire. */
+const WITHHELD_TOAST_MS = 10_000;
+
 export type AppOptions = {
   coverage?: ReadonlySet<string> | null;
+  /** Les pays vérifiés et retenus, avec leur raison sourcée. */
+  withheld?: Withheld;
   card?: CardOptions;
 };
 
 export function mountApp(
   root: HTMLElement,
   countries: readonly Country[] = [],
-  { coverage = null, card: cardOptions = {} }: AppOptions = {},
+  {
+    coverage = null,
+    withheld = NO_WITHHELD,
+    card: cardOptions = {},
+  }: AppOptions = {},
 ): void {
   const store = createStore<State>({
     selected: null,
@@ -61,8 +72,10 @@ export function mountApp(
     search: createSearch({
       countries,
       coverage: () => store.get().coverage,
+      withheld: () => withheld,
       onChoose: openCountry,
     }),
+    coverageCount: coverage?.size ?? null,
     onCloseCard: closeCard,
     onFlowChange: (flow) => store.set({ flow, highlight: null }),
   });
@@ -88,7 +101,12 @@ export function mountApp(
   };
   const notifyUnavailable = (iso3: string): void => {
     const name = byIso3.get(iso3)?.nameFr ?? iso3;
-    toast.show(`Pas encore de données pour ${name}`);
+    const entry = withheld.get(iso3);
+    // Une raison sourcée se lit plus lentement qu'un simple « pas encore ».
+    toast.show(
+      noFicheMessage(name, entry),
+      entry === undefined ? undefined : WITHHELD_TOAST_MS,
+    );
   };
   /** Recherche ou lien direct : même chemin qu'un clic sur la carte. */
   function openCountry(iso3: string): void {
@@ -121,7 +139,7 @@ export function mountApp(
   let drawnFlows: ReturnType<typeof flowModel> = null;
   const render = (state: State): void => {
     const { selected, coverage, highlight } = state;
-    map.setCoverage(coverage);
+    map.setCoverage(coverage, withheld);
     map.select(selected);
     card.setOpen(selected !== null);
     card.announce(announcement(selected));

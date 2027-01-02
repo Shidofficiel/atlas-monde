@@ -67,6 +67,16 @@
   background: rgb(61 224 255 / 0.16);
   border-left-color: var(--c-cyan);
 }
+.search-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--sp-1) 0;
+}
+.search-reason {
+  color: var(--c-nodata-text);
+  font-size: var(--fs-xs);
+}
 .search-badge {
   flex: none;
   padding: 0 var(--sp-2);

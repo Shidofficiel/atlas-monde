@@ -2,6 +2,7 @@ import { geoPath } from "d3-geo";
 import { svgEl } from "../dom.ts";
 import type { FlowModel } from "../flows/model.ts";
 import type { Country } from "../geo/countries.ts";
+import { NO_WITHHELD, type Withheld } from "../schema/withheld.ts";
 import { createZoomControls } from "./controls.ts";
 import { createFlowTooltip } from "./flow-tooltip.ts";
 import type { Rect } from "./frame.ts";
@@ -44,7 +45,10 @@ export type MapOptions = {
 export type MapController = {
   select: (iso3: string | null) => void;
   /** ISO3 des pays avec fiche, ou `null` si on ne sait pas encore lesquels. */
-  setCoverage: (coverage: ReadonlySet<string> | null) => void;
+  setCoverage: (
+    coverage: ReadonlySet<string> | null,
+    withheld?: Withheld,
+  ) => void;
   /** Le pays a-t-il une forme sur la carte, donc de quoi recevoir ou envoyer une flèche ? */
   hasShape: (iso3: string) => boolean;
   /** Les flèches du commerce du pays choisi ; `null` les efface. */
@@ -104,6 +108,7 @@ export function createMap(
 
   let selected: string | null = null;
   let coverage: ReadonlySet<string> | null = null;
+  let withheld: Withheld = NO_WITHHELD;
 
   const countriesLayer = createCountriesLayer(countries, toPath, {
     onChoose: choose,
@@ -127,14 +132,18 @@ export function createMap(
     if (selected === null) framer.release();
   }
 
-  function setCoverage(next: ReadonlySet<string> | null): void {
+  function setCoverage(
+    next: ReadonlySet<string> | null,
+    nextWithheld: Withheld = NO_WITHHELD,
+  ): void {
     coverage = next;
+    withheld = nextWithheld;
     updateLayers();
   }
 
   function updateLayers(): void {
     for (const mapLayer of [countriesLayer, labelsLayer]) {
-      mapLayer.update({ selected, coverage });
+      mapLayer.update({ selected, coverage, withheld });
     }
   }
 

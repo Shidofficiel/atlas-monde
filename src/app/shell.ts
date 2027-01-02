@@ -11,6 +11,8 @@ import { createTopbar } from "../ui/topbar.ts";
 export type ShellOptions = {
   /** Le champ de recherche, posé dans la barre du haut. */
   search: HTMLElement;
+  /** Nombre de pays avec fiche, pour la légende ; `null` quand on ne le sait pas. */
+  coverageCount: number | null;
   onCloseCard: () => void;
   onFlowChange: (flow: Flow) => void;
 };
@@ -23,7 +25,7 @@ export function createShell(root: HTMLElement, options: ShellOptions) {
   card.toolbar.append(flowToggle.element);
   const toast = createToast();
   const flowsLegend = createFlowsLegend();
-  const legend = createLegend();
+  const legend = createLegend(options.coverageCount);
   legend.append(flowsLegend.element);
   const topbar = createTopbar(options.search);
   const bordersLine = createBordersLine();

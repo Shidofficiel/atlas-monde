@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { type Country, parseCountries } from "../geo/countries.ts";
+import { withheldRussia } from "../testing.ts";
 import { createMap, type MapController } from "./map.ts";
 
 const countries: Country[] = parseCountries(
@@ -147,6 +148,17 @@ describe("couverture des fiches", () => {
     expect(deu.getAttribute("tabindex")).toBe("-1");
     expect(deu.getAttribute("aria-disabled")).toBe("true");
     expect(deu.getAttribute("aria-label")).toBe("Allemagne (pas de fiche)");
+  });
+
+  it("un pays vérifié et retenu dit pourquoi dans son nom accessible et son infobulle", () => {
+    ctx.map.setCoverage(new Set(["FRA"]), new Map([["RUS", withheldRussia()]]));
+    const rus = pathOf(ctx.host, "RUS");
+    const label = "Russie (pas de fiche : commerce non publié par l'ONU)";
+    expect(rus.getAttribute("aria-label")).toBe(label);
+    expect(rus.querySelector("title")?.textContent).toBe(label);
+    expect(pathOf(ctx.host, "DEU").getAttribute("aria-label")).toBe(
+      "Allemagne (pas de fiche)",
+    );
   });
 
   it("un seul pays reste dans l'ordre de tabulation", () => {

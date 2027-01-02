@@ -3,7 +3,12 @@ import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type AppOptions, mountApp } from "./app.ts";
 import { parseCountries } from "./geo/countries.ts";
-import { fakeProfile, trackHashListeners } from "./testing.ts";
+import {
+  fakeProfile,
+  trackHashListeners,
+  visibleText,
+  withheldRussia,
+} from "./testing.ts";
 
 const countries = parseCountries(
   JSON.parse(readFileSync(resolve("public/geo/world-50m.topo.json"), "utf8")),
@@ -19,7 +24,11 @@ function mount(load: Load = pendingLoad()): HTMLElement {
   document.body.innerHTML = '<div id="app"></div>';
   const root = document.querySelector<HTMLElement>("#app");
   if (!root) throw new Error("#app manquant");
-  mountApp(root, countries, { coverage, card: { load } });
+  mountApp(root, countries, {
+    coverage,
+    withheld: new Map([["RUS", withheldRussia()]]),
+    card: { load },
+  });
   return root;
 }
 
@@ -73,7 +82,21 @@ describe("recherche", () => {
     expect(cardIsOpen(root)).toBe(false);
     await vi.waitFor(() =>
       expect(root.querySelector(".toast")?.textContent).toBe(
-        "Pas encore de données pour Allemagne",
+        "Allemagne : pas encore de fiche.",
+      ),
+    );
+    expect(location.hash).toBe("");
+  });
+});
+
+describe("recherche d'un pays retenu", () => {
+  it("choisir la Russie (Entrée) dit pourquoi elle n'a pas de fiche, sans rien ouvrir", async () => {
+    const root = mount();
+    search(root, "russie");
+    expect(cardIsOpen(root)).toBe(false);
+    await vi.waitFor(() =>
+      expect(visibleText(root.querySelector(".toast"))).toContain(
+        "Pas de chiffres du commerce publiés par l'ONU (UN Comtrade) après 2021.",
       ),
     );
     expect(location.hash).toBe("");
@@ -113,7 +136,7 @@ describe("lien direct", () => {
     expect(cardIsOpen(root)).toBe(false);
     await vi.waitFor(() =>
       expect(root.querySelector(".toast")?.textContent).toBe(
-        "Pas encore de données pour Allemagne",
+        "Allemagne : pas encore de fiche.",
       ),
     );
   });

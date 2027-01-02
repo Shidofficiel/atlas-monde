@@ -15,11 +15,9 @@ describe("createToast", () => {
 
   it("affiche le message puis l'efface après la durée donnée", () => {
     const toast = createToast(4000);
-    toast.show("Pas encore de données pour Allemagne");
+    toast.show("Allemagne : pas encore de fiche.");
     vi.advanceTimersByTime(GAP);
-    expect(toast.element.textContent).toBe(
-      "Pas encore de données pour Allemagne",
-    );
+    expect(toast.element.textContent).toBe("Allemagne : pas encore de fiche.");
     expect(toast.element.classList.contains("visible")).toBe(true);
     vi.advanceTimersByTime(3999);
     expect(toast.element.textContent).not.toBe("");
@@ -47,5 +45,40 @@ describe("createToast", () => {
     expect(toast.element.textContent).toBe("");
     vi.advanceTimersByTime(GAP);
     expect(toast.element.textContent).toBe("Pas de fiche");
+  });
+
+  it("porte un lien et un terme, et garde sa durée propre", () => {
+    const toast = createToast(4000);
+    const link = document.createElement("a");
+    link.textContent = "Source";
+    toast.show(["Russie : pas de fiche. ", link], 9000);
+    vi.advanceTimersByTime(GAP + 8999);
+    expect(toast.element.querySelector("a")).toBe(link);
+    expect(toast.element.textContent).toBe("Russie : pas de fiche. Source");
+    vi.advanceTimersByTime(1);
+    expect(toast.element.textContent).toBe("");
+  });
+
+  it("reste ouvert tant que le pointeur ou le focus y est, puis se ferme après un court délai", () => {
+    const toast = createToast(4000);
+    toast.show("Un message long");
+    vi.advanceTimersByTime(GAP + 3000);
+    toast.element.dispatchEvent(new MouseEvent("mouseenter"));
+    vi.advanceTimersByTime(60_000);
+    expect(toast.element.classList.contains("visible")).toBe(true);
+    toast.element.dispatchEvent(new MouseEvent("mouseleave"));
+    vi.advanceTimersByTime(1999);
+    expect(toast.element.classList.contains("visible")).toBe(true);
+    vi.advanceTimersByTime(1);
+    expect(toast.element.textContent).toBe("");
+  });
+
+  it("le focus dans le message le garde ouvert aussi", () => {
+    const toast = createToast(4000);
+    toast.show("Un message");
+    vi.advanceTimersByTime(GAP + 1000);
+    toast.element.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+    vi.advanceTimersByTime(60_000);
+    expect(toast.element.classList.contains("visible")).toBe(true);
   });
 });

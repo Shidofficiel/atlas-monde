@@ -1,6 +1,6 @@
 import type { Classification } from "../schema/profile.ts";
 import { entryOf, type TermId, VDEM_CATEGORY_IDS } from "../text/glossary.ts";
-import { createTerm } from "../ui/term.ts";
+import { createTerm, type TermOptions } from "../ui/term.ts";
 
 /**
  * Le nom officiel V-Dem de la catégorie, cliquable pour l'explication simple.
@@ -29,6 +29,7 @@ const HARD_WORDS = {
   SH: "sh",
   nes: "nes",
   recoupement: "recoupement",
+  "V-Dem": "vdem",
 } as const satisfies Record<string, TermId>;
 
 const HARD_WORD_PATTERN = new RegExp(
@@ -37,12 +38,17 @@ const HARD_WORD_PATTERN = new RegExp(
 );
 
 /** Le texte d'une note, tel qu'écrit, avec chaque mot difficile rendu cliquable. */
-export function withTerms(text: string): (string | Node)[] {
+export function withTerms(
+  text: string,
+  options: TermOptions = {},
+): (string | Node)[] {
   const parts: (string | Node)[] = [];
   let cursor = 0;
   for (const match of text.matchAll(HARD_WORD_PATTERN)) {
     parts.push(text.slice(cursor, match.index));
-    parts.push(createTerm(HARD_WORDS[match[1] as keyof typeof HARD_WORDS]));
+    parts.push(
+      createTerm(HARD_WORDS[match[1] as keyof typeof HARD_WORDS], options),
+    );
     cursor = match.index + match[0].length;
   }
   parts.push(text.slice(cursor));

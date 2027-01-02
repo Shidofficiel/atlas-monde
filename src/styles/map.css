@@ -222,7 +222,7 @@
   z-index: var(--z-toast);
   bottom: calc(max(var(--gap-edge), env(safe-area-inset-bottom)) + 3.5rem);
   left: 50%;
-  max-width: calc(100vw - 2 * var(--gap-edge));
+  max-width: min(34rem, calc(100vw - 2 * var(--gap-edge)));
   margin: 0;
   padding: var(--sp-2) var(--sp-4);
   transform: translate(-50%, var(--sp-2));
@@ -241,6 +241,11 @@
 .toast.visible {
   transform: translate(-50%, 0);
   opacity: 1;
+  /* Le message peut porter un lien et un terme : il reçoit le pointeur tant qu'il est là. */
+  pointer-events: auto;
+}
+.toast a {
+  color: var(--c-cyan);
 }
 
 @media (max-width: 1100px) {

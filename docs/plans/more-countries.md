@@ -139,7 +139,7 @@ Voies, 2 implémenteurs au plus. Voie A (`scripts/fetch`) : N1, N4, N12, N13. Vo
   Tests : CAN (secteurs 2022) donne `absent` avec `lastYear` 2022 ; un PIB, une population ou un régime absent est refusé ; la fiche affiche la phrase, sans aucun chiffre ; axe passe ; `schemaVersion` est présent. deps : N5. parallel-safe : no (`measures.ts`).
 - [x] **N7 Éligibilité et pays retenus.** `scripts/eligibility.ts` (environ 15 appels), `data/eligibility.json`, `mise run eligibility`, `scripts/build/io.ts` (`withheld[]` dans `index.json`), validation.
   Tests (fixtures) : RUS `trade-not-reported` avec 2021 ; VNM `trade-too-old` avec 2023 ; TWN `no-worldbank` ; un pays publié non éligible : erreur qui nomme `data/countries.json` ; une raison devenue fausse : erreur ; index déterministe. deps : N1, N2. parallel-safe : no (`io.ts`).
-- [ ] **N8 Message des pays retenus.** `src/app/coverage.ts`, `src/text/withheld.ts`, toast, légende, README.
+- [x] **N8 Message des pays retenus.** `src/app/coverage.ts`, `src/text/withheld.ts`, toast, légende, README.
   Tests : message exact pour RUS, avec lien vers la source ; code inconnu : message générique ; la légende affiche 40 avec un index de 40. deps : N7. parallel-safe : yes.
 - [ ] **N9 Carte à 100 pays.** `src/map/layers/countries.ts`, tuiles et flèches des partenaires.
   Tests : 100 pays couverts donnent au plus 2 nœuds de halo ; Tab suit l'ordre alphabétique français ; un partenaire avec fiche ouvre sa fiche, un partenaire sans fiche n'est pas un lien ; e2e et budget verts. deps : N8, correctif de fluidité. parallel-safe : no (`src/map`).
