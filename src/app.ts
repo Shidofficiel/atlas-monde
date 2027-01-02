@@ -11,24 +11,38 @@ import "./styles/term.css";
 import "./styles/tokens.css";
 import { createBordersLine } from "./ui/borders-line.ts";
 import { createCardFrame } from "./ui/card-frame.ts";
+import { createLegend } from "./ui/legend.ts";
+import { createToast } from "./ui/toast.ts";
 import { createTopbar } from "./ui/topbar.ts";
 
-type State = { selected: string | null };
+type State = {
+  selected: string | null;
+  /** ISO3 des pays avec fiche ; `null` quand on ne le sait pas. */
+  coverage: ReadonlySet<string> | null;
+};
+
+export type AppOptions = {
+  coverage?: ReadonlySet<string> | null;
+  panel?: PanelOptions;
+};
 
 export function mountApp(
   root: HTMLElement,
   countries: readonly Country[] = [],
-  panelOptions: PanelOptions = {},
+  { coverage = null, panel: panelOptions = {} }: AppOptions = {},
 ): void {
-  const store = createStore<State>({ selected: null });
+  const store = createStore<State>({ selected: null, coverage });
   const mapHost = el("main", undefined, { class: "map-host" });
   const card = createCardFrame({ onClose: closeCard });
+  const toast = createToast();
   root.replaceChildren(
     createTopbar(),
     mapHost,
     card.element,
     card.status,
+    createLegend(),
     createBordersLine(),
+    toast.element,
   );
 
   const panel = createPanel(card.body, panelOptions);
@@ -47,6 +61,10 @@ export function mountApp(
       if (selected === store.get().selected) showCard(selected);
       else store.set({ selected });
     },
+    onUnavailable: (iso3) => {
+      const name = byIso3.get(iso3)?.nameFr ?? iso3;
+      toast.show(`Pas encore de données pour ${name}`);
+    },
   });
 
   function closeCard(): void {
@@ -55,7 +73,8 @@ export function mountApp(
     if (selected !== null) map.focusCountry(selected);
   }
 
-  const render = ({ selected }: State): void => {
+  const render = ({ selected, coverage }: State): void => {
+    map.setCoverage(coverage);
     map.select(selected);
     card.setOpen(selected !== null);
     card.announce(announcement(selected));

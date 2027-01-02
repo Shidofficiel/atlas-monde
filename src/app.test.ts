@@ -13,11 +13,12 @@ const countries = parseCountries(
 function mount(
   withCountries = false,
   load: PanelOptions["load"] = () => Promise.reject(new Error("HTTP 404")),
+  coverage: ReadonlySet<string> | null = null,
 ): HTMLElement {
   document.body.innerHTML = '<div id="app"></div>';
   const root = document.querySelector<HTMLElement>("#app");
   if (!root) throw new Error("#app manquant");
-  mountApp(root, withCountries ? countries : [], { load });
+  mountApp(root, withCountries ? countries : [], { panel: { load }, coverage });
   return root;
 }
 
@@ -160,5 +161,40 @@ describe("mountApp", () => {
         "Pays Fictif",
       ),
     );
+  });
+
+  describe("pays sans fiche", () => {
+    const coverage = new Set(["FRA"]);
+
+    it("un clic sur l'Allemagne ne charge rien et affiche un message court", () => {
+      const load = vi.fn<NonNullable<PanelOptions["load"]>>();
+      const root = mount(true, load, coverage);
+      root
+        .querySelector('path[data-iso3="DEU"]')
+        ?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      expect(load).not.toHaveBeenCalled();
+      expect(root.querySelector("aside.card")?.hasAttribute("hidden")).toBe(
+        true,
+      );
+      expect(root.querySelector(".toast")?.textContent).toBe(
+        "Pas encore de données pour Allemagne",
+      );
+    });
+
+    it("la France reste cliquable et l'Allemagne est hors de l'ordre de tabulation", () => {
+      const root = mount(true, undefined, coverage);
+      expect(
+        root.querySelector('path[data-iso3="FRA"]')?.getAttribute("tabindex"),
+      ).toBe("0");
+      const deu = root.querySelector('path[data-iso3="DEU"]');
+      expect(deu?.getAttribute("tabindex")).toBe("-1");
+      expect(deu?.getAttribute("aria-disabled")).toBe("true");
+    });
+
+    it("la légende montre les deux états", () => {
+      const legend = mount(true, undefined, coverage).querySelector(".legend");
+      expect(legend?.textContent).toContain("Fiche disponible");
+      expect(legend?.textContent).toContain("Pas de fiche");
+    });
   });
 });

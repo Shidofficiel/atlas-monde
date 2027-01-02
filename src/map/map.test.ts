@@ -11,14 +11,16 @@ const countries: Country[] = parseCountries(
 function setup(): {
   host: HTMLElement;
   onSelect: ReturnType<typeof vi.fn>;
+  onUnavailable: ReturnType<typeof vi.fn>;
   map: MapController;
 } {
   document.body.innerHTML = '<div id="host"></div>';
   const host = document.querySelector<HTMLElement>("#host");
   if (!host) throw new Error("#host manquant");
   const onSelect = vi.fn();
-  const map = createMap(host, countries, { onSelect });
-  return { host, onSelect, map };
+  const onUnavailable = vi.fn();
+  const map = createMap(host, countries, { onSelect, onUnavailable });
+  return { host, onSelect, onUnavailable, map };
 }
 
 function pathOf(host: HTMLElement, iso3: string): SVGPathElement {
@@ -115,5 +117,83 @@ describe("createMap", () => {
     expect(layer?.getAttribute("transform")).toContain("scale(2)");
     button("Zoom arrière").click();
     expect(layer?.getAttribute("transform")).toContain("scale(1)");
+  });
+});
+
+describe("couverture des fiches", () => {
+  let ctx: ReturnType<typeof setup>;
+  beforeEach(() => {
+    ctx = setup();
+    ctx.map.setCoverage(new Set(["FRA"]));
+  });
+
+  it("le pays avec fiche reste atteignable au clavier", () => {
+    const fra = pathOf(ctx.host, "FRA");
+    expect(fra.getAttribute("data-has-profile")).toBe("true");
+    expect(fra.getAttribute("tabindex")).toBe("0");
+    expect(fra.hasAttribute("aria-disabled")).toBe(false);
+    expect(fra.getAttribute("aria-label")).toBe("France");
+  });
+
+  it("le pays sans fiche sort de l'ordre de tabulation et dit « pas de fiche »", () => {
+    const deu = pathOf(ctx.host, "DEU");
+    expect(deu.getAttribute("data-has-profile")).toBe("false");
+    expect(deu.getAttribute("tabindex")).toBe("-1");
+    expect(deu.getAttribute("aria-disabled")).toBe("true");
+    expect(deu.getAttribute("aria-label")).toBe("Allemagne (pas de fiche)");
+  });
+
+  it("un seul pays reste dans l'ordre de tabulation", () => {
+    const tabbable = ctx.host.querySelectorAll('path[data-iso3][tabindex="0"]');
+    expect([...tabbable].map((p) => p.getAttribute("data-iso3"))).toEqual([
+      "FRA",
+    ]);
+  });
+
+  it("un clic sur un pays sans fiche n'ouvre rien et prévient", () => {
+    pathOf(ctx.host, "DEU").dispatchEvent(
+      new MouseEvent("click", { bubbles: true }),
+    );
+    expect(ctx.onSelect).not.toHaveBeenCalled();
+    expect(ctx.onUnavailable).toHaveBeenCalledWith("DEU");
+    expect(pathOf(ctx.host, "DEU").classList.contains("selected")).toBe(false);
+  });
+
+  it("Entrée sur un pays sans fiche prévient aussi", () => {
+    pathOf(ctx.host, "DEU").dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+    expect(ctx.onUnavailable).toHaveBeenCalledWith("DEU");
+    expect(ctx.onSelect).not.toHaveBeenCalled();
+  });
+
+  it("un clic sur un pays avec fiche la sélectionne", () => {
+    pathOf(ctx.host, "FRA").dispatchEvent(
+      new MouseEvent("click", { bubbles: true }),
+    );
+    expect(ctx.onSelect).toHaveBeenCalledWith("FRA");
+    expect(ctx.onUnavailable).not.toHaveBeenCalled();
+  });
+
+  it("trace un halo sous chaque pays avec fiche, pas sous les autres", () => {
+    const glows = ctx.host.querySelectorAll(".country-glow");
+    expect(glows).toHaveLength(1);
+    expect(glows[0]?.parentElement?.getAttribute("aria-hidden")).toBe("true");
+    expect(glows[0]?.getAttribute("d")).toBe(
+      pathOf(ctx.host, "FRA").getAttribute("d"),
+    );
+  });
+
+  it("une couverture inconnue (null) rend tous les pays cliquables", () => {
+    ctx.map.setCoverage(null);
+    const deu = pathOf(ctx.host, "DEU");
+    expect(deu.hasAttribute("data-has-profile")).toBe(false);
+    expect(deu.getAttribute("tabindex")).toBe("0");
+    expect(deu.hasAttribute("aria-disabled")).toBe(false);
+    expect(ctx.host.querySelectorAll(".country-glow")).toHaveLength(0);
+  });
+
+  it("définit le motif de hachures utilisé par les pays sans fiche", () => {
+    expect(ctx.host.querySelector("pattern#hatch")).not.toBeNull();
   });
 });

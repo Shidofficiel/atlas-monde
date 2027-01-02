@@ -1,13 +1,18 @@
 import type { GeoPath } from "d3-geo";
 import { svgEl } from "../../dom.ts";
 import type { Country } from "../../geo/countries.ts";
-import type { Layer } from "./layer.ts";
+import type { Layer, LayerState } from "./layer.ts";
 
 export type CountriesHandlers = {
+  /** Un pays avec fiche a été choisi (clic, Entrée ou Espace). */
   onChoose: (iso3: string) => void;
+  /** Un pays sans fiche a été choisi : rien à ouvrir. */
+  onUnavailable: (iso3: string) => void;
   onDismiss: () => void;
   onFocus: (iso3: string) => void;
 };
+
+type Coverage = LayerState["coverage"];
 
 export function createCountriesLayer(
   countries: readonly Country[],
@@ -17,17 +22,70 @@ export function createCountriesLayer(
   const shapes = new Map(
     countries.map((country) => [country.iso3, countryShape(country, toPath)]),
   );
-  let highlighted: SVGPathElement | undefined;
+  const names = new Map(
+    countries.map((country) => [country.iso3, country.nameFr]),
+  );
+  const glows = new Map<string, SVGPathElement>();
+  const glowLayer = svgEl("g", {
+    class: "country-glows",
+    "aria-hidden": "true",
+  });
+  let coverage: Coverage = null;
+  let parent: SVGGElement | undefined;
+  let highlighted: string | undefined;
+
+  const hasProfile = (iso3: string): boolean =>
+    coverage === null || coverage.has(iso3);
+
+  function applyCoverage(next: Coverage): void {
+    coverage = next;
+    for (const [iso3, shape] of shapes) {
+      setAvailability(shape, names.get(iso3) ?? iso3, next?.has(iso3) ?? null);
+    }
+    showGlows();
+  }
+
+  /** Les pays avec fiche passent au-dessus de leurs voisins, et reçoivent un halo. */
+  function showGlows(): void {
+    glows.clear();
+    const covered = [...shapes].filter(([iso3]) => coverage?.has(iso3));
+    for (const [iso3, shape] of covered) {
+      glows.set(iso3, glowShape(shape));
+    }
+    glowLayer.replaceChildren(...glows.values());
+    parent?.append(...covered.map(([, shape]) => shape), glowLayer);
+  }
+
+  function highlight(selected: string | null): void {
+    if (highlighted) setHighlight(highlighted, false);
+    highlighted = selected ?? undefined;
+    if (highlighted) setHighlight(highlighted, true);
+  }
+
+  function setHighlight(iso3: string, on: boolean): void {
+    const shape = shapes.get(iso3);
+    if (shape) {
+      shape.classList.toggle("selected", on);
+      shape.setAttribute("aria-pressed", String(on));
+    }
+    glows.get(iso3)?.classList.toggle("selected", on);
+  }
 
   return {
-    mount(parent) {
-      parent.append(...shapes.values());
-      listenToCountries(parent, handlers);
+    mount(target) {
+      parent = target;
+      target.append(...shapes.values(), glowLayer);
+      listenToCountries(target, {
+        ...handlers,
+        onChoose: (iso3) =>
+          hasProfile(iso3)
+            ? handlers.onChoose(iso3)
+            : handlers.onUnavailable(iso3),
+      });
     },
-    update({ selected }) {
-      if (highlighted) setHighlight(highlighted, false);
-      highlighted = selected === null ? undefined : shapes.get(selected);
-      if (highlighted) setHighlight(highlighted, true);
+    update(state) {
+      if (state.coverage !== coverage) applyCoverage(state.coverage);
+      highlight(state.selected);
     },
   };
 }
@@ -42,15 +100,48 @@ function countryShape(country: Country, toPath: GeoPath): SVGPathElement {
     "aria-label": country.nameFr,
     "aria-pressed": "false",
   });
-  const title = svgEl("title");
-  title.textContent = country.nameFr;
-  shape.append(title);
+  shape.append(svgEl("title"));
+  setAvailability(shape, country.nameFr, null);
   return shape;
 }
 
-function setHighlight(shape: SVGPathElement, on: boolean): void {
-  shape.classList.toggle("selected", on);
-  shape.setAttribute("aria-pressed", String(on));
+/**
+ * Un pays sans fiche sort de l'ordre de tabulation et le dit aux lecteurs d'écran.
+ * `null` : couverture inconnue, le pays reste utilisable comme avant.
+ */
+function setAvailability(
+  shape: SVGPathElement,
+  name: string,
+  hasProfile: boolean | null,
+): void {
+  const label = hasProfile === false ? `${name} (pas de fiche)` : name;
+  shape.setAttribute("aria-label", label);
+  shape.setAttribute("tabindex", hasProfile === false ? "-1" : "0");
+  setOptionalAttribute(shape, "data-has-profile", hasProfile?.toString());
+  setOptionalAttribute(
+    shape,
+    "aria-disabled",
+    hasProfile === false ? "true" : undefined,
+  );
+  const title = shape.querySelector("title");
+  if (title) title.textContent = label;
+}
+
+function setOptionalAttribute(
+  node: Element,
+  name: string,
+  value: string | undefined,
+): void {
+  if (value === undefined) node.removeAttribute(name);
+  else node.setAttribute(name, value);
+}
+
+/** Second contour, large et transparent, qui donne un halo sans filtre SVG. */
+function glowShape(shape: SVGPathElement): SVGPathElement {
+  return svgEl("path", {
+    d: shape.getAttribute("d") ?? "",
+    class: "country-glow",
+  });
 }
 
 function iso3Of(event: Event): string | null {
@@ -61,7 +152,11 @@ function iso3Of(event: Event): string | null {
 
 function listenToCountries(
   parent: SVGGElement,
-  { onChoose, onDismiss, onFocus }: CountriesHandlers,
+  {
+    onChoose,
+    onDismiss,
+    onFocus,
+  }: Pick<CountriesHandlers, "onChoose" | "onDismiss" | "onFocus">,
 ): void {
   parent.addEventListener("click", (event) => {
     const iso3 = iso3Of(event);
